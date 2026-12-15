@@ -460,15 +460,15 @@ Version A gets the 2026 rate from a definition of its own and hands over the CPF
 
 Deploying the agent as a serving endpoint (block 2.3) stays an instructor demo: it needs an always-on, billable endpoint.
 
-## Day 3 — Production data under the agent (outline)
+## Day 3 — From the file to the answer (outline)
 
 | Lesson | You build |
 |---|---|
-| 3.1 | Bronze, silver and gold tables from landing files |
-| 3.2 | An incremental, atomic nightly load |
-| 3.3 | Fixing the planted defects: duplicates, types, late data |
-| 3.4 | A fast lookup for one participant |
-| 3.5 | The agent switched to the new gold, and the benchmark re-run |
+| 3.1 | Bronze, silver and gold from landing files, with the planted defects fixed: duplicates, types, late data |
+| 3.2 | The regulation as a flow of the same pipeline: land, parse once, cut by article, index |
+| 3.3 | A visual data prep for the retention list, and a Genie Agent that reads it |
+| 3.4 | A nightly load that updates two tables or none |
+| 3.5 | The agent switched to the new gold, the art. 6 answer moving from 25% to 30%, and the benchmark re-run |
 
 ## Day 4 — Ship it with CI/CD (outline)
 

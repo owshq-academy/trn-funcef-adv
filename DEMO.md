@@ -5,7 +5,7 @@
 
 ## 1. The idea in one paragraph
 
-All week the class builds one product: the **retention agent**, which answers "will this participant withdraw the balance or convert it into a benefit, and what does the regulation allow?". On Monday it is a notebook prototype on a lab snapshot. On Tuesday it becomes a governed multi-agent system. On Wednesday the data under it is rebuilt as a production pipeline and the agent must not notice. On Thursday it ships through CI/CD. On Friday it is masked, monitored and priced. One **benchmark** (written on Monday) and one **scoreboard** table hold it together: every day ends by re-running the benchmark and adding a row, so the room watches the same numbers move for five days.
+All week the class builds one product: the **retention agent**, which answers "will this participant withdraw the balance or convert it into a benefit, and what does the regulation allow?". On Monday it is a notebook prototype on a lab snapshot. On Tuesday it becomes a governed multi-agent system. On Wednesday one pipeline feeds it tables and documents: a new version of the regulation lands, and the answer must follow it. On Thursday it ships through CI/CD. On Friday it is masked, monitored and priced. One **benchmark** (written on Monday) and one **scoreboard** table hold it together: every day ends by re-running the benchmark and adding a row, so the room watches the same numbers move for five days.
 
 ## 2. What the workspace has today (survey of 2026-12-14)
 
@@ -29,7 +29,7 @@ All week the class builds one product: the **retention agent**, which answers "w
 | 0 (prep) | Seed the world | An empty schema | Synthetic Funcef data, the plan regulation PDF, gold v0 tables, benchmark with known answers | none |
 | 1 Mon | **"From 70k tokens to a measured agent"** | Agent v0: everything loaded into the window | Agent v1: context budget, memory, a pinned CPF rule, benchmark baseline | `v0` and `v1` |
 | 2 Tue | **"One door, many agents"** | Agent v1 in a notebook | Certified metric, searchable regulation, governed tools, deployed orchestrator with two subagents | `v2` |
-| 3 Wed | **"Change the engine in flight"** | Agent v2 reading the lab snapshot | Production pipeline in `_bronze`/`_silver`/`_gold`, atomic nightly load, low-latency lookup; the agent is switched to the new gold and scores the same | `v2 on new data` |
+| 3 Wed | **"From the file to the answer"** | Agent v2 reading the lab snapshot and a hand-built index | One pipeline for tables and documents in `_bronze`/`_silver`/`_gold`, a visual data prep and a Genie Agent on top, an atomic nightly load; article 6 moves from 25% to 30% and the benchmark scores the same | `v2 on new data` |
 | 4 Thu | **"Ship it the Funcef way"** | Everything built by hand in the workspace | One bundle in Azure DevOps: PR check (tests, dry-run, benchmark gate) and deploy on merge as a service principal | `v2 deployed by CI` |
 | 5 Fri | **"Protect, watch, pay"** | A shipped system nobody governs | Tag-based masks for people and the agent, monitoring on the schema, a price per answer, hang alerts, the 90-day backlog | `v2 governed` plus cost per answer |
 
@@ -166,28 +166,32 @@ Benchmark in rehearsal (2026-12-14):
 
 ---
 
-## 7. Day 3 — "Change the engine in flight"
+## 7. Day 3 — "From the file to the answer"
 
-**Story.** The agent runs on a lab snapshot built by hand. The class rebuilds the data as a production pipeline in the real medallion catalogs. The test of success: switch the agent to the new gold, re-run Monday's benchmark, and get the same score.
+**Story.** Two files land at 09:00: the daily extract, and version 2 of the fictional regulation, where article 6 changes from 25% to 30% of the sponsor sub-account (5 to under 10 years of tenure). On Tuesday the agent answered 25%. By 12:00 it answers 30%, cites article 6, and reads tables built by a pipeline instead of the lab snapshot.
 
-**Start state.** `_lab_treinamento.retencao` (Day 0 CTAS), 30 days of CDC extract files in the landing volume, a "tomorrow" batch held back.
+**Start state.** `_lab_treinamento.retencao` (Day 0 CTAS), `_lab_treinamento.contexto` (Tuesday's chunks and index, built by hand), 30 days of CDC extract files in the landing volume, this morning's extract and the new PDF held back.
 
 | Chapter (block) | On screen | The room sees | Leaves behind |
 |---|---|---|---|
-| **3.1 Pipelines** | Spark Declarative Pipeline: Auto Loader into `_bronze.retencao`, AUTO CDC into `_silver.retencao` (SCD1 `participante`, SCD2 on `situacao`), materialized views in `_gold.retencao`. Show `FULL_RECOMPUTE` in `planning_information` for the gold view (a DOUBLE average). Cast to DECIMAL, enable row tracking, `REFRESH POLICY INCREMENTAL STRICT`. Drop the "tomorrow" batch in, refresh. | A full recompute becoming incremental; the same-timestamp CDC pair fixed with `STRUCT(ts, seq)` | Pipeline `retencao_medalhao` |
-| **3.2 Storage and performance** | `contribuicao` (13M rows) with `CLUSTER BY AUTO`; read the "Not applied" reason. Run a deliberately bad query: `SELECT *`, skewed join on the dominant plan, no statistics. Open query performance insights, fix them one by one. | Each insight and its fix, with timings | Clustered `contribuicao`, a before/after timing table |
-| **3.3 Warehousing** | Nightly balance computation as a SQL script: variables and a loop over months into a temp table; `BEGIN TRANSACTION` updates `saldo_mensal` and `beneficio_projetado`; force an error and both roll back; `COMMIT`; dedupe `atendimento` with `QUALIFY ROW_NUMBER()`; tag the query for cost. | An atomic two-table update and a rollback | `sql/apuracao_noturna.sql` |
-| **3.4 Real-time** | Serve `participante_360` for lookups: Lakehouse//RT warehouse if the Beta is on, otherwise a Lakebase synced table. Compare one selective lookup on serverless versus the fast path; show the RT guardrail error on a heavy query. Point the agent's `get_participant` tool at it. | Latency in milliseconds; a guardrail | Lookup path for the agent |
-| **Close** | Switch `data_source` from `_lab_treinamento.retencao` to `_gold.retencao`, run the benchmark. | Same correctness as Tuesday, lower latency | Scoreboard row `v2 on new data` |
+| **3.1 Data pipelines** | Spark Declarative Pipeline: streaming tables over the landing files into `_bronze.retencao`, AUTO CDC into `_silver.retencao` (SCD1 `participante`, SCD2 on `situacao`), materialized views in `_gold.retencao`. Show `FULL_RECOMPUTE` in `planning_information` for a gold view that sums a DOUBLE. Cast to DECIMAL, enable row tracking, `REFRESH POLICY INCREMENTAL STRICT`. Add this morning's extract, refresh. | A full recompute becoming incremental; the same-timestamp CDC pair fixed with `STRUCT(ts, seq)` | Pipeline `retencao_medalhao` |
+| **3.2 Tables and documents** | Ask the art. 6 question: 25%. Copy version 2 of the PDF over version 1, run the pipeline: land, parse, cut by article with REPLACE USING the file path. Read `art-06` in `regulamento_chunks`. Call `sync()` on the index. Ask again. | One document parsed, not the whole folder; the answer moving to 30% | The document flow inside `retencao_medalhao` |
+| **3.3 Visual data prep and Genie Agents** | Build `lista_retencao` in Lakeflow Designer: pending options, duplicate contacts removed, join, count by plan and exit reason. Output: materialized view. Add it to the job `retencao_diario`. Add the view to **Retenção · contexto** and ask who to call first. | A flow built without code, then the notebook behind it; one job graph from file to benchmark | `lista_retencao.designer.ipynb`, job `retencao_diario` |
+| **3.4 Fast and correct** | `BEGIN TRANSACTION` updates `saldo_mensal` and `beneficio_projetado`; force an error and both roll back; `COMMIT`. Open the query profile of one bad query and read the first insight. | Two tables or none | `sql/apuracao_noturna.sql` |
+| **Close** | Switch `data_source` from `_lab_treinamento.retencao` to `_gold.retencao`, run the benchmark. | Same correctness as Tuesday, and 30% for article 6 | Scoreboard row `v2 on new data` |
 
-**Dependencies and fallback.** Lakehouse//RT is Beta and not confirmed in Brazil South: plan the Lakebase path as the main one. Transactions need catalog commits on both tables. A warehouse larger than 2X-Small for 3.2.
+**Dependencies and fallback.** REPLACE USING needs DBR 18.2 or above in the pipeline: if it fails, cut the chunks with the Tuesday notebook and show the flow on the slide. Files in volumes for a Genie Agent need cross-Geo processing in Brazil South: the main path is the view with one row per article, which works today. Designer must be on in the workspace. Transactions need catalog commits on both tables. Lakehouse//RT and the Lakebase lookup are shown on a slide, not live, unless there is time.
 
 **Build tasks**
-- [ ] `pipelines/retencao_medalhao/` (bronze, silver, gold) with the DOUBLE defect switchable on and off
-- [ ] `sql/bad_query.sql` and `sql/fixed_query.sql`
-- [ ] `sql/apuracao_noturna.sql` with a forced-error flag
-- [ ] Lakebase project and synced table (or RT warehouse)
+- [ ] `setup/regulamento_plano_exemplo_v2.md` and its PDF: article 6, 25% to 30%, same file name as version 1
+- [ ] Benchmark: the expected answer for article 6, one per regulation version
+- [ ] `setup/02_landing_files.sql`: 30 days of extract files plus this morning's batch
+- [ ] `pipelines/retencao_medalhao/` (bronze, silver, gold, documents) with the DOUBLE defect switchable on and off
+- [ ] Job `retencao_diario`: file arrival, pipeline, index sync, visual data prep, benchmark
+- [ ] `lista_retencao.designer.ipynb`, saved as a fallback copy
+- [ ] `sql/apuracao_noturna.sql` with a forced-error flag; `sql/bad_query.sql` and `sql/fixed_query.sql`
 - [ ] `agent/config.yaml`: `data_source` switch
+- [ ] Optional: Lakebase project and synced table
 
 ---
 
@@ -246,8 +250,8 @@ Benchmark in rehearsal (2026-12-14):
 | 1 | ~~A token with the `all-apis` scope~~ Done on 2026-12-14 | Everything except SQL | You |
 | 2 | `USE SCHEMA` and `SELECT` on `system.billing`, `system.lakeflow`, `system.access`, `system.query`, `system.ai_gateway`, `system.serving`, `system.compute` | Day 2.2, Day 5 | Metastore admin (`GFUNCEF_BIGDATA_ADMIN`) |
 | 3 | Previews: Agent Memory Sessions (off on 2026-12-14; Day 1 runs without it), Agent Bricks CLI, Enhanced Unity Gateway, Genie Agents as subagents, Lakehouse//RT, ZeroOps | Days 1.2, 2.2–2.4, 3.4, 5.4 | Workspace admin (you) |
-| 4 | Cross-geography processing confirmed for Brazil South | Reranker, Genie Agents Agent mode | Account admin |
-| 5 | A serverless warehouse of size Small or larger for Day 3 | Chapter 3.2 | You |
+| 4 | Cross-geography processing confirmed for Brazil South | Reranker, Genie Agents Agent mode, files in volumes for Genie Agents (Day 3.3) | Account admin |
+| 5 | A serverless warehouse of size Small or larger for Day 3 | Chapter 3.4 | You |
 | 6 | Azure DevOps project, repository, service principal with a federation policy | Day 4 | Funcef DevOps team |
 | 7 | A second test user (and a group `retencao_analistas`) | Days 4.4 and 5.1 | Funcef identity team |
 | 8 | Repository walkthrough with Andrey | Day 4.4 | Andrey |

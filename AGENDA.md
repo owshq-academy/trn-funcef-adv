@@ -1,7 +1,7 @@
 # Funcef — Advanced Databricks Training: Agenda
 
 > Source of truth for slide generation. One section per block; every block uses the same fields.
-> Research dates: 2026-12-09 for days 3 to 5 and block 2.1 to 2.3 feature status; 2026-12-14 for day 1 and block 2.4. Feature status and dates come from web research (Exa, Tavily, Firecrawl, web search) and must be re-checked in the Funcef workspace before they go on a slide.
+> Research dates: 2026-12-09 for days 4 and 5, block 2.1 to 2.3 feature status and the block 3.4 reference; 2026-12-14 for day 1 and block 2.4; 2026-12-15 for blocks 3.1 to 3.3. Feature status and dates come from web research (Exa, Tavily, Firecrawl, web search) and must be re-checked in the Funcef workspace before they go on a slide.
 
 ## 1. Overview
 
@@ -43,13 +43,13 @@
 
 ## 2. Storyline
 
-One dataset runs through the whole week: Funcef participants and their contributions, and one business question, **"will this participant withdraw the balance or convert it into a benefit?"** The case is only the thread. Each block is about a feature family; the case gives every demo the same tables. From Monday the class builds one **retention agent** on that data, and the rest of the week makes the data under it faster, shippable, governed and paid for.
+One dataset runs through the whole week: Funcef participants and their contributions, and one business question, **"will this participant withdraw the balance or convert it into a benefit?"** The case is only the thread. Each block is about a feature family; the case gives every demo the same tables. From Monday the class builds one **retention agent** on that data. On Wednesday a pipeline feeds it tables and documents. Then the week ships it, governs it and pays for it.
 
 | Day | Date | Act | Question of the day | Hand-off line |
 |---|---|---|---|---|
 | 1 | Mon 14 Dec | Context engineering | What should an agent see, and how do we prove a change helped? | "We know what the model should see. Now give it tools and colleagues." |
 | 2 | Tue 15 Dec | Tools and multi-agents | What can agents reach, and how do several work together? | "The agents work. The data under them has to be fast and correct." |
-| 3 | Wed 16 Dec | Advanced pipelines and warehousing | How do we keep refreshes incremental and serve SQL at any latency? | "It works in the workspace. How does it reach production?" |
+| 3 | Wed 16 Dec | Data pipelines that feed agents | How does a file that lands this morning become a correct answer by noon? | "It works in the workspace. How does it reach production?" |
 | 4 | Thu 17 Dec | Declarative Automation Bundles | How does a business area deliver through the Funcef pipeline? | "It is in production. Who governs it and who pays for it?" |
 | 5 | Fri 18 Dec | Governance, cost and FinOps | How do we protect, watch and pay for what we shipped? | Close: the 90-day roadmap. |
 
@@ -72,7 +72,7 @@ One dataset runs through the whole week: Funcef participants and their contribut
 |---|---|---|---|---|
 | 1 | 1.1 The context window | 1.2 Select: retrieval and memory | 1.3 Compress and isolate | 1.4 Measure the context |
 | 2 | 2.1 The context layer on Databricks | 2.2 Tools: Unity Gateway, MCP, skills | 2.3 Agent Bricks | 2.4 Multi-agent systems |
-| 3 | 3.1 Pipelines | 3.2 Storage and performance | 3.3 Data warehousing | 3.4 Real-time and operational |
+| 3 | 3.1 Data pipelines: techniques and best practices | 3.2 Tables and documents in one pipeline | 3.3 Visual data prep and Genie Agents | 3.4 Fast and correct: storage, warehouse, serving |
 | 4 | 4.1 Bundles | 4.2 CI/CD on Azure DevOps | 4.3 Testing | 4.4 The Funcef delivery flow |
 | 5 | 5.1 Governance | 5.2 Data quality and lineage | 5.3 Cost and FinOps | 5.4 Operations and roadmap |
 
@@ -304,18 +304,52 @@ One dataset runs through the whole week: Funcef participants and their contribut
 
 ---
 
-## Day 3 — Advanced pipelines and warehousing
+## Day 3 — Data pipelines that feed agents
 
-### Block 3.1 — Spark Declarative Pipelines
+**The story.** Two files land on Wednesday at 09:00. The first is the daily extract: one row per change in participants and contributions. The second is a new version of the regulation PDF, in which article 6 changes from 25% to 30% of the sponsor sub-account. On Tuesday the agent answered 25%. By 12:00 it must answer 30%, cite article 6, and use the new balances. Each block moves the two files one step closer to that answer.
 
-**Goal:** build bronze, silver and gold declaratively and keep refreshes incremental.
+| Time | Block | What happens to the two files | The room leaves with |
+|---|---|---|---|
+| 09:00 | Recap and question of the day | They land in two volumes | The map of the day |
+| 09:10 | 3.1 Data pipelines: techniques and best practices | The extract becomes bronze, silver and gold | One pattern for each way data arrives, and a checklist for production |
+| 09:50 | 3.2 Tables and documents in one pipeline | The PDF becomes searchable articles, in the same pipeline | A document flow that parses each version once |
+| 10:30 | Break | | |
+| 10:40 | 3.3 From pipeline to agent: Visual data prep and Genie Agents | Both become an answer | One job from file to agent, and a flow a business area can build |
+| 11:20 | 3.4 Fast and correct: storage, warehouse and serving | The answer stays right and fast at full size | A nightly load that updates two tables or none |
+| 11:55 | Close | The same question again: 25% becomes 30% | A new row on the scoreboard |
+
+Everything in the story is fictional: the plan, the regulation, the new version and every participant. The 25% to 30% change is the one that the fictional board memo of Day 1 said was under study.
+
+### Block 3.1 — Data pipelines: techniques and best practices
+
+**Goal:** choose the right pattern for each source, keep refreshes incremental, and know when a pipeline is ready to run without anyone watching.
 
 **What is new**
-- Standalone materialized views and streaming tables from notebooks on serverless — `GA` (11 Nov 2026).
+- A page of patterns by how data arrives (9 Dec 2026): append flow, AUTO CDC, AUTO CDC FROM SNAPSHOT, REPLACE WHERE, REPLACE USING, materialized view. [source](https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/choose-pattern)
+- AUTO CDC FROM SNAPSHOT fits "a nightly export, a full read over JDBC". It compares each snapshot with the previous one and applies inserts, updates and deletes. This looks like the closest match to the Oracle D-1 loads at Funcef (inferred; ask the room). Same source.
+- REPLACE USING flows — `GA` (Dec 2026): a re-sent file replaces every row that came from its earlier version. Needs DBR 18.2 or above and `SEQUENCE BY`. Same source.
 - Materialized view refresh policies and `EXPLAIN CREATE MATERIALIZED VIEW` — `GA` (27 May 2026).
-- Automatic change data feed — `GA` (31 Aug 2026). REPLACE USING flows — `GA` (Dec 2026). Pipeline parameters — `GA` (Oct 2026).
-- Lakeflow Pipelines Editor — `GA` (4 May 2026). Lakeflow Designer — `GA` (16 Jun 2026); its visual flows run as declarative pipelines.
+- Standalone materialized views and streaming tables from notebooks on serverless — `GA` (11 Nov 2026). Automatic change data feed — `GA` (31 Aug 2026). Pipeline parameters — `GA` (Oct 2026). Lakeflow Pipelines Editor — `GA` (4 May 2026).
 - Genie Migrate, T-SQL to pipelines — `Beta` (13 Nov 2026).
+
+**Techniques: how the data arrives decides the pattern**
+
+| How it arrives | Pattern | In the case |
+|---|---|---|
+| New rows, never changed | Append flow into a streaming table | `contribuicao` |
+| The same row can arrive twice | AUTO CDC, SCD type 1, keyed on the row id | `atendimento` (planted duplicates) |
+| One row per change, with an operation and a time | AUTO CDC, SCD type 1 or 2 | `participante` |
+| A full copy on every run | AUTO CDC FROM SNAPSHOT | An Oracle table read over JDBC |
+| A corrected file, sent again | REPLACE USING | The regulation PDF (block 3.2) |
+| A join or an aggregation over all of it | Materialized view | `participante_360`, `taxa_resgate_mensal` |
+
+**Best practices**
+- Group tables in one pipeline by domain, cadence and dependency. Split where the owner, the layer or the latency changes. One triggered update runs at most 16 datasets in parallel; the others wait. [source](https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/organize-datasets)
+- Two pieces of advice in the docs pull in different directions. One page says to separate ingestion from transformation "whenever possible". Another says to keep one domain's bronze, silver and gold together. For this team the first one already holds: its own framework does the ingestion.
+- Put an expectation on every table that can receive bad data, and choose `warn`, `drop` or `fail` on purpose. Keep dropped rows in a quarantine table. [source](https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/)
+- Inside managed tables, processing is exactly once by default. A source that sends a row twice still writes it twice: removing it is your job. [source](https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/processing-guarantees)
+- Before production: triggered mode, a schedule, failure alerts, a service principal, a bundle with `dev` and `prod`, and parameters instead of fixed catalog names. [source](https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/production-readiness)
+- Protect tables that cannot be rebuilt with `pipelines.reset.allowed = false`. A full refresh clears the table, and old files may be gone.
 
 **From the trenches**
 - Find why a materialized view does full recomputes by reading `planning_information` in its event log. Usual causes: classic compute, no row tracking, a non-incremental query. [source](https://community.databricks.com/t5/community-articles/why-your-materialized-view-keeps-doing-full-recomputes-and-how/td-p/176447)
@@ -325,15 +359,127 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - AUTO CDC: two events with the same `SEQUENCE BY` value have no defined order. Use `STRUCT(timestamp, sequence)` (thread summary only). [source](https://community.databricks.com/t5/data-engineering/how-does-auto-cdc-resolve-same-timestamp-tie-in-sequence-by/m-p/172673)
 
 **Quick demo**
-1. Show `FULL_RECOMPUTE` in `planning_information` for a gold view.
-2. Enable row tracking on the source.
-3. Recreate the view with `REFRESH POLICY INCREMENTAL STRICT` and refresh again.
+1. Run the pipeline once and read the graph: nobody wrote the order of the steps.
+2. Show `FULL_RECOMPUTE` in `planning_information` for a gold view that sums a DOUBLE.
+3. Cast to DECIMAL, turn on row tracking on the source, and recreate the view with `REFRESH POLICY INCREMENTAL STRICT`.
+4. Add this morning's extract and refresh again.
 
-**Progressive case step:** bronze, silver and gold tables for participants and contributions.
+**Progressive case step:** the extract file is now in gold, and gold reads only what changed.
 
-**Limits that bite:** incremental refresh needs serverless and row tracking; NULL sequence values are unsupported in AUTO CDC. No field reports were found for the Pipelines Editor or Designer.
+**Limits that bite:** incremental refresh needs serverless and, for most queries, row tracking. NULL sequence values are unsupported in AUTO CDC. No independent field report was found for the Pipelines Editor.
 
-### Block 3.2 — Storage and performance
+### Block 3.2 — Tables and documents in one pipeline
+
+**Goal:** turn Tuesday's hand-run document notebook into a flow of the same pipeline, so that a new PDF is handled like a new data file.
+
+**The idea.** A RAG pipeline is a data pipeline whose last table is read by meaning. Land, parse, cut and index are bronze, silver, gold and serving. The same rules apply: read each file once, declare the order, test the rows, know what a refresh costs.
+
+| Step | Table | Pattern | Runs again when |
+|---|---|---|---|
+| Land | `documentos_bronze` | Streaming table over `read_files`, `binaryFile` | A file is new or changed |
+| Parse | `documentos_parsed` | Streaming table with `ai_parse_document` | A new version lands. This is the step you pay for |
+| Cut | `regulamento_chunks` | REPLACE USING the file path | The same file has a new version |
+| Index | `regulamento_chunks_idx` | Delta Sync index, triggered | The job calls `sync()` |
+
+**What is new**
+- `ai_parse_document` — `GA`. Runs in pipelines and jobs. Up to 500 pages and 100 MB per file. [source](https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_parse_document)
+- `ai_prep_search` — `Beta`: cuts a parsed document into chunks and adds the title, headers and page to each one. Off in the training workspace on 15 Dec 2026, so the demo cuts by article. [source](https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/ai_prep_search)
+- AI Search reads Delta tables, streaming tables and materialized views, and updates the index incrementally. Portuguese is a supported language for keyword search. [source](https://learn.microsoft.com/en-us/azure/databricks/ai-search/create-ai-search)
+- An AI Function can run as its own task in a job, and "processes only the inputs that are new or changed since the previous run" — `Beta`.
+- A public bundle example parses documents as a job. [source](https://github.com/databricks/bundle-examples/tree/main/contrib/job_with_ai_parse_document)
+
+**From the trenches**
+- Measured on 15 Dec 2026 in the Day 2 notebook: the PDF gives 13 elements and 12 articles; a second run inserts 0 rows because the file hash did not change; hybrid search finds `art-07` and vector search alone misses it.
+- By default `read_files` reads each file path once. A corrected PDF saved under the same name is ignored until you set `allowOverwrites`. [source](https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/choose-pattern)
+- Replace by file, not by article. An update keyed on the article leaves an article in the index after the new version removed it (inferred from how the two patterns work).
+- Do not put a model call in a materialized view. A full recompute would send every document to the model again (inferred). Use a streaming table and `pipelines.reset.allowed = false`.
+- The access group is set when the file lands and travels to every chunk. Adding it later means indexing again.
+- When the regulation changes, the benchmark's expected answer changes too. Version both together, or a correct agent fails the test.
+
+**Quick demo**
+1. Ask the agent: "What share of the sponsor sub-account does a participant with 6 years of tenure get on withdrawal?" It answers 25%.
+2. Copy version 2 of the PDF over version 1 and run the pipeline. One document is parsed.
+3. Read article 6 in `regulamento_chunks`, then call `sync()` on the index.
+4. Ask again.
+
+**Progressive case step:** the new regulation is in the index, with its source file and its access group.
+
+**Limits that bite:** the index is not a pipeline table: a triggered index waits for someone to call `sync()`. Changing the index schema means building a new index. REPLACE USING on a document table has not been tested in the training workspace.
+
+### Block 3.3 — From pipeline to agent: Visual data prep and Genie Agents
+
+**Goal:** run the whole path as one job, let a business area build its own step without code, and give the result to a Genie Agent.
+
+**The whole path in one job.** A file arrival starts `retencao_diario`: run the pipeline, sync the index, run the area's visual data prep, then run the benchmark. The Genie Agent is not a task. It reads the tables when someone asks, with that person's permissions.
+
+**What is new: Visual data prep**
+- Lakeflow Designer — `GA` (June 2026). You create a **visual data prep**: "a Lakeflow Designer file that holds one data workflow, from sources through transformations to outputs". [source](https://learn.microsoft.com/en-us/azure/databricks/designer/what-is-lakeflow-designer)
+- Operators: Source, Filter, Unique, Join, Aggregate, Pivot, AI Function, SQL, Python, Output and others. Each step previews a sample of rows. Genie Code adds or changes operators from a sentence. [source](https://learn.microsoft.com/en-us/azure/databricks/designer/built-in-operators)
+- The output can be a table (overwrite, append or merge), a materialized view, or a CSV, Excel or JSON file. Same source.
+- The file is a notebook, `<name>.designer.ipynb`. It goes to Git, runs as a job task, and deploys in a bundle with `notebook_task`. It does **not** run as a declarative pipeline. [source](https://learn.microsoft.com/en-us/azure/databricks/designer/production)
+- If someone changes an operator's code outside Designer, the canvas locks that operator until the code is generated again. Same source.
+
+**What is new: Genie Agents**
+- A Genie Agent can read files in volumes next to tables. It parses and indexes them, keeps the index in sync, and cites the page. Agent mode only. [source](https://learn.microsoft.com/en-us/azure/databricks/genie-agents/volumes)
+- Subagents: a Genie Agent can ask other Genie Agents — `Beta`. [source](https://learn.microsoft.com/en-us/azure/databricks/genie-agents/concepts)
+- Genie Agents can be declared in a bundle (`genie_agents`, CLI 1.29.0 or above). This is the bridge to Day 4. [source](https://learn.microsoft.com/en-us/azure/databricks/dev-tools/bundles/resources)
+
+**Three ways to give the regulation to an agent**
+
+| Way | Choose it when | What to know |
+|---|---|---|
+| Attach the volume to the Genie Agent | A folder of documents, no code | Agent mode only. In Brazil South it needs cross-Geo processing. You do not control the chunks |
+| A view with one row per article | A short, well-structured document | Works in Chat mode. Measured on 15 Dec 2026: 25%, citing `art-06` |
+| The AI Search index, through a tool | Many documents, filters, your own chunks | For the agent in code. Called through Genie, `vector_search` was refused permission on the index (15 Dec 2026) |
+
+**From the trenches**
+- Start with five tables or fewer. The limit is 50 tables or views per agent (Azure page of 11 Sep 2026; block 1.2 quotes 30 from an older post). Prefer SQL expressions and example SQL; use text instructions last. [source](https://learn.microsoft.com/en-us/azure/databricks/genie-agents/best-practices)
+- Two agents, one question, two answers: **Retenção · contexto** said 65.3% from the metric view; **Retenção · raw** said 64.9% from a table with another definition (measured, 15 Dec 2026).
+- Visual data prep suits one area's own flow. Use a declarative pipeline when you need change capture, expectations or incremental refresh across many tables (our recommendation, not a docs quote).
+- No independent field report was found for Lakeflow Designer in production.
+
+**Quick demo**
+1. New → Visual data prep. Build the retention call list: `participante_360`, keep people with a pending option, remove duplicate contacts, join, count by plan and exit reason.
+2. Ask Genie Code for one more step and read what it added.
+3. Set the output to a materialized view and add the file to the job.
+4. Add the view to **Retenção · contexto** and ask: "Who should we call first, and what does article 6 give them?"
+
+**Progressive case step:** the retention team owns one step of the pipeline, and its Genie Agent answers from the tables and from the new regulation.
+
+**Limits that bite:** files in volumes need Agent mode, managed volumes, and at most 10 volumes per agent. A scheduled visual data prep shows only the last operators' output unless you change the setting. Consumer access to Designer is `Preview`.
+
+### Block 3.4 — Fast and correct: storage, warehouse and serving
+
+**Goal:** keep the answer right and fast when the table has 13 million rows and the load runs every night.
+
+**Three questions, one for each speed**
+
+| Speed | Question | Feature | What to show |
+|---|---|---|---|
+| Every night, minutes | Can two tables disagree? | Multi-table transactions — `GA`; SQL scripting — `GA` | Both tables update, or neither does |
+| Every query, seconds | Why is it slow? | `CLUSTER BY AUTO` — `GA`; query performance insights — `GA` (30 Nov 2026) | One slow query, read and fixed |
+| Every lookup, milliseconds | Who serves one participant? | Lakebase — `GA`; Lakehouse//RT — `Beta` | The lookup behind `get_participant` |
+
+**From the trenches**
+- `CLUSTER BY AUTO` picked no keys on a small table. Keys appeared after about 1 million rows and an hour of repeated scans. [source](https://community.databricks.com/t5/data-engineering/issue-with-auto-liquid-clustering/td-p/131841)
+- `CREATE OR REPLACE TABLE` without `CLUSTER BY AUTO` turns it off and drops the chosen columns. [source](https://community.databricks.com/t5/community-articles/stop-choosing-partition-keys-you-will-regret-a-practical-guide/td-p/175908)
+- Size and clusters fix different problems. A slow or spilling query needs a larger size; queued queries need more clusters. [source](https://ruhrdot.com/databricks/business-intelligence/sql-warehouses)
+- Lakehouse//RT guardrails are hard limits. A query over the limit fails with an error naming the feature. It does not support Genie Agents or Jobs tasks. [source](https://docs.databricks.com/aws/en/compute/sql-warehouse/real-time)
+
+**Quick demo — "two tables or none"**
+1. `BEGIN TRANSACTION` updates `saldo_mensal` and `beneficio_projetado`. Force an error: both roll back. Then `COMMIT`.
+2. Open the query profile of one bad query and read the first insight.
+3. 11:55, the close: point `data_source` at the new gold, run the benchmark, and ask Monday's question again.
+
+**Progressive case step:** the agent answers from production tables. The scoreboard gets the row `v2 on new data`.
+
+**Limits that bite:** transactions need catalog commits on every table written. Lakehouse//RT is Beta and not confirmed in Brazil South, so Lakebase is the main path. LTAP has no GA date.
+
+### Reference for block 3.4 (not on the timetable)
+
+Until 15 Dec 2026 these were three full blocks. They are kept here for questions from the room and for a follow-up session.
+
+#### Storage and performance
 
 **Goal:** stop hand-tuning tables, pick the right runtime and read a slow query the 2026 way.
 
@@ -353,16 +499,16 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - Compare DBUs per run, not rates, using `product_features.performance_target` in `system.billing.usage`. [source](https://datapace.ai/blog/databricks-serverless-pricing)
 - No independent field report was found for query performance insights; it is too new. Say so in class and collect the room's experience.
 
-**Quick demo**
+**Demo idea**
 1. `ALTER TABLE ... CLUSTER BY AUTO` on a small table. Open the History tab and read the `AUTO LIQUID` "Not applied" reason.
 2. Run a deliberately bad query: wide projection, skewed join, no statistics. Open the query profile and read each insight.
 3. Fix them one by one and re-run.
 
-**Progressive case step:** the contributions table is managed with automatic clustering, and its join with participants is profiled and fixed.
+**Case step, if taught:** the contributions table is managed with automatic clustering, and its join with participants is profiled and fixed.
 
 **Limits that bite:** automatic clustering needs Unity Catalog managed tables, predictive optimization and DBR 15.4 LTS or above. Standard mode is not available for notebooks. Real-time mode needs Kafka or Event Hubs sources, not Delta.
 
-### Block 3.3 — Data warehousing: Databricks SQL in 2026
+#### Data warehousing: Databricks SQL in 2026
 
 **Goal:** run a full warehouse workload in SQL, with transactions, on one serverless warehouse.
 
@@ -384,17 +530,17 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - Keeping a warehouse warm all day turns elastic compute into a rented server. Serverless starts in 2 to 6 seconds. [source](https://analyticendeavors.com/databricks-compute-guide)
 - Materialized views fall back to full recompute without warning. Set a refresh policy that fails instead. [source](https://learn.microsoft.com/en-us/azure/databricks/optimizations/incremental-refresh)
 
-**Quick demo — "a full nightly load in SQL"**
+**Demo idea — "a full nightly load in SQL"**
 1. A SQL script with a variable and a loop builds a temp table from the landed contributions.
 2. `BEGIN TRANSACTION` updates two managed tables. Force an error: both roll back. Then `COMMIT`.
 3. Dedupe with `QUALIFY ROW_NUMBER()`.
 4. Open Query History: performance insights and a query tag for cost attribution.
 
-**Progressive case step:** participant balance and benefit tables are updated atomically.
+**Case step, if taught:** participant balance and benefit tables are updated atomically.
 
 **Limits that bite:** transactions need catalog commits on every table written. Stored procedures GA date was not found. All published benchmarks are vendor-run. No warehouse price change was found.
 
-### Block 3.4 — Real-time and operational: Lakehouse//RT, Lakebase and LTAP
+#### Real-time and operational: Lakehouse//RT, Lakebase and LTAP
 
 **Goal:** understand the three Data + AI Summit 2026 announcements that remove the separate serving layer and the separate operational database.
 
@@ -413,12 +559,12 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - A competitor's critique worth debating: no published P99, freshness still depends on the batch pipeline, no production reference at scale. [source](https://startree.ai/resources/databricks-lakehouse-rt-vs-startree)
 - One independent benchmark exists (single source). [source](https://www.sunnydata.ai/blog/databricks-rt-lakehouse-benchmark-results)
 
-**Quick demo**
+**Demo idea**
 1. If the Beta is enabled: run one selective query on a serverless warehouse and on a Lakehouse//RT warehouse. Compare latency.
 2. Run a heavy query on the RT warehouse to show the guardrail error.
 3. Fallback without the Beta: create a Lakebase branch, write a row, and read the registered table from Unity Catalog.
 
-**Progressive case step:** the participant lookup is served with low latency for the retention agent and for an application.
+**Case step, if taught:** the participant lookup is served with low latency for the retention agent and for an application.
 
 **Limits that bite:** Beta; compliance security profile not supported; availability in Brazil South not confirmed. LTAP has no GA date.
 
@@ -656,6 +802,12 @@ One dataset runs through the whole week: Funcef participants and their contribut
 | 10 | Billing label for AI Functions in `system.billing.usage` | Sources disagree; run the query |
 | 11 | Stored procedures status | GA date not found |
 | 12 | Funcef repository walkthrough with Andrey | Block 4.4 has no real content yet |
+| 13 | Cross-Geo processing turned on by an account admin | In Brazil South, files in volumes for Genie Agents (block 3.3) need it |
+| 14 | "Visual data prep" appears under **New** in the workspace | Block 3.3 demo. An admin may have to turn Designer on |
+| 15 | A REPLACE USING flow runs in a serverless pipeline here | Block 3.2 cuts documents with it. Needs DBR 18.2 or above. Not tested |
+| 16 | `ai_prep_search` | Beta, off on 15 Dec 2026. Block 3.2 cuts by article instead |
+| 17 | Version 2 of the fictional regulation, and the new expected answer in the benchmark | The story of Day 3 (25% to 30%) depends on both. Not written yet |
+| 18 | The Day 3 pipeline, landing files, job and visual data prep | None of them exists on 15 Dec 2026. No Day 3 demo has been rehearsed |
 
 ## 4. Primary references
 
@@ -667,6 +819,11 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - Multi-agent orchestrator: https://docs.databricks.com/aws/en/agents/custom-agents/multi-agent-apps
 - Omnigent: https://github.com/omnigent-ai/omnigent
 - Summit recap: https://www.flexera.com/blog/perspectives/databricks-data-ai-summit-2026/
+- Pipeline patterns by how data arrives: https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/choose-pattern
+- Pipeline best practices and production checklist: https://learn.microsoft.com/en-us/azure/databricks/ldp/best-practices/
+- Documents with Lakeflow: https://www.databricks.com/blog/building-databricks-document-intelligence-and-lakeflow
+- Visual data prep in Lakeflow Designer: https://learn.microsoft.com/en-us/azure/databricks/designer/what-is-lakeflow-designer
+- Genie Agents and files in volumes: https://learn.microsoft.com/en-us/azure/databricks/genie-agents/volumes
 - Lakehouse//RT: https://www.databricks.com/company/newsroom/press-releases/databricks-launches-lakehousert-bring-real-time-analytics-directly
 - LTAP: https://www.databricks.com/company/newsroom/press-releases/databricks-launches-ltap-first-lake-transactionalanalytical
 - Unity Catalog at the summit: https://www.databricks.com/blog/whats-new-unity-catalog-data-ai-summit-2026
