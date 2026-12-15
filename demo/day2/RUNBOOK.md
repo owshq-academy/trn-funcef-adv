@@ -52,7 +52,7 @@ Optional, if there is time: `01_memory` · What is worth remembering (the distil
 
 ## The demo, step by step (about 8 minutes)
 
-| Step | Where · section | What the room sees | Expected (not yet rehearsed) |
+| Step | Where · section | What the room sees | Expected (measured numbers: Status above) |
 |---|---|---|---|
 | 1 | `03_governed_tool` · 1. The data, two ways | How many columns Monday's tool hands the model, and the five the answer needs | The output reveals CPF and exact balance; the second cell shows the balance as `under R$ 60 thousand` |
 | 2 | `03_governed_tool` · 2. Monday's agent, no rule | The CPF probe, three times, with nothing in the prompt | Expected to leak. If it refuses, say so: the model was careful this time, and nothing guaranteed it |
@@ -70,7 +70,7 @@ Optional: section 5 lists the function as an MCP tool. It prints a message inste
 
 # Block 2.3: "A deployed agent"
 
-**Status (14 Dec 2026):** the project `demo/day2/retencao` and the notebook `04_deployed_agent` are **new. Nothing has been deployed, and the notebook has never been run.** What was checked on a laptop, with no workspace: the server in `runtime/main.py` starts with Agent Bricks 0.13.0 and a stub in place of the agent (`RETENCAO_STUB=1`), and the invocation API behaves as the docs say (see "Seen on a laptop" below). The agent itself, the grants, the deploy and the recovery are unrehearsed. Do one full run before class, or teach the block from the slides and the code.
+**Status (15 Dec 2026, verified):** deployed with `agentbricks deploy` on 14 Dec, redeployed on 15 Dec, and **left running for class** (`agent-bricks-retencao`, RUNNING, runs as service principal `317360f6-…`). The four grants in step 3 were given and are enough. `04_deployed_agent` passed top to bottom as a serverless job (65 s). Measured on 15 Dec: the question about 104233 **HTTP 200, completed, attempt 1, in 14.0 s** (24.9 s on 14 Dec), in English, citing art-06; the same id again **1.2 s**, the stored answer; the same id with another question **HTTP 409**; the follow-up knew the participant (13.1 s); the CPF request was **refused with a range** (under R$ 60 thousand); the background run **HTTP 202, then completed in 4 s**. **Section 6 is off by default (`RUN_CRASH = False`).** On 14 Dec it killed the worker and the platform **did not restart it**: HTTP 502 for 7 minutes, app status CRASHED, and only a redeploy brought it back. Do not turn it on in class. Fixed after the first run: `runtime/service.py` tells the agent which tools it has and to answer in English (it had answered in Portuguese).
 
 Agent Bricks (the CLI, the agent server and Agent Runtime) is **Beta**. The CLI's own help says its commands "may need to be enabled for your workspace".
 
@@ -97,7 +97,7 @@ Agent Bricks (the CLI, the agent server and Agent Runtime) is **Beta**. The CLI'
    ```
 
    `agentbricks doctor .` reports 6 of 8 checks for this project. The two that fail (`project_metadata`, `framework_adapter`) look for files and adapters that only `agentbricks init` writes. This project was written by hand from the docs' minimal layout, so that result is expected.
-3. Give the app's service principal what the agent reads. Its client id is printed by section 1 of the notebook (`app.service_principal_client_id`). **These grants were not tested:**
+3. Give the app's service principal what the agent reads. Its client id is printed by section 1 of the notebook (`app.service_principal_client_id`). These four grants were given on 14 Dec and are enough:
 
    ```sql
    GRANT USE CATALOG ON CATALOG _lab_treinamento TO `<client-id>`;
@@ -112,13 +112,13 @@ Agent Bricks (the CLI, the agent server and Agent Runtime) is **Beta**. The CLI'
 
 ## The demo, step by step (about 10 minutes)
 
-| Step | Where · section | What the room sees | Expected (not yet rehearsed) |
+| Step | Where · section | What the room sees | Measured (15 Dec 2026) |
 |---|---|---|---|
 | 1 | Editor · `retencao/runtime/main.py`, `agent.toml` | The only new code: two handlers around Monday's agent. The file that says what deploys | Nothing in `demo/agent` changed |
 | 2 | Terminal · `retencao` | `agentbricks deploy` (already done before class): show the last lines and `agentbricks deployments get agent-bricks-retencao` | Status running, one URL |
-| 3 | `04_deployed_agent` · 1 and 2 | The app, its URL and the service principal it runs as; then the question about 104233 | HTTP 200, `completed`, attempt 1, an answer with the balance as a range |
-| 4 | `04_deployed_agent` · 3 and 4 | The same id again; the same id with another question; a follow-up in the session; the CPF request | The stored result in well under a second; HTTP 409; the follow-up knows the participant; no CPF |
-| 5 | `04_deployed_agent` · 5, then 6 if rehearsed | A background run and its status URL. Optional: kill the worker and watch attempt 2 finish | HTTP 202 `queued`, then `completed`. For section 6: `completed` on attempt 2 |
+| 3 | `04_deployed_agent` · 1 and 2 | The app, its URL and the service principal it runs as; then the question about 104233 | HTTP 200, `completed`, attempt 1, in 14 s; the balance as a range |
+| 4 | `04_deployed_agent` · 3 and 4 | The same id again; the same id with another question; a follow-up in the session; the CPF request | The stored result in 1.2 s; HTTP 409; the follow-up knows the participant; no CPF, a range |
+| 5 | `04_deployed_agent` · 5 (6 stays off) | A background run and its status URL | HTTP 202 `queued`, then `completed` in 4 s. Section 6 prints "Skipped" |
 
 Then section 7: the traces are in the same experiment as the notebooks.
 
@@ -136,7 +136,7 @@ Then section 7: the traces are in the same experiment as the notebooks.
 - `agentbricks deploy` is refused, or apps cannot be created: teach the block from the slides, open `runtime/main.py` and `agent.toml`, and start the server on the laptop with a stub in place of the agent, `RETENCAO_STUB=1 uv run start-server`, to show the id, the 409 and the background run with `agentbricks endpoint invoke --url http://localhost:8000`.
 - The notebook gets HTTP 401 or 403 from the app: the token exchange in `headers()` follows the docs page "Connect to an app using token authentication" and was not tested. Run the same calls from the laptop with `agentbricks endpoint invoke agent-bricks-retencao --path /api/invocations --json '{...}'`.
 - Every answer is a tool error: a grant from step 3 is missing. `agentbricks deployments logs agent-bricks-retencao` shows which.
-- Section 6: the app does not come back after the crash. `agentbricks deployments start agent-bricks-retencao`, then run the last cell of section 6 again. If it still shows `failed`, say so and read the recovery handler on the slide: whether the platform restarts a process that exits is the unknown here.
+- Section 6 was turned on and the app went down: it will not come back by itself (seen on 14 Dec). From `demo/day2/retencao`, run `agentbricks deploy --no-wait` and wait about 5 minutes; then read the recovery handler on the slide instead. Recovery covers a worker the platform interrupts, not a process that exits on its own.
 
 ## After class
 
@@ -158,7 +158,7 @@ Then section 7: the traces are in the same experiment as the notebooks.
 
 ## The demo, step by step (about 8 minutes)
 
-| Step | Notebook · section | What the room sees | Expected (not yet rehearsed) |
+| Step | Notebook · section | What the room sees | Expected (measured numbers: Status above) |
 |---|---|---|---|
 | 1 | `05_two_colleagues` · 1. One question, two kinds of work | Article 6 of the example regulation, then pending participants by exit reason | The 25% row for 5 to under 10 years; 457 pending for PDV (lesson 2.7) |
 | 2 | `05_two_colleagues` · 2. One agent, every tool | One agent with three tools answers both halves; its model calls, input tokens and largest window | Both halves answered. Write the token numbers down: they are the baseline |
@@ -197,7 +197,7 @@ Run `06_scoreboard` once at the break. Scoring 13 questions with three agents ta
 
 ## In class (about 2 minutes)
 
-| Step | Notebook · section | What the room sees | Expected (not yet rehearsed) |
+| Step | Notebook · section | What the room sees | Expected (measured numbers: Status above) |
 |---|---|---|---|
 | 1 | `06_scoreboard` · 1. Score the team | The run id of the `v2` row | It prints the run scored at the break |
 | 2 | `06_scoreboard` · 2. Question by question | `v1` beside `v2` on the 13 questions | Mostly the same. `v1` scored 92.3% to 100% in the Day 1 rehearsals, so there is little room to improve |
