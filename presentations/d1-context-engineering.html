@@ -4218,10 +4218,10 @@ html.reduce-motion .sw-w { animation: none; }
     <li>Your turn: students rebuild this step by step in their own schema with lessons 1.5 and 1.6 of LESSONS.md, in the repository. The demo is the instructor's run; the lessons are the students' run.</li>
     <li>There is no notebook for this demo yet. Each step carries a tag with the screen where it happens: the SQL editor, Discover and Catalog Explorer, Genie One. The SQL and the YAML to paste are on the two slides before this one.</li>
     <li>Prerequisites: a volume with one regulation PDF under 500 pages and 100 MB; CREATE TABLE and CREATE VIEW on the schema; ASSIGN on the system.certification_status governed tag; curator rights on the domain (MANAGE DOMAIN, or account-level MANAGE DISCOVER) to certify the Page; a SQL warehouse that is not Classic, because ai_extract does not run there.</li>
-    <li>Step 1: create the metric view from the YAML on slide 21, then run SELECT plan, MEASURE(withdrawal_rate) … GROUP BY plan so the room sees one number.</li>
+    <li>Step 1: the metric view already exists in the training workspace: _lab_treinamento.retencao.withdrawal_metrics, on participante_360, with the display name and the synonyms of slide 21. Show its definition rather than create it: the YAML on slide 21 points at main.gold, which does not exist there. Then run SELECT plan, ROUND(100 * MEASURE(withdrawal_rate), 1) … WHERE exit_year = 2026 GROUP BY plan. Verified on 14 Dec: Novo Plano 69.5, REG/REPLAN Não Saldado 15.9, REG/REPLAN Saldado 18.5; without GROUP BY, 65.3 for all of 2026. Over the raw tables the same question gives 42.3 or 64.9, depending on the definition.</li>
     <li>Step 2: Discover, Pages, Create page. Pick the domain, write a two-line definition, add the Portuguese synonym, attach the metric view under related assets, publish. Then certify the gold table.</li>
-    <li>Step 3: run the two statements from slide 20. Open the parsed VARIANT and show a table element kept as HTML, then the extracted fields.</li>
-    <li>Step 4: ask in a fresh Genie One conversation, so earlier chats cannot help. The citation should open the Page. If it does not, the Page is probably still a draft.</li>
+    <li>Step 3: run the two statements from slide 20, with the paths changed to the training workspace: the PDF is /Volumes/_lab_treinamento/retencao/arquivos/regulamento/regulamento_plano_exemplo.pdf and the parsed table is _lab_treinamento.retencao.regulamento_parsed. Open the parsed VARIANT and show a table element kept as HTML, then the extracted fields. Verified on 14 Dec: effective_date came back null, the "field it cannot find" row of the panel.</li>
+    <li>Steps 2 and 4 are screens only (Discover, Pages, the certification tag, Genie One) and were not rehearsed in the training workspace. Step 4: ask in a fresh Genie One conversation, so earlier chats cannot help. The citation should open the Page. If it does not, the Page is probably still a draft.</li>
     <li>Do not put real participant data or a real internal document in the demo Page: Pages are not the place for personal or regulated data.</li>
   </ul></aside>
   <div class="c17-head">
@@ -4355,7 +4355,7 @@ client.<span class="fn">create_delta_sync_index</span>(
     <span class="kw">embedding_source_column</span>=<span class="st">"chunk_to_embed"</span>,
     <span class="kw">embedding_model_endpoint_name</span>=<span class="st">"databricks-qwen3-embedding-0-6b"</span>,
     <span class="kw">pipeline_type</span>=<span class="st">"TRIGGERED"</span>,
-    <span class="kw">columns_to_sync</span>=[<span class="st">"source_uri"</span>, <span class="st">"pages"</span>, <span class="st">"access_group"</span>,
+    <span class="kw">columns_to_sync</span>=[<span class="st">"source_uri"</span>, <span class="st">"chunk_id"</span>, <span class="st">"access_group"</span>,
                      <span class="st">"effective_from"</span>, <span class="st">"effective_to"</span>],
 )</pre>
     <div class="fc-pan fx-up" data-at=".5">
@@ -4417,7 +4417,7 @@ results = index.<span class="fn">similarity_search</span>(
     <span class="kw">filters</span>={<span class="st">"access_group"</span>: caller_groups,
              <span class="st">"effective_from &lt;="</span>: <span class="st">"2026-12-14T00:00:00Z"</span>,
              <span class="st">"effective_to &gt;"</span>:    <span class="st">"2026-12-14T00:00:00Z"</span>},
-    <span class="kw">columns</span>=[<span class="st">"chunk_to_embed"</span>, <span class="st">"source_uri"</span>, <span class="st">"pages"</span>],
+    <span class="kw">columns</span>=[<span class="st">"chunk_to_embed"</span>, <span class="st">"source_uri"</span>, <span class="st">"chunk_id"</span>],
     <span class="kw">num_results</span>=5,
     <span class="kw">reranker</span>=<span class="fn">DatabricksReranker</span>(
         <span class="kw">columns_to_rerank</span>=[<span class="st">"chunk_to_embed"</span>]),
@@ -4650,8 +4650,10 @@ results = index.<span class="fn">similarity_search</span>(
     <li>Your turn: students rebuild this step by step in their own schema with lesson 1.7 of LESSONS.md, in the repository. The demo is the instructor's run; the lessons are the students' run.</li>
     <li>There is no notebook for this demo yet. Each step carries a tag with the place where it happens: Catalog Explorer, a notebook cell with the query code from the retrieval slide, two sign-ins, and a terminal with the ug CLI.</li>
     <li>Prerequisites: the chunk table from block 1.2 with the access and date columns; an AI Search endpoint and a Delta Sync index already created and synced, because building an index live takes too long; two test users in different groups, with a row filter and a column mask on a participants table; the Unity Gateway CLI installed and signed in; EXECUTE on system.ai.genie_one_mcp for your user; SELECT on system.access.audit.</li>
+    <li>Verified on 14 Dec in the training workspace: endpoint docs_search, index _lab_treinamento.retencao.regulamento_chunks_idx, a Delta Sync index on 12 chunks, art-01 to art-12. Columns: chunk_id, chunk_to_embed, source_uri, access_group, effective_from and effective_to. There is no pages column: the code on slides 26 and 27 now asks for chunk_id.</li>
     <li>Step 1: open the index in Catalog Explorer. Show the source table, the synced columns and "Sync now" in the Data Ingest section.</li>
-    <li>Step 2: search for one exact term from the regulation, such as an article number, with query_type "ann" and then "hybrid". Then add the filter and the reranker from slide 27 and read debug_info: ann_time and reranker_time. Change the access group to one you are not in and show that nothing comes back.</li>
+    <li>Step 2: search for one exact term from the regulation, such as an article number, with query_type "ann" and then "hybrid". Then add the filter and the reranker from slide 27 and read debug_info: ann_time and reranker_time. Change the access group to one you are not in and show that nothing comes back. Verified on 14 Dec: ask in Portuguese, "Quando o participante pode resgatar o saldo?". Hybrid ranks art-06 fifth and the reranker moves it to first; the same question in English misses art-06. The filter is explicit in the code, caller_groups=["retencao"]: your user is not in a group of that name. With "juridico", 1 row comes back (art-11); with an unknown group, 0.</li>
+    <li>Not ready in the training workspace on 14 Dec: there is no row filter or column mask on the participant tables and there are no test users, so step 3 cannot run as written; the ug CLI is not installed and your user has no SELECT on system.access.audit, so step 4 cannot either. Without them, walk the two paths on slide 28 and the audit query on slide 29.</li>
     <li>Step 3: ask the same question about participants as the two test users. Different rows, and the CPF masked. Say again that this is the SQL path: the platform does it, not our code.</li>
     <li>Step 4: "ug mcp add --agents claude --names system.ai.genie_one_mcp", restart with "ug claude", ask the withdrawal rate question from the block 1.2 demo. Then run the audit query from slide 29 and find your own call.</li>
     <li>system.ai_gateway.usage is updated in batches. For a call made a minute ago, read system.access.audit.</li>
