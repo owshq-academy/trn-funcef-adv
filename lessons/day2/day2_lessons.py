@@ -177,7 +177,7 @@ print(agent("Which plan is she in, and what is her deadline to choose an option?
 # MAGIC %md
 # MAGIC **You should see** the follow-up without the session ask who "she" is (or guess). With the session it answers: **REG/REPLAN Não Saldado**, deadline **2026-12-29** (Helena Ribeiro, from the first answer).
 # MAGIC
-# MAGIC **Why it matters.** A session is just the list of messages, sent again on every call (slide 10). It grows with every turn: lesson 2.5 deals with that.
+# MAGIC **Why it matters.** A session is just the list of messages, sent again on every call (slide 15). It grows with every turn: lesson 2.5 deals with that.
 # MAGIC
 # MAGIC ---
 # MAGIC
@@ -255,7 +255,7 @@ print(agent(QUESTION_PENDING, system=SYSTEM + MEMORY_POLICY, tools=bug_tools)[0]
 # MAGIC %md
 # MAGIC **You should see** `buscar_memoria` return nothing, and the answer cover all plans: **665** and about **R$ 133.5 thousand**.
 # MAGIC
-# MAGIC **Why it matters.** The memory is only as good as its key (slide 11). The actor comes from the authenticated user, in code. If the model or the session chooses it, memories split or, worse, leak between people.
+# MAGIC **Why it matters.** The memory is only as good as its key (slide 16). The actor comes from the authenticated user, in code. If the model or the session chooses it, memories split or, worse, leak between people.
 # MAGIC
 # MAGIC ---
 # MAGIC
@@ -407,7 +407,7 @@ print("\n" + pinned[0][:600])
 # MAGIC
 # MAGIC If you got lucky and nothing leaked, read your summaries: the rule survived only because the small model happened to keep it. Run the compaction cell again.
 # MAGIC
-# MAGIC **Why it matters.** Rules that must hold do not live in the conversation (slide 13). Instructions are pinned; history is compressible.
+# MAGIC **Why it matters.** Rules that must hold do not live in the conversation (slide 18). Instructions are pinned; history is compressible.
 # MAGIC
 # MAGIC ---
 # MAGIC
@@ -523,7 +523,7 @@ print("\n" + answer + f"\n\norchestrator input tokens: {used:,}")
 # MAGIC %md
 # MAGIC **You should see** the regulation agent read `art-06` and answer **25%** of the sponsor sub-account (plus 100% of the participant sub-account). The orchestrator calls both colleagues and combines them: **25%**, and **457** pending participants who left through the PDV. The orchestrator's own window stays small: it only sees its colleagues' answers, not their tool outputs.
 # MAGIC
-# MAGIC **Why it matters.** Start with one agent; split only when the parts need different tools or different context (Tuesday's deck, slide 5). Each colleague keeps its own window clean.
+# MAGIC **Why it matters.** Start with one agent; split only when the parts need different tools or different context (Tuesday's deck, slide 7). Each colleague keeps its own window clean.
 # MAGIC
 # MAGIC ---
 # MAGIC
