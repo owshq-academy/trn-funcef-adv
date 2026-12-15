@@ -1,0 +1,21 @@
+-- Day 0 · table and column comments. Agent v0 loads all of these into its prompt; v1 does not.
+COMMENT ON TABLE {{TARGET}}.participante IS 'Cadastro de participantes dos planos de benefícios (dados sintéticos). Uma linha por participante, com plano, situação atual e dados cadastrais.';
+ALTER TABLE {{TARGET}}.participante ALTER COLUMN id_participante COMMENT 'Identificador do participante (chave).';
+ALTER TABLE {{TARGET}}.participante ALTER COLUMN cpf COMMENT 'CPF do participante (sintético). Dado pessoal: não exibir.';
+ALTER TABLE {{TARGET}}.participante ALTER COLUMN nome COMMENT 'Nome do participante (sintético).';
+ALTER TABLE {{TARGET}}.participante ALTER COLUMN plano COMMENT 'Plano de benefícios: Novo Plano, REG/REPLAN Saldado ou REG/REPLAN Não Saldado.';
+ALTER TABLE {{TARGET}}.participante ALTER COLUMN situacao COMMENT 'Situação: ativo, desligado (opção pendente), assistido, resgatado, bpd, autopatrocinado ou portado.';
+ALTER TABLE {{TARGET}}.participante ALTER COLUMN salario_participacao COMMENT 'Salário de participação atual, em reais.';
+ALTER TABLE {{TARGET}}.participante ALTER COLUMN aliquota_contribuicao COMMENT 'Percentual de contribuição mensal do participante sobre o salário de participação.';
+COMMENT ON TABLE {{TARGET}}.contribuicao IS 'Contribuições mensais por participante e tipo (participante, patrocinadora, extraordinária), de jan/2016 a nov/2026.';
+ALTER TABLE {{TARGET}}.contribuicao ALTER COLUMN competencia COMMENT 'Mês de competência da contribuição (primeiro dia do mês).';
+ALTER TABLE {{TARGET}}.contribuicao ALTER COLUMN tipo COMMENT 'participante, patrocinadora (paritária) ou extraordinaria.';
+ALTER TABLE {{TARGET}}.contribuicao ALTER COLUMN valor COMMENT 'Valor da contribuição em reais.';
+COMMENT ON TABLE {{TARGET}}.saldo_mensal IS 'Saldo de conta individual ao fim de cada mês, em reais e em cotas.';
+ALTER TABLE {{TARGET}}.saldo_mensal ALTER COLUMN saldo_conta COMMENT 'Saldo da conta ao fim do mês, em reais. Dado sensível.';
+COMMENT ON TABLE {{TARGET}}.desligamento IS 'Desligamentos da patrocinadora e a opção de instituto escolhida (resgate, bpd, portabilidade, autopatrocinio). Opção nula = pendente.';
+ALTER TABLE {{TARGET}}.desligamento ALTER COLUMN motivo COMMENT 'Motivo do desligamento: PDV, pedido ou demissao.';
+ALTER TABLE {{TARGET}}.desligamento ALTER COLUMN opcao COMMENT 'Opção de instituto: resgate, bpd, portabilidade, autopatrocinio. Nulo enquanto pendente.';
+ALTER TABLE {{TARGET}}.desligamento ALTER COLUMN dt_opcao COMMENT 'Data em que a opção foi registrada.';
+COMMENT ON TABLE {{TARGET}}.atendimento IS 'Atendimentos da central de relacionamento, com o texto livre registrado pelo atendente.';
+ALTER TABLE {{TARGET}}.atendimento ALTER COLUMN texto COMMENT 'Texto livre do atendimento, em português.';
