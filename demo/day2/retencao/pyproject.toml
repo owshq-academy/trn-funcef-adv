@@ -1,0 +1,23 @@
+[project]
+name = "retencao"
+version = "0.1.0"
+description = "The retention agent of the training, served by Agent Bricks on Databricks Apps"
+requires-python = ">=3.11"
+dependencies = [
+    # Agent Bricks includes AgentKit and its agent server.
+    "databricks-agentbricks[openai]>=0.13.0",
+    "uvicorn>=0.41.0",
+    "databricks-sdk>=0.124.0",
+    "openai",
+    "mlflow",
+]
+
+[project.scripts]
+start-server = "runtime.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent", "runtime"]

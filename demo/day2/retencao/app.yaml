@@ -1,0 +1,25 @@
+command:
+- uv
+- run
+- start-server
+env:
+- name: RETENCAO_DEMO_HOOKS
+  value: '1'
+- name: MLFLOW_TRACKING_URI
+  value: databricks
+- name: MLFLOW_EXPERIMENT_ID
+  value: '985193932736800'
+- name: PIP_INDEX_URL
+  value: https://pypi.org/simple/
+- name: UV_INDEX_URL
+  value: https://pypi.org/simple/
+- name: UV_DEFAULT_INDEX
+  value: https://pypi.org/simple/
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_LAKEBASE_BRANCH
+  value: projects/databricks-internal-custom-agents/branches/production
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_DATABASE
+  value: agent-bricks-retencao
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_USERNAME
+  value: 317360f6-6044-4a7f-9e72-dc0ea0e8cbd2
+- name: DATABRICKS_AGENTBRICKS_RUNTIME_STORE_SCHEMA
+  value: databricks_agentkit_runtime

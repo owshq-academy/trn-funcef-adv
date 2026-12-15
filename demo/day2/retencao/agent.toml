@@ -1,0 +1,14 @@
+# What `agentbricks deploy` reads. The file, not hand-written setup, is what deploys.
+schema_version = 1
+
+[agent]
+framework = "openai"        # required by the CLI; the handler in runtime/main.py uses neither template
+server = "agentbricks"      # DurableAgentServer
+deployment_name = "retencao"   # the app is named agent-bricks-retencao
+
+[tracing]
+experiment_name = "/Shared/funcef-adv/retencao-agent"   # the same experiment as the notebooks
+
+# No [memory_store] and no [session_store] on purpose: they need the Agent Memory Sessions
+# preview, which was off in the training workspace on 14 Dec 2026. Conversations are kept
+# in the worker's memory (runtime/service.py) and are lost when the worker restarts.
