@@ -113,6 +113,16 @@ RETURN SELECT id_participante, plano, idade, anos_vinculo,
                    ELSE 'over R$ 300 thousand' END,
               motivo_desligamento, opcao, prazo_opcao, ultimo_atendimento
        FROM {config.TARGET}.participante_360 WHERE id_participante = id""")
+
+# CREATE OR REPLACE removes the grants on the function. The agent deployed in block 2.3 needs its EXECUTE back.
+try:
+    from databricks.sdk import WorkspaceClient
+    app_sp = WorkspaceClient().apps.get("agent-bricks-retencao").service_principal_client_id
+    spark.sql(f"GRANT EXECUTE ON FUNCTION {FN} TO `{app_sp}`")
+    print("EXECUTE granted to the deployed agent's service principal:", app_sp)
+except Exception as e:
+    print("No grant given (is the app agent-bricks-retencao deployed?):", str(e)[:140])
+
 display(spark.sql(f"SELECT * FROM {FN}({PID})"))
 
 # COMMAND ----------
