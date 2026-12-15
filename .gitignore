@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Local deployment state (workspace address, ids, logs)
+.agentbricks/
+.databricks/
+
+# macOS
+.DS_Store
