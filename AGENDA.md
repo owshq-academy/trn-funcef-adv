@@ -1,24 +1,26 @@
 # Funcef — Advanced Databricks Training: Agenda
 
 > Source of truth for slide generation. One section per block; every block uses the same fields.
-> Research date: 2026-12-09. Feature status and dates come from web research (Exa, Tavily, Firecrawl, web search) and must be re-checked in the Funcef workspace before they go on a slide.
+> Research dates: 2026-12-09 for days 3 to 5 and block 2.1 to 2.3 feature status; 2026-12-14 for day 1 and block 2.4. Feature status and dates come from web research (Exa, Tavily, Firecrawl, web search) and must be re-checked in the Funcef workspace before they go on a slide.
 
 ## 1. Overview
 
 | Item | Value |
 |---|---|
-| Audience | Advanced data engineers and analysts at Funcef (Azure Databricks, Unity Catalog, Oracle sources) |
+| Audience | 10 to 15 seasoned data engineers at Funcef (Azure Databricks, Unity Catalog, Oracle sources) |
+| Starting point | The team already runs its own ingestion framework and an end-to-end pipeline engine. Ingestion is out of scope. |
+| Aim | Unlock what the team does not use yet: context engineering, agent tools and multi-agent systems, then the 2026 changes in pipelines, warehousing, bundles, governance and cost |
 | Format | 5 days, 3 hours per day, 09:00–12:00, live and online |
 | Structure | 20 blocks, 4 per day, 40 minutes each |
 | Block recipe | What is new, tips from the trenches, quick live demo, Q&A |
 | Language | English |
-| Class 1 dates | 8, 9, 10, 11 and 14 December 2026 |
+| Dates | Monday 14 to Friday 18 December 2026 |
 
 ### Daily timetable
 
 | Time | Segment |
 |---|---|
-| 09:00–09:10 | Recap of the previous day and the question of the day |
+| 09:00–09:10 | Recap of the previous day and the question of the day. On Monday this slot is the week kickoff. |
 | 09:10–09:50 | Block 1 |
 | 09:50–10:30 | Block 2 |
 | 10:30–10:40 | Break |
@@ -41,15 +43,15 @@
 
 ## 2. Storyline
 
-One dataset runs through the whole week: Funcef participants and their contributions, and one business question, **"will this participant withdraw the balance or convert it into a benefit?"** The case is only the thread. Each block is about a feature family; the case gives every demo the same tables.
+One dataset runs through the whole week: Funcef participants and their contributions, and one business question, **"will this participant withdraw the balance or convert it into a benefit?"** The case is only the thread. Each block is about a feature family; the case gives every demo the same tables. From Monday the class builds one **retention agent** on that data, and the rest of the week makes the data under it faster, shippable, governed and paid for.
 
-| Day | Mon–Fri run | Class 1 date | Act | Question of the day | Hand-off line |
-|---|---|---|---|---|---|
-| 1 | Monday | Tue 8 Dec | The data arrives | How do we land and store Oracle data faster and cheaper? | "The data is here and cheap to keep. It is still raw." |
-| 2 | Tuesday | Wed 9 Dec | The data becomes a product | How do we shape it, serve it and give it one meaning? | "Everyone reads the same numbers. Nobody predicts anything yet." |
-| 3 | Wednesday | Thu 10 Dec | The data predicts and acts | How do models and agents use it safely? | "It works in my notebook. How does it reach production?" |
-| 4 | Thursday | Fri 11 Dec | It ships | How does a business area deliver through the Funcef pipeline? | "It is in production. Who keeps it healthy?" |
-| 5 | Friday | Mon 14 Dec | It stays healthy | How do we govern, watch and improve what we shipped? | Close: the 90-day roadmap. |
+| Day | Date | Act | Question of the day | Hand-off line |
+|---|---|---|---|---|
+| 1 | Mon 14 Dec | Context engineering | What should an agent see, and how do we prove a change helped? | "We know what the model should see. Now give it tools and colleagues." |
+| 2 | Tue 15 Dec | Tools and multi-agents | What can agents reach, and how do several work together? | "The agents work. The data under them has to be fast and correct." |
+| 3 | Wed 16 Dec | Advanced pipelines and warehousing | How do we keep refreshes incremental and serve SQL at any latency? | "It works in the workspace. How does it reach production?" |
+| 4 | Thu 17 Dec | Declarative Automation Bundles | How does a business area deliver through the Funcef pipeline? | "It is in production. Who governs it and who pays for it?" |
+| 5 | Fri 18 Dec | Governance, cost and FinOps | How do we protect, watch and pay for what we shipped? | Close: the 90-day roadmap. |
 
 ### Name changes to use on every slide
 
@@ -68,130 +70,243 @@ One dataset runs through the whole week: Funcef participants and their contribut
 
 | Day | Block 1 | Block 2 | Block 3 | Block 4 |
 |---|---|---|---|---|
-| 1 | 1.1 Ingestion | 1.2 Storage and open formats | 1.3 Engine and performance | 1.4 Cost and FinOps |
-| 2 | 2.1 Pipelines | 2.2 Data warehousing | 2.3 Real-time and operational | 2.4 Semantic layer |
-| 3 | 3.1 Machine learning | 3.2 RAG and vector | 3.3 Gateway and MCP | 3.4 Agents |
+| 1 | 1.1 The context window | 1.2 Select: retrieval and memory | 1.3 Compress and isolate | 1.4 Measure the context |
+| 2 | 2.1 The context layer on Databricks | 2.2 Tools: Unity Gateway, MCP, skills | 2.3 Agent Bricks | 2.4 Multi-agent systems |
+| 3 | 3.1 Pipelines | 3.2 Storage and performance | 3.3 Data warehousing | 3.4 Real-time and operational |
 | 4 | 4.1 Bundles | 4.2 CI/CD on Azure DevOps | 4.3 Testing | 4.4 The Funcef delivery flow |
-| 5 | 5.1 Governance | 5.2 Data quality and lineage | 5.3 Operations | 5.4 Backlog and roadmap |
+| 5 | 5.1 Governance | 5.2 Data quality and lineage | 5.3 Cost and FinOps | 5.4 Operations and roadmap |
 
 ---
 
-## Day 1 — The data arrives
+## Day 1 — Context engineering
 
-### Block 1.1 — Ingestion with Lakeflow Connect
+### Block 1.1 — The context window as a managed resource
 
-**Goal:** replace the nightly JDBC copy of about 600 Oracle tables with managed, incremental ingestion.
-
-**What is new**
-- Query-based connectors, Oracle included — `GA` (29 May 2026). Cursor column, no gateway, no LogMiner, runs on serverless.
-- Oracle integrated CDC through LogMiner — `Beta`. 250 tables per pipeline. No RAC, Exadata RAC, physical standby or Autonomous Database.
-- MySQL integrated CDC — `GA` (15 Oct 2026). PostgreSQL integrated CDC — `Beta` (15 Nov 2026).
-- Data freshness for CDC pipelines — `Preview` (30 Oct 2026).
-- Zerobus Ingest — `GA`.
-- 100+ connectors, community connectors (`Beta`) and a free tier of 100 DBUs per day — `Announced` 16 Jun 2026.
-
-**From the trenches**
-- Index the cursor column, or every run scans the full table. Oracle does not maintain a last-updated column; the application must. A table without a cursor is read in full. [source](https://community.databricks.com/t5/data-engineering/lakeflow-connect-oracle-connector-vs-foreign-catalog-connector/td-p/176867)
-- Split tables over a few pipelines and run the heavy ones off-peak. CDC reads the primary, never a standby. [source](https://community.databricks.com/t5/data-engineering/best-practices-for-initial-large-scale-ingestion-from-on/td-p/155646)
-- A full refresh replaces the table and erases earlier row versions. The target is a replica, not a ledger. [source](https://community.databricks.com/t5/community-articles/your-lakeflow-connect-table-is-a-replica-not-a-ledger/td-p/177399)
-- Oracle CDC Beta: a triggered run after 100K deletes never ended and left 20 database sessions open (single source, no fix shown). [source](https://community.databricks.com/t5/data-engineering/title-oracle-cdc-pipeline-lakeflow-connect-never-terminates/td-p/166497)
-- For what stays on JDBC: Oracle `fetchSize` defaults to 10. Without all four partition options the read is single-threaded, and the bounds do not filter rows. [source](https://community.databricks.com/t5/data-engineering/databricks-performance-extracting-data-from-a-wide-table-in/td-p/149098)
-
-**Quick demo**
-1. Create a query-based pipeline on a table with an `updated_at` cursor.
-2. Update one row without touching the cursor. Insert one row with a NULL cursor.
-3. Run the pipeline. Neither row arrives. Fix the cursor and run again.
-
-**Progressive case step:** participants and contributions land incrementally.
-
-**Limits that bite:** one cursor column; NULL-cursor rows are skipped; no views; latest state only. CDC: archive logs kept at least 48 hours, LOBs over 10 MB arrive empty, `ORA-01354` without supplemental logging.
-
-### Block 1.2 — Storage and open formats
-
-**Goal:** stop hand-tuning tables and know what "managed" gives you in 2026.
+**Goal:** read an agent failure as a context problem and give every step a context budget.
 
 **What is new**
-- Predictive optimization is on by default for managed tables: it runs OPTIMIZE, VACUUM and ANALYZE.
-- Automatic liquid clustering — `GA` (12 Jun 2025). Default on new managed tables through automatic upgrades from 22 May 2026.
-- Catalog commits — `GA` (8 May 2026). Unity Catalog coordinates the table across engines. Prerequisite for multi-statement transactions.
-- Iceberg v3 and managed Iceberg — `GA`. External writes to managed Delta — `GA` (13 Oct 2026) `(verify)`.
-- OneLake: access to OneLake data — `GA`. Native Delta in OneLake — `Beta`.
-- External lineage — `GA`. UNDROP for catalogs and schemas — `GA` (Dec 2026).
+- Context engineering replaced prompt engineering as the working term in mid-2025. Anthropic's goal statement: find "the smallest possible set of high-signal tokens" that makes the outcome likely. [source](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Databricks Certified Context Engineer Associate — exam guide dated August 2026. 45 questions, 90 minutes, USD 200. It covers instructions, retrieval with AI Search, memory on Lakebase and MLflow, MCP, compaction and trimming, Unity Catalog governance, multi-agent context and empirical evaluation. [source](https://www.databricks.com/learn/certification/context-engineer-associate)
+- Two halves of the job: the window (what the model sees on each call) and the knowledge (metric definitions, business rules, table relationships). For data agents the second half fails most often. [source](https://delphina.ai/recently-published/what-is-context-engineering-for-ai-agents)
+- Four operations, each with a different price: load eagerly, fetch just in time, compact, hand to a sub-agent. Writing state outside the window is what makes the other four safe. [source](https://blogs.oracle.com/developers/what-is-context-engineering-the-four-operations-that-decide-whether-your-agent-survives-production)
+- Context rot: a model accepts far more tokens than it uses dependably. GPT-4o accepts 128,000 tokens and held up to about 8,000 on the NoLiMa test (as reported in the same source).
 
 **From the trenches**
-- `CLUSTER BY AUTO` picked no keys on a small table. Keys appeared after about 1 million rows and an hour of repeated scans. [source](https://community.databricks.com/t5/data-engineering/issue-with-auto-liquid-clustering/td-p/131841)
-- `CREATE OR REPLACE TABLE` without `CLUSTER BY AUTO` turns it off and drops the chosen columns. [source](https://community.databricks.com/t5/community-articles/stop-choosing-partition-keys-you-will-regret-a-practical-guide/td-p/175908)
-- One blog says AUTO does nothing below about 256 MB or with fewer than about ten pruning scans (single source, numbers not in the docs). [source](https://cosmosthrace.com/resources/databricks/databricks-liquid-clustering-when-to-switch)
-- Pipelines threw `CLUSTER_BY_AUTO_REQUIRES_PREDICTIVE_OPTIMIZATION` on materialized views (2025 thread, no resolution; docs now say it is supported). [source](https://community.databricks.com/t5/data-engineering/dlt-pipeline-amp-automatic-liquid-clustering-syntax/td-p/115388)
+- In a production tutor agent, retrieved payloads and old tool outputs dominated the input, not the chat history. Each call could pull up to 100k tokens of retrieved material and turns landed near 200k input tokens. [source](https://www.louisbouchard.ai/context-engineering-2026/)
+- Same system: median time to first token was about 22 seconds below 100k input tokens and about 76 seconds above 800k. Same source.
+- Lost in the middle: on a twenty-document window, accuracy started near 75%, fell to the mid-forties for facts in the middle, and that dip was below the score with no documents at all (chart shown in the same talk).
+- Stale context fails quietly: "the SQL runs, the chart renders, and the number is wrong" (vendor source). [source](https://delphina.ai/recently-published/what-is-context-engineering-for-ai-agents)
+- The context budget is a per-step table: instructions, live task state, retrieved evidence, memory, tool definitions, each with a loading policy. [source](https://blogs.oracle.com/developers/what-is-context-engineering-the-four-operations-that-decide-whether-your-agent-survives-production)
 
 **Quick demo**
-1. `ALTER TABLE ... CLUSTER BY AUTO` on a small table. `DESCRIBE DETAIL` shows no keys.
-2. Open the History tab and read the `AUTO LIQUID` "Not applied" reason.
-3. Query `system.storage.predictive_optimization_operations_history` for what ran last night.
+1. Ask an agent "why is this participant likely to withdraw?" with every tool and every table description loaded. Open the MLflow trace and read the input tokens per span.
+2. Fill in the context budget table for that step on screen.
+3. Remove the unused tools and scope the retrieval. Run again and compare tokens, latency and the answer.
 
-**Progressive case step:** the contributions table becomes a managed table with automatic clustering.
+**Progressive case step:** the retention question gets a context budget.
 
-**Limits that bite:** Unity Catalog managed tables only; predictive optimization required; DBR 15.4 LTS or above; `OPTIMIZE EXTENDED` is Beta.
+**Limits that bite:** the dependable-length numbers come from 2024 and 2025 benchmarks; the source found no such measurement for current frontier models. Measure on your own workload.
 
-### Block 1.3 — Engine and performance
+### Block 1.2 — Select: retrieval, just-in-time context and memory
 
-**Goal:** pick the right runtime and read a slow query the 2026 way.
+**Goal:** decide what is loaded on every step and what is fetched only when a step needs it.
 
 **What is new**
-- DBR 18 LTS (Spark 4.1) — LTS since 10 Jun 2026, supported to June 2029. The safe pin for production.
-- DBR 19 — `GA` (23 Jul 2026). JDK 21 only; about 90 Python packages removed. Spark version 4.2 or 4.3 `(verify)`.
-- Query performance insights — `GA` (30 Nov 2026). Flags missing statistics, small files, skew and wide projection, with recommendations.
-- Serverless performance modes — `GA`. Performance-optimized is the default. Standard mode starts in 4 to 6 minutes and uses fewer DBUs.
-- Real-time mode for Structured Streaming — `GA`, date `(verify)`: sources give 19 Mar 2026 for Structured Streaming and 29 Oct 2026 for pipelines.
+- Just-in-time loading: keep identifiers in context (paths, stored queries, links) and fetch the content on demand. [source](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Skills are just-in-time instructions: names and short descriptions stay visible, bodies load only on use. Unity Catalog agent skills — `Beta` (Aug 2026). Detail in block 2.2.
+- Agent memory on Lakebase — `Beta`. A workspace admin turns on the "Agent Memory Sessions" preview. A memory store holds entries with `actor_id`, `path`, `content` and a `description` used for retrieval; agents list or search them. [source](https://docs.databricks.com/aws/en/agents/agent-memory/managed-memory)
+- Sessions hold the state of one interaction; memory holds durable facts across interactions. [source](https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents)
+- Memory pipelines — `Beta`. Distill, merge and maintain: they read a session store and write durable facts to a memory store. Manual, scheduled about every 24 hours, or always-on. Needs `databricks-agentbricks` 0.7.0 or above. [source](https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines)
+- Self-managed agent memory on Lakebase is now labelled legacy.
 
 **From the trenches**
-- DBR 19 removes `plotly`, `seaborn`, `openai` and `pyodbc` among others. Run the import check before any upgrade (documented, not a field report). [source](https://learn.microsoft.com/en-us/azure/databricks/release-notes/runtime/19)
-- DBR 18 LTS moves to JDK 21 and changes `regr_r2` (documented). [source](https://learn.microsoft.com/en-us/azure/databricks/release-notes/runtime/18)
-- Compare DBUs per run, not rates, using `product_features.performance_target` in `system.billing.usage`. [source](https://datapace.ai/blog/databricks-serverless-pricing)
-- No independent field report was found for query performance insights; it is too new. Say so in class and collect the room's experience.
+- Order of context for a Genie Agent: well-documented datasets first, then example SQL, then SQL expressions, and plain-text instructions last and sparingly. Too many instructions hurt. Aim for about five tables; 30 is the hard limit per agent. [source](https://community.databricks.com/t5/data-engineering/context-engineering-for-genie/td-p/164453)
+- "Whatever your benchmark questions fail on" decides what goes into the context layer. Do not model everything up front. Same source.
+- GraphRAG against plain hybrid retrieval on 41 real cases: both cited the correct source every time and tied on recall at 76%. GraphRAG sent 61% more input tokens and cost 44% more per turn. The team kept hybrid retrieval. [source](https://www.louisbouchard.ai/context-engineering-2026/)
+- A memory pipeline can rewrite, merge, split or delete any entry under an actor it processes, including entries the agent saved itself (documented). [source](https://docs.databricks.com/aws/en/agents/agent-memory/memory-pipelines)
+- API calls must pass `"actor"`, or memory splits per session (CLI 0.5.1, single source). [source](https://qiita.com/taka_yayoi/items/d2eaadcf24c378a824d7)
 
 **Quick demo**
-1. Run a deliberately bad query: wide projection, skewed join, no statistics.
-2. Open the query profile and read each insight.
-3. Fix them one by one and re-run.
+1. Create a memory store, save one preference for an actor and search for it.
+2. Start a second session and show the recall. Repeat without the actor and show the split.
+3. Run a memory pipeline over the session store and read what it kept and what it skipped.
 
-**Progressive case step:** the join between participants and contributions is profiled and fixed.
+**Progressive case step:** the retention agent remembers which plan and which source of truth each analyst works with.
 
-**Limits that bite:** standard mode is not available for notebooks; real-time mode needs Kafka or Event Hubs sources, not Delta.
+**Limits that bite:** memory is Beta: 50 stores per workspace and access control at store level only. Scheduled pipelines run about every 24 hours with no cron option. One pipeline per pair of stores and one run at a time. Always-on runs start after 10 new items or 30 minutes of inactivity. Billing is the Lakebase instance plus serverless compute and model calls.
 
-### Block 1.4 — Cost and FinOps
+### Block 1.3 — Compress and isolate: compaction, caching and sub-agents
 
-**Goal:** know what each job costs and who pays for it.
+**Goal:** choose when to compact, protect the rules that must survive, and decide what a sub-agent may return.
 
 **What is new**
-- System tables: `billing.usage`, `billing.list_prices`, `lakeflow.job_run_timeline`. Pipeline system tables — `GA` (21 Oct 2026).
-- Serverless usage policies (formerly budget policies) — `Preview`.
-- Serverless cost controls (29 Oct 2026): access controls `GA` (3 Aug 2026), rate limits `Beta`, compute tags `Beta`.
-- Query tags — `GA` (Sep 2026).
-- Budgets alert only. They never stop spend.
-- Azure Standard tier retired; remaining workspaces auto-upgrade to Premium from 1 Oct 2026.
+- The compaction ladder, cheapest first: truncate one tool output, trim to the last N turns, clear consumed tool results; then summarize with a model; then offload detail to files and keep a pointer. [source](https://www.louisbouchard.ai/context-engineering-2026/)
+- Prompt caching changes the math. A cache hit needs the earlier context resent unchanged, so every summary rewrites the prefix and is billed at full price. Same source.
+- The Manus team calls the cache hit rate "the single most important metric for a production-stage AI agent" and reported cached input at USD 0.30 against USD 3 per million tokens on Claude Sonnet (as quoted in the next source).
+- Isolation: a sub-agent keeps its trace out of the parent's window. The parent receives a claim in place of evidence. [source](https://blogs.oracle.com/developers/what-is-context-engineering-the-four-operations-that-decide-whether-your-agent-survives-production)
+- Long-horizon techniques named by Anthropic: compaction, structured note-taking and sub-agent architectures. [source](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
 **From the trenches**
-- Usage policies do not tag existing jobs, and pipelines triggered by a job do not inherit its policy. `budget_policy_id` is deprecated for `usage_policy_id`, which breaks old dashboards (single source). [source](https://www.celestinfo.com/databricks-cost-control-system-tables-policies.html)
-- Tags only affect future usage. [source](https://www.dsstream.com/post/databricks-cost-optimization)
-- A mandated `Env` tag ended up as "Prod", "prod", "PROD", "Production" and "main". Governed tags fixed it (single source). [source](https://community.databricks.com/t5/community-articles/building-a-practical-cost-governance-model-on-databricks/td-p/175213)
-- Usage records lag by hours. Run the comparison jobs the day before the demo.
-- Honest gap: only vendor and consultancy posts were found for serverless performance modes. No practitioner report.
+- With prompt caching, keeping the full history beat every summarization strategy tested on cost, latency and recall at once. [source](https://www.louisbouchard.ai/context-engineering-2026/)
+- Capping every tool output at a stable size cut cost per turn by 38% with no measurable loss in recall. It shrinks the context without rewriting the cached prefix. Same source.
+- Name the constraint before compacting: the window does not fit, the cached input price is above roughly USD 0.55 per million tokens, or quality rot was measured. Same source.
+- ConstraintRot benchmark, June 2026: 1,323 runs over seven model families. When the policy survived the summary, violations stayed at zero; when the summary dropped it, they reached 38%. Single-author preprint, not replicated. [source](https://blogs.oracle.com/developers/what-is-context-engineering-the-four-operations-that-decide-whether-your-agent-survives-production)
+- Sub-agent failure modes: a confident summary of a failed search, and inherited credentials. Same source.
 
 **Quick demo**
-1. Join `billing.usage`, `list_prices` and `job_run_timeline` to list the ten most expensive jobs.
-2. Show one job's DBUs per run in performance-optimized and standard mode.
-3. Attach a usage policy and show where the tag appears.
+1. Give the agent the rule "never show a CPF or a balance" at turn 1. Run a long session, force a summary and probe the rule.
+2. Pin the rule in the instructions, outside the summarized history. Probe again.
+3. Cap the tool outputs and compare tokens per turn in the trace.
 
-**Progressive case step:** the ingestion from block 1.1 gets a price tag and an owner.
+**Progressive case step:** the rule about CPF and balance survives a long session.
 
-**Limits that bite:** budgets are alerts, not caps; usage policies are Preview.
+**Limits that bite:** these results are from one workload and one preprint. The price threshold depends on the provider. Whether Unity Gateway reports cached tokens is not confirmed (see the checks).
+
+### Block 1.4 — Measure the context: tracing and evaluation
+
+**Goal:** prove that a context change helped, with traces, benchmark questions and judges.
+
+**What is new**
+- MLflow 3: tracing `GA`, trace storage in Unity Catalog `GA` (Jul 2026), evaluation with judges `GA`, production monitoring `Beta`.
+- The same scorers run offline and in production, so development and monitoring share one definition of quality. [source](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/concepts/eval-harness)
+- Multi-turn judges score a whole conversation; the assessment is attached to the first trace of the session. [source](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring)
+- The certification lists "evaluating context engineering decisions empirically" as an exam topic. [source](https://www.databricks.com/learn/certification/context-engineer-associate)
+
+**From the trenches**
+- Write the benchmark questions with expected answers before tuning anything, then iterate against them. [source](https://community.databricks.com/t5/data-engineering/context-engineering-for-genie/td-p/164453)
+- One team's production defaults scored 38% on memory probes and cost twice as much as doing nothing, yet a blind judge rated the answers as good. Answer quality alone does not show forgetting; add recall probes. [source](https://www.louisbouchard.ai/context-engineering-2026/)
+- Track cache hit rate, abnormally long outputs and user frustration. Same source.
+- Without a Unity Catalog trace location, an experiment caps at 100,000 traces (vendor source). Sample expensive judges at 0.05 to 0.2. [source](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring)
+
+**Quick demo**
+1. Write ten benchmark questions with expected answers for the withdrawal case.
+2. Run `mlflow.genai.evaluate()` on two versions of the context from block 1.1.
+3. Open one failing trace and find the missing or buried context.
+
+**Progressive case step:** the retention agent has a benchmark set and a baseline score.
+
+**Limits that bite:** production monitoring is Beta. Judges cost tokens. Judges miss recall failures unless a probe asks for the fact.
 
 ---
 
-## Day 2 — The data becomes a product
+## Day 2 — Tools and multi-agents
 
-### Block 2.1 — Spark Declarative Pipelines
+### Block 2.1 — The context layer on Databricks: Genie Ontology, metric views and AI Search
+
+**Goal:** give people and agents one governed definition of each metric and one searchable index of the plan regulations.
+
+**What is new**
+- Genie Ontology — `GA` (9 Nov 2026). Modeled knowledge (metric views, Domains, Pages, certification) plus knowledge learned from queries and dashboards. External agents read it through `system.ai.genie_one_mcp`. [source](https://pub.towardsai.net/giving-your-ai-coworker-enterprise-context-with-databricks-genie-a3bc8113790f)
+- Domains and Discover — `GA` (8 Oct 2026). Pages — `GA` (11 Nov 2026). Wikis — `Beta`. Business Glossary — `Announced`.
+- Metric views: parameters `GA` (Nov 2026), window measures `GA` (Oct 2026), relationships `Beta` (30 Oct), materialization `Preview`.
+- AI Functions: `ai_parse_document` `GA` (Apr 2026), `ai_extract` `GA` (Jun 2026), `ai_classify` `GA`, `ai_query` `GA` (Jun 2026). `ai_prep_search`, `ai_search`, `ai_enrich` — `Beta`.
+- AI Search (formerly Vector Search): storage-optimized endpoints `GA` (May 2026), hybrid search `GA`, reranker `GA` (Dec 2025), full-text search `Beta`. Empty endpoints are free (Mar 2026). Lakebase Search — `Beta`.
+
+**From the trenches**
+- Treat metric views as the anchor of the context layer. How the Ontology weighs each input is only partly documented, so build the documented parts first. [source](https://community.databricks.com/t5/data-engineering/context-engineering-for-genie/td-p/164453)
+- Accuracy before and after curation, as reported by three teams: 8 of 15 to 12 of 15; 60–70% to 80–90%; 40% to 97% with metric views. Collected by a competing vendor; the original reports were not opened. [source](https://colrows.com/blogs/databricks-genie-semantic-layer)
+- "Certify your top twenty metrics first." [source](https://community.databricks.com/t5/community-articles/databricks-as-a-semantic-engine-why-the-semantic-layer-was-never/td-p/165741)
+- Without metric view relationships, Genie guessed the joins and sometimes got them wrong. [source](https://www.advancinganalytics.co.uk/blog/why-databricks-metric-view-relationships-form-the-cornerstone-of-the-semantic-layer-in-the-agentic-era)
+- AI Search: default to Triggered sync; Continuous raises cost over time. Dropping a column or changing a type breaks the sync until the index is rebuilt. Idle endpoints keep billing. [source](https://queryplane.com/blog/databricks-vector-search-in-practice/)
+- `ai_parse_document` was unreliable for exact names and identifiers on digital PDFs. PyMuPDF plus `ai_query` was cheaper; keep `ai_parse_document` for scans and complex tables (single source). [source](https://community.databricks.com/t5/generative-ai/testing-ai-parse-document-vs-pymupdf-for-pdf-extraction/td-p/151056)
+
+**Quick demo**
+1. Ask Genie "what is the withdrawal rate this year?" over the raw tables.
+2. Create a metric view for withdrawal rate, certify it and add it to a Domain. Ask again and compare the answer and the citation.
+3. Parse one plan-regulation PDF, index the chunks and run one question with hybrid search and the reranker.
+
+**Progressive case step:** "withdrawal rate" exists as one certified metric and the plan regulations are searchable.
+
+**Limits that bite:** metric view materialization is not allowed on sources with row filters or masks (single source). Storage-optimized endpoints support Triggered sync only. Hybrid search caps the query at 1,024 words and uses about 4x the resources of ANN. `ai_parse_document` takes 500 pages and 100 MB per document. For Brazil, Genie Agents Agent mode, AI Functions v2, pay-per-token models and the reranker are listed as "Available*". [source](https://learn.microsoft.com/en-us/azure/databricks/resources/designated-services)
+
+### Block 2.2 — Tools: Unity Gateway, MCP and skills
+
+**Goal:** put one governed door in front of every model, tool, skill and coding agent.
+
+**What is new**
+- Unity Gateway (formerly AI Gateway) — `GA` (Aug 2026); API `GA` (Sep 2026). Models, MCP services, agents and skills are Unity Catalog securables.
+- Budgets with daily thresholds (12 Nov 2026). Custom Python policies — `Beta` (11 Nov). Insights — `Beta` (17 Nov). Smart Routing — `Beta`.
+- Governs Claude Code, Codex and Copilot through the `ug` CLI. Admins set default models, MCP servers, skills and spending policies in one place. [source](https://www.databricks.com/blog/deploy-and-manage-coding-agents-scale-unity-gateway-cli)
+- Managed MCP services in `system.ai`: `genie_one_mcp` `GA` (Sep 2026); `dbsql`, `sandbox`, `web_search` — `Beta`.
+- Unity Catalog agent skills — `Beta` (Aug 2026). A skill is a folder in the open `SKILL.md` format, published to a schema and shared by grant. Sharing through the Marketplace `GA` (24 Nov 2026). [source](https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills)
+
+**From the trenches**
+- At Databricks itself, 500 to 1,000 engineers hit a single monthly limit every month. The fix was a small daily limit with self-service acknowledgement plus a high monthly limit with manager approval (vendor source). [source](https://www.databricks.com/blog/how-databricks-manages-its-own-coding-agent-spend-unity-ai-gateway-budgets)
+- Budgets are approximate. In-flight requests are not interrupted, and provisioned throughput and direct Model Serving traffic are not tracked. [source](https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/budgets)
+- Agents match a skill by its description, so a skill that matches every task is picked for every task. Keep skills narrow. [source](https://hiflylabs.com/blog/2026/10/8/databricks-unity-gateway-coding-agents)
+- The SQL MCP felt production-ready; default agents to `execute_sql_read_only`. The Genie MCP misroutes when agent descriptions are generic (single source). [source](https://community.databricks.com/t5/community-articles/mcp-on-databricks/td-p/160791)
+- A grant on an external MCP server is not a grant on what its tools do. Read the tool list before sharing (single source). [source](https://www.getorchestra.io/guides/databricks-mcp)
+- Gateway rate limits did not apply to `ai_query` batch, only usage tracking (2025 thread from the AI Gateway era; re-check on Unity Gateway). [source](https://community.databricks.com/t5/generative-ai/ai-query-not-affected-by-ai-gateway-s-rate-limits/td-p/134257)
+
+**Quick demo**
+1. Set a small per-user daily budget on one model service, trip it live and query `system.ai_gateway.usage`.
+2. Call `system.ai.dbsql` with `execute_sql_read_only` from a coding agent.
+3. Publish one skill that describes the team's pipeline framework and load it in the coding agent through the `ug` CLI.
+
+**Progressive case step:** the models, the tools and the team's framework skill are governed and budgeted.
+
+**Limits that bite:** without the "Enhanced Unity Gateway" preview, Beta MCP services return `The MCP service is administratively suspended.` The workspace endpoint `/api/2.0/mcp/sql` bypasses gateway tracing and policies. The old Genie MCP endpoint reached end of life on 30 Nov 2026. Service principals cannot use MCP tools in Genie Agents.
+
+### Block 2.3 — Agent Bricks: Agent Runtime, CLI and durable execution
+
+**Goal:** build a code-first agent, deploy it and know how it recovers.
+
+**What is new**
+- Knowledge Assistant and Supervisor Agent are legacy since 12 Oct 2026. No-code goes to Genie Agents; code goes to the Agent Bricks CLI.
+- Agent Bricks CLI — `Beta` (Sep 2026). Agent Runtime hosts agents built with any framework or harness on Databricks Apps.
+- AgentKit adds durable execution so that runs survive restarts and crashes. Databricks Sandbox runs agent code in isolation. [source](https://docs.databricks.com/aws/en/agents/concepts/)
+- Managed sessions and memory bind to a deployed agent (block 1.2).
+- Genie ("always-on Genie") launch on 11 Nov 2026 — `(verify)` scope before presenting.
+
+**From the trenches**
+- CLI 0.3.0: a live agent in 188 seconds, but the default model returned 404 and deploy stopped until memory and sessions were unbound. [source](https://wiliamrosa.github.io/posts/agent-bricks-cli-beta-teste-pratico/)
+- CLI 0.5.1: `agentbricks dev` does not use bound stores, so memory is off locally (single source). [source](https://qiita.com/taka_yayoi/items/d2eaadcf24c378a824d7)
+- Recovery can re-run agent code, so external tool calls must be idempotent. Without an `@app.recover` handler it is off. [source](https://docs.databricks.com/aws/en/agents/deploy/agent-runtime)
+- The Knowledge Assistant to Genie Agent migration does not copy examples, traces, permissions or the serving endpoint, and is unavailable when a source is an AI Search index. [source](https://docs.databricks.com/aws/en/agents/agent-bricks/knowledge-assistant-migrate-to-genie-agents)
+- Deleting an agent deployment left its Lakebase project behind and later hit the project limit. Clean up projects explicitly. [source](https://medium.com/lab-notes/agent-bricks-cli-beta-on-databricks-free-edition-a-live-agent-in-188-seconds-72839cbca91b)
+
+**Quick demo**
+1. `agentbricks init`, then `dev`: show that memory is off locally.
+2. `deploy`, bind the memory store from block 1.2 and call the agent.
+3. Open the MLflow trace and one judge result from block 1.4.
+
+**Progressive case step:** the retention agent is deployed and answers "why is this participant likely to withdraw, and what does the regulation allow?"
+
+**Limits that bite:** deployment name is 17 characters at most. Model Serving is labelled legacy for agents. Recovery in production has no independent field reports yet.
+
+### Block 2.4 — Multi-agent systems: orchestrator, subagents and Omnigent
+
+**Goal:** split one agent into several only when it pays, and make the routing visible.
+
+**What is new**
+- The documented pattern is an orchestrator that treats each subagent as a tool and routes by instructions. Subagent types: another Databricks Apps agent, a Genie Agent through the built-in MCP server, or a serving endpoint. [source](https://docs.databricks.com/aws/en/agents/custom-agents/multi-agent-apps)
+- That page and its template (`agent-openai-agents-sdk-multiagent`) use the legacy agent server. New multi-agent systems go through the Agent Bricks CLI. Same source.
+- Genie Agents as subagents — `Beta` (Dec 2026).
+- Omnigent: an open-source meta-harness (Apache 2.0) that supervises several coding agents in one session, such as Claude Code and Codex, plus custom agents declared in YAML. [source](https://github.com/omnigent-ai/omnigent)
+- Omnigent on Databricks — `Beta`. Databricks runs the server; the runner works on your machine or in a Databricks Sandbox; models come through Unity Gateway. [source](https://atlan.com/know/ai-agent/databricks/databricks-omnigent-agent-runtime/)
+
+**From the trenches**
+- Description quality decides routing: the orchestrator picks a subagent from its description and from the orchestrator instructions (documented). [source](https://docs.databricks.com/aws/en/agents/custom-agents/multi-agent-apps)
+- Granting `CAN_USE` with the service principal's display name succeeds and grants nothing. Use the client ID from `databricks apps get` (documented). Same source.
+- `bundle deploy` uploads the app and does not start it. Run `bundle run` (documented). Same source.
+- One production team runs a single agent on purpose: "No agent swarm." Start with one agent and split when a measured constraint forces it. [source](https://www.louisbouchard.ai/context-engineering-2026/)
+- A sub-agent returns a claim, not evidence. Ask it for sources and identifiers, not only a summary (block 1.3).
+- Honest gap: no independent field report was found on Omnigent on Databricks in production.
+
+**Quick demo**
+1. Configure an orchestrator with two subagents: a Genie Agent over the certified withdrawal metric and the regulations agent from block 2.3.
+2. Ask one question that needs both and open the trace to read the routing.
+3. Make one subagent description generic and watch the misroute.
+
+**Progressive case step:** the retention system is an orchestrator with a numbers agent and a regulations agent.
+
+**Limits that bite:** the orchestrator template is on the legacy agent server. `CAN_USE` on a target app cannot be declared in a bundle; grant it after deployment. Service principals cannot use MCP tools in Genie Agents. Omnigent on Databricks is Beta.
+
+---
+
+## Day 3 — Advanced pipelines and warehousing
+
+### Block 3.1 — Spark Declarative Pipelines
 
 **Goal:** build bronze, silver and gold declaratively and keep refreshes incremental.
 
@@ -218,7 +333,36 @@ One dataset runs through the whole week: Funcef participants and their contribut
 
 **Limits that bite:** incremental refresh needs serverless and row tracking; NULL sequence values are unsupported in AUTO CDC. No field reports were found for the Pipelines Editor or Designer.
 
-### Block 2.2 — Data warehousing: Databricks SQL in 2026
+### Block 3.2 — Storage and performance
+
+**Goal:** stop hand-tuning tables, pick the right runtime and read a slow query the 2026 way.
+
+**What is new**
+- Predictive optimization is on by default for managed tables: it runs OPTIMIZE, VACUUM and ANALYZE.
+- Automatic liquid clustering — `GA` (12 Jun 2025). Default on new managed tables through automatic upgrades from 22 May 2026.
+- Catalog commits — `GA` (8 May 2026). Unity Catalog coordinates the table across engines. Prerequisite for multi-statement transactions.
+- Managed Iceberg — `(verify)`: the earlier research says `GA`; the November 2026 release notes list managed Iceberg tables as `Beta`.
+- DBR 18 LTS (Spark 4.1) — LTS since 10 Jun 2026, supported to June 2029. The safe pin for production. DBR 19 — `GA` (23 Jul 2026): JDK 21 only, about 90 Python packages removed, Spark version 4.2 or 4.3 `(verify)`.
+- Query performance insights — `GA` (30 Nov 2026). Flags missing statistics, small files, skew and wide projection, with recommendations.
+- Serverless performance modes — `GA`. Performance-optimized is the default. Standard mode starts in 4 to 6 minutes and uses fewer DBUs.
+
+**From the trenches**
+- `CLUSTER BY AUTO` picked no keys on a small table. Keys appeared after about 1 million rows and an hour of repeated scans. [source](https://community.databricks.com/t5/data-engineering/issue-with-auto-liquid-clustering/td-p/131841)
+- `CREATE OR REPLACE TABLE` without `CLUSTER BY AUTO` turns it off and drops the chosen columns. [source](https://community.databricks.com/t5/community-articles/stop-choosing-partition-keys-you-will-regret-a-practical-guide/td-p/175908)
+- DBR 19 removes `plotly`, `seaborn`, `openai` and `pyodbc` among others. Run the import check before any upgrade (documented, not a field report). [source](https://learn.microsoft.com/en-us/azure/databricks/release-notes/runtime/19)
+- Compare DBUs per run, not rates, using `product_features.performance_target` in `system.billing.usage`. [source](https://datapace.ai/blog/databricks-serverless-pricing)
+- No independent field report was found for query performance insights; it is too new. Say so in class and collect the room's experience.
+
+**Quick demo**
+1. `ALTER TABLE ... CLUSTER BY AUTO` on a small table. Open the History tab and read the `AUTO LIQUID` "Not applied" reason.
+2. Run a deliberately bad query: wide projection, skewed join, no statistics. Open the query profile and read each insight.
+3. Fix them one by one and re-run.
+
+**Progressive case step:** the contributions table is managed with automatic clustering, and its join with participants is profiled and fixed.
+
+**Limits that bite:** automatic clustering needs Unity Catalog managed tables, predictive optimization and DBR 15.4 LTS or above. Standard mode is not available for notebooks. Real-time mode needs Kafka or Event Hubs sources, not Delta.
+
+### Block 3.3 — Data warehousing: Databricks SQL in 2026
 
 **Goal:** run a full warehouse workload in SQL, with transactions, on one serverless warehouse.
 
@@ -250,7 +394,7 @@ One dataset runs through the whole week: Funcef participants and their contribut
 
 **Limits that bite:** transactions need catalog commits on every table written. Stored procedures GA date was not found. All published benchmarks are vendor-run. No warehouse price change was found.
 
-### Block 2.3 — Real-time and operational: Lakehouse//RT, Lakebase and LTAP
+### Block 3.4 — Real-time and operational: Lakehouse//RT, Lakebase and LTAP
 
 **Goal:** understand the three Data + AI Summit 2026 announcements that remove the separate serving layer and the separate operational database.
 
@@ -268,157 +412,19 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - Governance is only partly unified today: Unity Catalog governs analytical access; Postgres privileges still govern transactional access. Same source.
 - A competitor's critique worth debating: no published P99, freshness still depends on the batch pipeline, no production reference at scale. [source](https://startree.ai/resources/databricks-lakehouse-rt-vs-startree)
 - One independent benchmark exists (single source). [source](https://www.sunnydata.ai/blog/databricks-rt-lakehouse-benchmark-results)
-- Deleting an agent deployment left its Lakebase project behind and later hit the project limit. Clean up projects explicitly. [source](https://medium.com/lab-notes/agent-bricks-cli-beta-on-databricks-free-edition-a-live-agent-in-188-seconds-72839cbca91b)
 
 **Quick demo**
 1. If the Beta is enabled: run one selective query on a serverless warehouse and on a Lakehouse//RT warehouse. Compare latency.
 2. Run a heavy query on the RT warehouse to show the guardrail error.
 3. Fallback without the Beta: create a Lakebase branch, write a row, and read the registered table from Unity Catalog.
 
-**Progressive case step:** the participant lookup is served with low latency for an application.
+**Progressive case step:** the participant lookup is served with low latency for the retention agent and for an application.
 
 **Limits that bite:** Beta; compliance security profile not supported; availability in Brazil South not confirmed. LTAP has no GA date.
 
-### Block 2.4 — Semantic layer: Genie Ontology and metric views
-
-**Goal:** define each business metric once and let people and agents read the same definition.
-
-**What is new**
-- Genie Ontology — `GA` (9 Nov 2026). Modeled knowledge (metric views, Domains, Pages, certification) plus knowledge learned from queries and dashboards.
-- Domains and Discover — `GA` (8 Oct 2026). Pages — `GA` (11 Nov 2026). Wikis — `Beta`. Business Glossary — `Announced`.
-- Metric views: parameters `GA` (Nov 2026), window measures `GA` (Oct 2026), relationships `Beta` (30 Oct), materialization `Preview`.
-- Genie Agents: MCP tools `GA` (20 Nov 2026), Agent mode, Genie Agents as subagents `Beta` (Dec 2026).
-- Genie for Teams and Microsoft 365 Copilot — `Beta`.
-
-**From the trenches**
-- Accuracy before and after curation, as reported by three teams: 8 of 15 to 12 of 15; 60–70% to 80–90%; 40% to 97% with metric views. Collected by a competing vendor; the original reports were not opened. [source](https://colrows.com/blogs/databricks-genie-semantic-layer)
-- "Certify your top twenty metrics first." [source](https://community.databricks.com/t5/community-articles/databricks-as-a-semantic-engine-why-the-semantic-layer-was-never/td-p/165741)
-- Two Genie spaces gave two revenue numbers because each defined revenue in its own instructions (snippet only). [source](https://levelup.gitconnected.com/the-genie-trap-battle-between-metric-views-vs-configuration-dacb59bfee61)
-- Without metric view relationships, Genie guessed the joins and sometimes got them wrong. [source](https://www.advancinganalytics.co.uk/blog/why-databricks-metric-view-relationships-form-the-cornerstone-of-the-semantic-layer-in-the-agentic-era)
-- No field reports exist yet for Genie Ontology, Domains, Pages or certification. They are too new.
-
-**Quick demo**
-1. Ask Genie "what is the withdrawal rate this year?" over the raw tables.
-2. Create a metric view for withdrawal rate, certify it and add it to a Domain.
-3. Ask the same question again and compare the answer and the citation.
-
-**Progressive case step:** "withdrawal rate" exists as one certified metric.
-
-**Limits that bite:** metric view materialization is not allowed on sources with row filters or masks (single source). Genie Agents Agent mode is listed as "Available*" for Brazil; check cross-geography processing.
-
 ---
 
-## Day 3 — The data predicts and acts
-
-### Block 3.1 — Machine learning: Feature Views and MLflow 3
-
-**Goal:** train and ship a tabular model with governed features and an approval step.
-
-**What is new**
-- Feature Views — `GA` (12 Oct 2026). Point-in-time correct training sets.
-- MLflow 3 — `GA`. Models in Unity Catalog with Champion and Challenger aliases.
-- Deployment jobs — `Preview`.
-- `ai_query` — `GA` (Jun 2026). It scores a classic model only through a Model Serving endpoint; `fe.score_batch` or a Spark UDF is the batch alternative.
-- AutoML classification is still documented and needs a Databricks Runtime ML cluster.
-
-**From the trenches**
-- Deployment jobs: the first run always fails at the approval task. The job runs as the model owner, so make the owner a service principal (documented behavior). [source](https://docs.databricks.com/aws/en/mlflow/deployment-job)
-- AutoML behind a private network: serverless runs failed until `pypi.org` and `files.pythonhosted.org` were on the egress allowlist. A reply says DBR 18.0 ML no longer preinstalls AutoML (single source). [source](https://community.databricks.com/t5/machine-learning/automl-on-azure-databricks-as-of-june-2026/td-p/160244)
-- Model aliases defined in a bundle were not applied although the deploy succeeded (single source, thread not opened). [source](https://community.databricks.com/t5/data-engineering/dab-registered-model-aliases-not-being-applied-to-unity-catalog/m-p/140520)
-- No field reports were found for Feature Views or batch scoring.
-
-**Quick demo**
-1. Register a new version of the withdrawal model.
-2. Watch the deployment job fail at `Approval_Check`.
-3. Click Approve and watch the repaired run continue.
-
-**Progressive case step:** a score per participant is written to a gold table.
-
-**Limits that bite:** Feature Views reject DATE and TIMESTAMP entity columns; the label column must not exist in the source tables. Deployment-job approval is experimental.
-
-### Block 3.2 — RAG and vector: AI Functions and AI Search
-
-**Goal:** turn PDFs into a searchable index using SQL, and know what each choice costs.
-
-**What is new**
-- AI Functions: `ai_parse_document` `GA` (Apr 2026), `ai_extract` `GA` (Jun 2026), `ai_classify` `GA`, `ai_query` `GA` (Jun 2026). `ai_prep_search`, `ai_search`, `ai_enrich` — `Beta`.
-- AI Search (formerly Vector Search): storage-optimized endpoints `GA` (May 2026), hybrid search `GA`, reranker `GA` (Dec 2025), full-text search `Beta`. Empty endpoints are free (Mar 2026).
-- AI Functions spend counts in Unity Gateway budgets since 1 Nov 2026.
-
-**From the trenches**
-- The endpoint showed ONLINE at once, but the index stayed "pending" for about 14 minutes. The reranker was not enabled in that workspace and the query asking for it failed (single source). [source](https://blog.leopardcode.ai/en/retrieval-pgvector-azure-ai-search-databricks/)
-- Default to Triggered sync; Continuous raises cost over time. Dropping a column or changing a type breaks the sync until the index is rebuilt. Idle endpoints keep billing. [source](https://queryplane.com/blog/databricks-vector-search-in-practice/)
-- Capacity is set from the source table size at index creation. Creating on a 10k-row sample and then loading 5M rows starts too small (single source). [source](https://kanerika.com/blogs/databricks-vector-search/)
-- `ai_parse_document` was unreliable for exact names and identifiers on digital PDFs. PyMuPDF plus `ai_query` was cheaper; keep `ai_parse_document` for scans and complex tables (single source). [source](https://community.databricks.com/t5/generative-ai/testing-ai-parse-document-vs-pymupdf-for-pdf-extraction/td-p/151056)
-- Batch `ai_query`: send the full dataset in one query and set `failOnError => false` so failed rows can be re-run. [source](https://community.databricks.com/t5/generative-ai/ai-query-execution/td-p/177469)
-
-**Quick demo**
-1. Parse one plan-regulation PDF and index the chunks.
-2. Run the same question three ways: ANN, hybrid, hybrid with the reranker.
-3. Show the added latency, or the error when the reranker is off.
-
-**Progressive case step:** plan regulations are searchable.
-
-**Limits that bite:** storage-optimized endpoints support Triggered sync only. Hybrid search caps the query at 1,024 words and uses about 4x the resources of ANN. Index rows are limited to 100 KB and 50 columns. `ai_parse_document` takes 500 pages and 100 MB per document. For Brazil, `ai_parse_document` v2, `ai_extract` v2, `ai_classify` v2, pay-per-token models and the reranker are listed as "Available*". [source](https://learn.microsoft.com/en-us/azure/databricks/resources/designated-services)
-
-### Block 3.3 — Unity Gateway and MCP
-
-**Goal:** put one governed door in front of every model, tool and coding agent.
-
-**What is new**
-- Unity Gateway (formerly AI Gateway) — `GA` (Aug 2026); API `GA` (Sep 2026). Models, MCP services, agents and skills are Unity Catalog securables.
-- Budgets with daily thresholds (12 Nov 2026). Custom Python policies — `Beta` (11 Nov). Insights — `Beta` (17 Nov). Smart Routing — `Beta`.
-- Governs Claude Code, Codex and Copilot through the `ug` CLI.
-- Managed MCP services in `system.ai`: `genie_one_mcp` `GA` (Sep 2026); `dbsql`, `sandbox`, `web_search` — `Beta`.
-- Unity Catalog agent skills — `Beta` (Aug 2026); sharing through the Marketplace `GA` (24 Nov 2026).
-
-**From the trenches**
-- At Databricks itself, 500 to 1,000 engineers hit a single monthly limit every month. The fix was a small daily limit with self-service acknowledgement plus a high monthly limit with manager approval (vendor source). [source](https://www.databricks.com/blog/how-databricks-manages-its-own-coding-agent-spend-unity-ai-gateway-budgets)
-- Budgets are approximate. In-flight requests are not interrupted, and provisioned throughput and direct Model Serving traffic are not tracked. [source](https://learn.microsoft.com/en-us/azure/databricks/ai-gateway/budgets)
-- Gateway rate limits did not apply to `ai_query` batch, only usage tracking (2025 thread from the AI Gateway era; re-check on Unity Gateway). [source](https://community.databricks.com/t5/generative-ai/ai-query-not-affected-by-ai-gateway-s-rate-limits/td-p/134257)
-- The SQL MCP felt production-ready; default agents to `execute_sql_read_only`. The Genie MCP misroutes when space descriptions are generic (single source). [source](https://community.databricks.com/t5/community-articles/mcp-on-databricks/td-p/160791)
-- A grant on an external MCP server is not a grant on what its tools do. Read the tool list before sharing (single source). [source](https://www.getorchestra.io/guides/databricks-mcp)
-
-**Quick demo**
-1. Set a small per-user daily budget on one model service and trip it live.
-2. Query `system.ai_gateway.usage`.
-3. Call `system.ai.dbsql` with `execute_sql_read_only` from a coding agent.
-
-**Progressive case step:** the model and tools the agent will use are governed and budgeted.
-
-**Limits that bite:** without the "Enhanced Unity Gateway" preview, Beta MCP services return `The MCP service is administratively suspended.` The workspace endpoint `/api/2.0/mcp/sql` bypasses gateway tracing and policies. The old Genie MCP endpoint reached end of life on 30 Nov 2026. Service principals cannot use MCP tools in Genie Agents.
-
-### Block 3.4 — Agents: Agent Bricks, memory and evaluation
-
-**Goal:** build a code-first agent, give it memory, and measure it.
-
-**What is new**
-- Knowledge Assistant and Supervisor Agent are legacy since 12 Oct 2026. No-code goes to Genie Agents; code goes to the Agent Bricks CLI.
-- Agent Bricks CLI — `Beta` (Sep 2026). Agent Runtime runs a durable agent server on Databricks Apps.
-- Managed agent memory and sessions on Lakebase — `Beta`. Memory pipelines — `Beta` (12 Oct 2026).
-- MLflow 3: tracing `GA`, trace storage in Unity Catalog `GA` (Jul 2026), evaluation with judges `GA`, production monitoring `Beta`.
-- Omnigent, an open-source agent harness with a managed version in `Beta`. [source](https://www.databricks.com/blog/agent-bricks-dais-2026)
-- Genie ("always-on Genie") launch on 11 Nov 2026 — `(verify)` scope before presenting.
-
-**From the trenches**
-- CLI 0.3.0: a live agent in 188 seconds, but the default model returned 404 and deploy stopped until memory and sessions were unbound. [source](https://wiliamrosa.github.io/posts/agent-bricks-cli-beta-teste-pratico/)
-- CLI 0.5.1: `agentbricks dev` does not use bound stores, so memory is off locally. API calls must pass `"actor"`, or memory splits per session (single source). [source](https://qiita.com/taka_yayoi/items/d2eaadcf24c378a824d7)
-- Recovery can re-run agent code, so external tool calls must be idempotent. Without an `@app.recover` handler it is off. [source](https://docs.databricks.com/aws/en/agents/deploy/agent-runtime)
-- The Knowledge Assistant to Genie Agent migration does not copy examples, traces, permissions or the serving endpoint, and is unavailable when a source is an AI Search index. [source](https://docs.databricks.com/aws/en/agents/agent-bricks/knowledge-assistant-migrate-to-genie-agents)
-- Without a Unity Catalog trace location, an experiment caps at 100,000 traces (vendor source). Sample expensive judges at 0.05 to 0.2. [source](https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring)
-
-**Quick demo**
-1. `agentbricks init`, then `dev`: show that memory is off locally.
-2. `deploy`, then send two sessions with and without `"actor"`.
-3. Open the MLflow trace and one judge result.
-
-**Progressive case step:** a retention agent answers "why is this participant likely to withdraw, and what does the regulation allow?"
-
-**Limits that bite:** deployment name is 17 characters at most. Memory is Beta: 50 stores per workspace, access control at store level only. Model Serving is labelled legacy for agents. Recovery in production and memory pipelines have no independent field reports yet.
-
----
-
-## Day 4 — It ships
+## Day 4 — Declarative Automation Bundles
 
 ### Block 4.1 — Declarative Automation Bundles
 
@@ -430,6 +436,7 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - `bundle plan -o json` and `bundle deploy --plan plan.json`.
 - Bundle deployment history — `Beta` (28 Oct 2026).
 - Python for bundles — `GA`. Bundles in the workspace — `GA`. Custom templates in the workspace (29 Apr 2026).
+- Agents ship the same way: the multi-agent orchestrator from block 2.4 declares its resources in `databricks.yml` and deploys with `bundle deploy`.
 
 **From the trenches**
 - The first direct-engine deploy silently resets values that only the workspace remembered, for example `retry_on_timeout`. The log only says `Updated jobs.my_job`; `bundle plan -o json` shows the field with `remote` and no `old`. [source](https://medium.com/@agkepkowska/terraform-engine-vs-direct-engine-what-databricks-bundles-really-remember-6146beab7e85)
@@ -442,7 +449,7 @@ One dataset runs through the whole week: Funcef participants and their contribut
 2. Run `bundle plan -o json` and find the `remote`-only field.
 3. Run `bundle deploy --plan plan.json`.
 
-**Progressive case step:** the pipeline, the metric view, the model and the agent live in one bundle.
+**Progressive case step:** the pipeline, the metric view and the retention agent live in one bundle.
 
 **Limits that bite:** the engine migration is permanent; staying on Terraform means pinning CLI 1.19.x. `deploy --plan` is direct engine only. Development mode does not prefix secret scopes or volumes.
 
@@ -479,6 +486,7 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - Layer 2: `databricks pipelines dry-run` — no data written, fits a pull-request check.
 - Layer 3: expectations at runtime.
 - Pipeline unit tests in the Lakeflow Pipelines Editor — `Beta` (needs DBR 18.1 or above and triggered mode).
+- For agents, the benchmark set from block 1.4 is the fourth layer: run it in the pull-request check.
 
 **From the trenches**
 - Keep `@dp.table` functions thin and test the DataFrame logic with pytest. AUTO CDC, expectations and Auto Loader cannot be tested locally, and leftover checkpoints poison integration runs. [source](https://community.databricks.com/t5/technical-blog/from-experiment-to-prod-lakeflow-spark-declarative-pipelines/ba-p/164292)
@@ -521,30 +529,31 @@ One dataset runs through the whole week: Funcef participants and their contribut
 
 ---
 
-## Day 5 — It stays healthy
+## Day 5 — Governance, cost and FinOps
 
 ### Block 5.1 — Governance: ABAC, tags and masks
 
-**Goal:** protect the participant data with policies that scale and do not slow queries down.
+**Goal:** protect the participant data with policies that scale, do not slow queries down, and also bind what agents read.
 
 **What is new**
 - ABAC policies and governed tags — `GA`, date `(verify)`: sources give April 2026 and 1 Oct 2026 (cross-engine).
 - ABAC on views — `Beta` (Sep 2026). DENY policies — `Beta` (Sep 2026). Governed tag propagation through lineage — `Beta` (12 Oct 2026).
 - Workspace-catalog binding — `GA`: the production catalog is reachable only from the production workspace.
 - Governance Hub — private preview. Business Glossary — `Announced`.
+- Agents read through the same policies: models, MCP services, agents and skills are Unity Catalog securables (block 2.2).
 
 **From the trenches**
 - A row-level security rollout made a dashboard query 4x slower because the filter joined a large mapping table (single source, undated). [source](https://shirokoff.ca/blog/lakehouse-row-column-level-security)
 - Any filter or mask adds a `SecureView` barrier that can block pruning (documented). [source](https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/performance)
 - Deleting a governed tag used by a policy breaks all queries with `UC_ABAC_UNKNOWN_TAG_POLICY`, and nothing prevents the deletion (documented). [source](https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policy-evaluation)
-- Filters and masks on a source force materialized views to full refresh. Decide where the mask lives before building gold (see block 2.1).
+- Filters and masks on a source force materialized views to full refresh. Decide where the mask lives before building gold (see block 3.1).
 
 **Quick demo**
 1. `EXPLAIN` the same query with and without a column mask.
 2. Apply one ABAC policy by governed tag.
-3. Run `SHOW EFFECTIVE POLICIES` as two different users.
+3. Run `SHOW EFFECTIVE POLICIES` as two different users, then ask the retention agent for a masked column.
 
-**Progressive case step:** CPF and balance columns are masked by tag.
+**Progressive case step:** CPF and balance columns are masked by tag, for people and for the agent.
 
 **Limits that bite:** compute below DBR 16.4 cannot read tables with ABAC policies.
 
@@ -572,12 +581,43 @@ One dataset runs through the whole week: Funcef participants and their contribut
 
 **Limits that bite:** results need history, so enable it before class. Impact analysis is Beta.
 
-### Block 5.3 — Operations
+### Block 5.3 — Cost and FinOps
 
-**Goal:** an on-call practice for jobs and pipelines that catches hangs, not only failures.
+**Goal:** know what each job and each agent costs and who pays for it.
 
 **What is new**
-- Genie ZeroOps — `Beta` (Nov 2026; sources give 12 and 19 Nov). A background agent that finds the root cause of job and pipeline failures and proposes a fix.
+- System tables: `billing.usage`, `billing.list_prices`, `lakeflow.job_run_timeline`. Pipeline system tables — `GA` (21 Oct 2026).
+- Serverless usage policies (formerly budget policies) — `Preview`.
+- Serverless cost controls (29 Oct 2026): access controls `GA` (3 Aug 2026), rate limits `Beta`, compute tags `Beta`.
+- Query tags — `GA` (Sep 2026).
+- AI spend: Unity Gateway budgets with daily thresholds (12 Nov 2026). AI Functions spend counts in Unity Gateway budgets since 1 Nov 2026.
+- Cost system tables with attributed cost — `Beta` (Dec 2026) `(verify)`: read from a summary of the December release notes only. [source](https://docs.databricks.com/aws/en/release-notes/product/2026/december)
+- Budgets alert only. They never stop spend.
+- Azure Standard tier retired; remaining workspaces auto-upgrade to Premium from 1 Oct 2026.
+
+**From the trenches**
+- Usage policies do not tag existing jobs, and pipelines triggered by a job do not inherit its policy. `budget_policy_id` is deprecated for `usage_policy_id`, which breaks old dashboards (single source). [source](https://www.celestinfo.com/databricks-cost-control-system-tables-policies.html)
+- Tags only affect future usage. [source](https://www.dsstream.com/post/databricks-cost-optimization)
+- A mandated `Env` tag ended up as "Prod", "prod", "PROD", "Production" and "main". Governed tags fixed it (single source). [source](https://community.databricks.com/t5/community-articles/building-a-practical-cost-governance-model-on-databricks/td-p/175213)
+- Usage records lag by hours. Run the comparison jobs the day before the demo.
+- For agents, the token bill follows the context: capped tool outputs and a stable cached prefix were the cheapest wins in block 1.3.
+- Honest gap: only vendor and consultancy posts were found for serverless performance modes. No practitioner report.
+
+**Quick demo**
+1. Join `billing.usage`, `list_prices` and `job_run_timeline` to list the ten most expensive jobs.
+2. Show one job's DBUs per run in performance-optimized and standard mode.
+3. Attach a usage policy and show where the tag appears. Then read the week's agent spend in `system.ai_gateway.usage`.
+
+**Progressive case step:** the nightly load and the retention agent each get a price tag and an owner.
+
+**Limits that bite:** budgets are alerts, not caps; usage policies are Preview; gateway budgets are approximate (block 2.2).
+
+### Block 5.4 — Operations and roadmap
+
+**Goal:** an on-call practice that catches hangs, not only failures, and a prioritized list of improvements to leave with.
+
+**What is new**
+- Genie ZeroOps — public `Beta` (Nov 2026; sources give 12 and 19 Nov). A background agent that investigates job and pipeline issues and proposes a fix. The Beta adds inbox sharing, notifications, one-click pull request creation and custom business instructions. It never changes production code or data without approval. [source](https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer)
 - Bundle deployment history — `Beta`. Best effort, direct engine only, CLI 1.23.0 or above.
 - Lakeflow Jobs: multiple triggers `Beta` (5 Oct 2026); trigger on upstream job completion across workspaces `Beta` (3 Nov 2026).
 - `system.lakeflow.job_run_timeline` keeps 395 days and is regional.
@@ -586,39 +626,17 @@ One dataset runs through the whole week: Funcef participants and their contribut
 - A failure-only alert misses a job that hangs for six hours. `timeout_seconds` and `max_retries` both default to 0. Add a `RUN_DURATION_SECONDS` health rule (single source). [source](https://community.databricks.com/t5/community-articles/lakeflow-jobs-retries-timeouts-and-alerts-that-actually-help/td-p/176649)
 - Job-level notifications are not sent for retried tasks. Use task-level notifications with "mute until the last retry". Same source.
 - ZeroOps does not detect performance or cost regressions. [source](https://learn.microsoft.com/azure/databricks/zeroops/)
-- ZeroOps and deployment history are too new for independent field reports.
+- No practitioner source was found on what to standardize first. The backlog order below is inferred from the week and should be challenged by the room.
+- Backlog candidates: pin the CLI version in the pipeline; attach the JSON plan to every pull request; deploy with one service principal per environment; define governed tags before ABAC policies and cost reports; put timeout, retries and the duration rule in the bundle template; write benchmark questions before tuning any agent; pin hard rules outside summarized history.
 
 **Quick demo**
-1. Run a job with a sleep and watch the duration warning fire.
-2. Query `system.lakeflow.job_run_timeline` for the run.
-3. If the Beta is enabled, open the ZeroOps finding for a failed run.
+1. Run a job with a sleep and watch the duration warning fire. If the Beta is enabled, open the ZeroOps finding for a failed run.
+2. Build the backlog live from the week's findings.
+3. Put two defaults into a custom `bundle init` template.
 
-**Progressive case step:** the nightly load has a timeout, retries and a duration alert.
+**Progressive case step:** the nightly load has a timeout, retries and a duration alert, and the case becomes the reference template for business areas.
 
-**Limits that bite:** at most three system destinations per event type.
-
-### Block 5.4 — Backlog and roadmap
-
-**Goal:** leave with a prioritized list of improvements for the Funcef pipeline.
-
-**What is new**
-- Nothing new. This block collects what the week exposed.
-
-**From the trenches**
-- No practitioner source was found on what to standardize first. The order below is inferred from blocks 4.1 to 5.3 and should be challenged by the room.
-- Pin the CLI version in the pipeline.
-- Attach the JSON plan to every pull request.
-- Deploy with one service principal per environment.
-- Define governed tags before ABAC policies and cost reports.
-- Put timeout, retries and the duration rule in the bundle template.
-
-**Quick demo**
-1. Build the backlog live from the week's findings.
-2. Put two defaults into a custom `bundle init` template.
-
-**Progressive case step:** the case becomes the reference template for business areas.
-
-**Limits that bite:** none. Close with the 90-day roadmap.
+**Limits that bite:** at most three system destinations per event type. ZeroOps and deployment history are too new for independent field reports. Close with the 90-day roadmap.
 
 ---
 
@@ -627,16 +645,27 @@ One dataset runs through the whole week: Funcef participants and their contribut
 | # | Check | Why |
 |---|---|---|
 | 1 | Workspace region and whether cross-geography processing is on | Brazil rows show "Available*" for pay-per-token models, AI Functions v2, the reranker, Genie Agents Agent mode and Genie Code |
-| 2 | Which Betas are enabled: Lakehouse//RT, Agent Bricks CLI, managed memory, Enhanced Unity Gateway, Oracle CDC, ZeroOps | Blocks 2.3, 3.3, 3.4 and 5.3 fall back to recorded demos without them |
-| 3 | Real-time mode GA date | Sources give 19 Mar 2026 and 29 Oct 2026 |
-| 4 | ABAC GA date | Sources give April 2026 and 1 Oct 2026 |
-| 5 | Spark version in DBR 19 | Sources give 4.2 and 4.3 |
-| 6 | Billing label for AI Functions in `system.billing.usage` | Sources disagree; run the query |
-| 7 | Stored procedures status | GA date not found |
-| 8 | Funcef repository walkthrough with Andrey | Block 4.4 has no real content yet |
+| 2 | Which previews are enabled: Agent Memory Sessions, Agent Bricks CLI, Enhanced Unity Gateway, Omnigent on Databricks, Lakehouse//RT, ZeroOps | Blocks 1.2, 2.2, 2.3, 2.4, 3.4 and 5.4 fall back to recorded demos without them |
+| 3 | Day 1 and block 2.4 demos are new and not rehearsed | They were written on 14 Dec from documentation and field reports |
+| 4 | Whether Unity Gateway passes prompt caching through and reports cached tokens in `system.ai_gateway.usage` | Block 1.3 argues from cache hit rate; not confirmed for Databricks |
+| 5 | Managed Iceberg status | Earlier research says GA; November 2026 release notes say Beta |
+| 6 | Cost system tables with attributed cost | Read from a page summary only |
+| 7 | Real-time mode GA date | Sources give 19 Mar 2026 and 29 Oct 2026 |
+| 8 | ABAC GA date | Sources give April 2026 and 1 Oct 2026 |
+| 9 | Spark version in DBR 19 | Sources give 4.2 and 4.3 |
+| 10 | Billing label for AI Functions in `system.billing.usage` | Sources disagree; run the query |
+| 11 | Stored procedures status | GA date not found |
+| 12 | Funcef repository walkthrough with Andrey | Block 4.4 has no real content yet |
 
 ## 4. Primary references
 
+- Context engineering (Anthropic): https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- Context Engineer Associate certification: https://www.databricks.com/learn/certification/context-engineer-associate
+- Compaction and prompt caching field report: https://www.louisbouchard.ai/context-engineering-2026/
+- Four operations of context engineering: https://blogs.oracle.com/developers/what-is-context-engineering-the-four-operations-that-decide-whether-your-agent-survives-production
+- Agent memory and sessions: https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents
+- Multi-agent orchestrator: https://docs.databricks.com/aws/en/agents/custom-agents/multi-agent-apps
+- Omnigent: https://github.com/omnigent-ai/omnigent
 - Summit recap: https://www.flexera.com/blog/perspectives/databricks-data-ai-summit-2026/
 - Lakehouse//RT: https://www.databricks.com/company/newsroom/press-releases/databricks-launches-lakehousert-bring-real-time-analytics-directly
 - LTAP: https://www.databricks.com/company/newsroom/press-releases/databricks-launches-ltap-first-lake-transactionalanalytical
