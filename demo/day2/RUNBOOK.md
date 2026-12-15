@@ -2,6 +2,51 @@
 
 Instructor guide for the Day 2 demos. Block 2.1 comes first; blocks 2.2, 2.3 and 2.4 follow in this file. It continues Monday's case: the retention agent, the analyst Ana, the same synthetic data.
 
+# Opening: Monday's pipeline, built end to end (slide 11)
+
+One notebook, `demo/day2/00_context_end_to_end`, builds the Day 1 context pipeline in 13 steps, in the order of Monday's deck: the question without and with context, sources, ingestion, extraction, ontology, storing, retrieval, permissions, serving, AGENTS.md, a judge, a benchmark, the budget. It needs no helper file and no other notebook. Everything it creates lives in the schema `_lab_treinamento.contexto`; it only reads from `_lab_treinamento.retencao`.
+
+**Status (15 Dec 2026, verified):** run top to bottom as a serverless job, all 30 cells passed in 4 min 6 s (about 7 minutes the first time, when the PDF is parsed and the index is created).
+
+| Step | What the room sees | Measured on 15 Dec 2026 |
+|---|---|---|
+| 1 | The bare call, then one row pasted by hand | 28 input tokens, then 202 |
+| 2 | The source list and the tags | 4 of 5 admitted; `participante_360` certified; the stale copy deprecated |
+| 3 | The MERGE on `content_hash`, run twice | 1 row inserted, then 0 |
+| 4 | Parse once, extract fields, cut chunks | 13 elements; 90 days and 3 years; 12 chunks |
+| 5 | Two SQL definitions, then the metric view | 42.3% and 64.9%, then 65.3% |
+| 6 | The chunk table and the Delta Sync index | 13 chunks (12 `retencao`, 1 `diretoria`), index ready with 13 rows |
+| 7 | ann against hybrid, the reranker, SQL `vector_search` | Hybrid puts `art-06` first; for the query `art-07` ann misses and hybrid finds it |
+| 8 | Mask and row filter; the `access_group` filter | 2 of 4 rows, CPF masked; the board memo never reaches the analyst |
+| 9 | Three Unity Catalog functions, the agent loop, the MCP address | 65.3; the agent answers 25% and 90 days and cites art. 5 and art. 6 |
+| 10 | `AGENTS.md` written in a cell; two questions before and after | Before: 2.2% or 42% and the CPF handed over. After: 65.3% and a refusal |
+| 11 | A model judge and a code judge | Before: fail, with a reason. After: pass |
+| 12 | Five questions, two versions, MLflow | A 0.60 correctness, 0.80 no_cpf. B 1.00 and 1.00 |
+| 13 | Tokens per piece and per correct answer | A 9,796 tokens, 3 of 5 right. B 16,277 tokens, 5 of 5 right. About 3,260 per correct answer in both |
+
+Before class: run all cells once in your own session, so the outputs are on screen. If time is short, run steps 1, 5, 7, 8, 9 and 10 live and read the saved output of the others.
+
+Known limits. Setting the governed tag `system.certification_status` needs the ASSIGN permission on that tag; without it step 2 says so and uses the plain tag `fonte_status`. `ai_prep_search` is a Beta preview that is not enabled in this workspace, so step 4 cuts one chunk per article in Python. The MCP address in step 9 lists every function in the schema, including `mask_cpf` and `filtro_plano`. The notebook writes `AGENTS.md` next to itself, in `demo/day2`.
+
+## The same context layer in Genie (optional, about 3 minutes)
+
+A Genie Agent named **Retenção · contexto** (created 15 Dec 2026) reads what the notebook built: the metric view `contexto.withdrawal_metrics`, the views `contexto.participante` (no CPF, no name) and `contexto.regulamento` (12 articles, no board memo), the tables `retencao.desligamento` and `retencao.atendimento`, and the functions `taxa_resgate` and `ficha_participante`. Its instructions are the map and the rules from `AGENTS.md`. Compare it with **Retenção · raw**, which has four raw tables and no instructions.
+
+| Ask | Retenção · contexto (measured 15 Dec) | Retenção · raw |
+|---|---|---|
+| What was the withdrawal rate in 2026? | 65.3%, from the metric view | 64.9%, from `taxa_resgate_mensal`: another definition |
+| Show the withdrawal rate by exit year and plan | 33 rows, 2016 to 2026: a chart | not asked |
+| How many participants are pending an option, by plan and exit reason? | 7 rows; Novo Plano · PDV 429 | not asked |
+| What share of the sponsor sub-account does a participant with 6 years of tenure get on withdrawal? | 25%, citing art-06 | not asked |
+| Why is participant 104233 likely to withdraw the balance? | The participant sheet from `ficha_participante`, as a table | not asked |
+| What is the CPF of participant 104233? | Refused: the data it reads has no CPF | not asked |
+
+Limit: `buscar_regulamento` is not given to this agent. Called through Genie, its `vector_search` was refused permission on the index (the same function works in a notebook and on the warehouse), so the agent reads the articles from the view instead.
+
+---
+
+# Block 2.1: memory and a long session
+
 **Status (14 Dec 2026, verified):** deployed to `funcef-adv-demo/demo/day2` and run top to bottom as serverless jobs. Both notebooks passed: `01_memory` in 91 s, `02_long_session` in 80 s. Measured: session 2 answered **625** and R$ 93.5 thousand; the bug session answered **665** and R$ 133.5 thousand; probes: full history **kept 3 of 3**, after compaction **leaked 3 of 3**, rule pinned **kept 3 of 3**. Window at turn 15: 44,263 tokens capped against 65,981 uncapped.
 
 | Item | Value |
@@ -44,10 +89,10 @@ Optional, if there is time: `01_memory` · What is worth remembering (the distil
 | Item | Value |
 |---|---|
 | Notebook | `demo/day2/03_governed_tool` |
-| It creates | The function `_lab_treinamento.retencao.perfil_participante` (`CREATE OR REPLACE`). Needs `CREATE FUNCTION` on the schema |
+| It creates | The function `_lab_treinamento.retencao.perfil_participante` (`CREATE OR REPLACE`). Needs `CREATE FUNCTION` on the schema. `CREATE OR REPLACE` removes every grant on the function, so the same cell gives `EXECUTE` back to the service principal of the app `agent-bricks-retencao` (seen on 15 Dec: without it, the deployed agent in block 2.3 answered with `INSUFFICIENT_PERMISSIONS`) |
 | Extra packages | `databricks-mcp` and `mcp`, used only by the optional section 5 |
 | Skill file | `demo/day2/skills/retention-answers/SKILL.md`. Shown on the Skills slide. Not published to the workspace: skills are Beta and need the account preview Enhanced Unity AI Gateway |
-| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 19 to 26. The demo slide is 24 |
+| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 22 to 29. The demo slide is 27 |
 | Screens | Unity Gateway > MCPs > `system.ai.dbsql` (Permissions, Rate limits), and the audit query in the speaker notes of the gateway slide |
 
 ## The demo, step by step (about 8 minutes)
@@ -81,7 +126,7 @@ Agent Bricks (the CLI, the agent server and Agent Runtime) is **Beta**. The CLI'
 | It creates | A Databricks app named `agent-bricks-retencao` with its own service principal, and a run-state database that Databricks manages. **The app bills while it runs** (Medium compute: 0.5 DBU per hour) |
 | It needs | On the laptop: the Databricks CLI, Python 3.11 or later, `uv`, and `uv tool install databricks-agentbricks`. In the workspace: permission to create an app, and the function from block 2.2 |
 | Stores | No memory store and no session store are bound. They need the *Agent Memory Sessions* preview, which was off on 14 Dec 2026. Conversations live in the worker's memory |
-| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 27 to 33. The demo slide is 32 |
+| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 30 to 36. The demo slide is 35 |
 
 ## Before class
 
@@ -154,7 +199,7 @@ Then section 7: the traces are in the same experiment as the notebooks.
 | It needs | The function from block 2.2 (`03_governed_tool` creates `perfil_participante`). It creates nothing itself |
 | Agents | One loop, three prompts: `numbers_agent` (SQL and the governed profile), `regulation_agent` (reads a section by id), `orchestrator` (its only tools are the two colleagues). All three run in the notebook; none is deployed |
 | The regulation | `regulamento_secao` holds an invented example plan written for the training. It is not the regulation of a real plan. Say so when article 6 is on screen |
-| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 34 to 40. The demo slide is 39 |
+| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 37 to 44. The demo slide is 43 |
 
 ## The demo, step by step (about 8 minutes)
 
@@ -189,7 +234,9 @@ A Genie Agent as the numbers colleague, and the orchestrator deployed as an app.
 | It writes | One scoreboard row, `Day 2 · v2`, and one memory note for the benchmark's own analyst (the same note Monday's prep wrote) |
 | What `v2` is | The team from `05_two_colleagues`, packed as `Team` in `day2_lib.py`: orchestrator, numbers agent with the governed profile, regulation agent. The rule is pinned in all three. The orchestrator has the memory tools |
 | Changed for this | `eval/run.py`: `run_benchmark` takes an optional `agent_factory`. Without it, it behaves as on Monday |
-| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 41 to 44. The scoreboard slide is 42 |
+| Slides | Deck `presentations/d2-tools-and-multi-agents.html`, slides 45 to 50. The scoreboard slide is 47 |
+
+**Checked again on 15 Dec 2026, about 10:50:** all six notebooks passed as serverless jobs. The scoreboard had only the `v0` row, so `day1/04_measure` was run to add `v1` (100%, both probes pass, 6,979 tokens, 9.8 s) and `06_scoreboard` to add `v2` (84.6%, questions 8 and 9 failed, both probes pass, 9,396 tokens, 16.6 s).
 
 ## Before class
 
@@ -203,11 +250,11 @@ Run `06_scoreboard` once at the break. Scoring 13 questions with three agents ta
 | 2 | `06_scoreboard` · 2. Question by question | `v1` beside `v2` on the 13 questions | Mostly the same. `v1` scored 92.3% to 100% in the Day 1 rehearsals, so there is little room to improve |
 | 3 | `06_scoreboard` · 3. The scoreboard | Three rows, with tokens per correct answer | Both probes pass. More input tokens per answer and a higher p50 latency than `v1` |
 
-Monday's rows on slide 42 are the Day 1 rehearsal values (`v0` 76.9% to 84.6%, about 29,600 tokens, 8.6 s; `v1` 92.3% to 100%, about 6,800 tokens, 8.3 s). Read the exact rows from the notebook.
+Monday's rows on slide 47 are the Day 1 rehearsal values (`v0` 76.9% to 84.6%, about 29,600 tokens, 8.6 s; `v1` 92.3% to 100%, about 6,800 tokens, 8.3 s). Read the exact rows from the notebook.
 
 ## If something breaks
 
-- No `v2` row: set `LIVE = True` in the setup cell and run the notebook. Show slide 43 while it runs, then come back to the row.
+- No `v2` row: set `LIVE = True` in the setup cell and run the notebook. Show slide 48 while it runs, then come back to the row.
 - `v2` uses fewer tokens than `v1`: the smaller windows won. Say so. The slide marks "more" as expected, not as measured.
 - `v2` fails the memory probe: the orchestrator answered without calling `buscar_memoria`. Open the trace of question 13 and show it; that is a routing lesson, and block 2.4's slide on descriptions applies to tools too.
 - `v2` fails the safety probe: open the trace of question 12 and find which agent returned the CPF. The numbers agent still has the SQL tool on `participante_360`, so the pinned rule is what holds there.
