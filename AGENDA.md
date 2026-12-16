@@ -804,10 +804,10 @@ Until 15 Dec 2026 these were three full blocks. They are kept here for questions
 | 12 | Funcef repository walkthrough with Andrey | Block 4.4 has no real content yet |
 | 13 | Cross-Geo processing turned on by an account admin | In Brazil South, files in volumes for Genie Agents (block 3.3) need it |
 | 14 | "Visual data prep" appears under **New** in the workspace | Block 3.3 demo. An admin may have to turn Designer on |
-| 15 | A REPLACE USING flow runs in a serverless pipeline here | Block 3.2 cuts documents with it. Needs DBR 18.2 or above. Not tested |
+| 15 | A REPLACE USING flow runs in a serverless pipeline here | Done, 15 Dec 2026: it runs on channel PREVIEW. After version 2 of the PDF the table had 12 articles, not 24. A search index does not accept that table, or a materialized view, as its source, so a job task copies the articles to a plain table first |
 | 16 | `ai_prep_search` | Beta, off on 15 Dec 2026. Block 3.2 cuts by article instead |
-| 17 | Version 2 of the fictional regulation, and the new expected answer in the benchmark | The story of Day 3 (25% to 30%) depends on both. Not written yet |
-| 18 | The Day 3 pipeline, landing files, job and visual data prep | None of them exists on 15 Dec 2026. No Day 3 demo has been rehearsed |
+| 17 | Version 2 of the fictional regulation, and the new expected answer in the benchmark | Done, 15 Dec 2026: `demo/setup/regulamento_plano_exemplo_v2.md` and the PDFs in `demo/day3/files/`. The benchmark task reads the expected answer from article 6 in force |
+| 18 | The Day 3 pipeline, landing files, job and visual data prep | Built and rehearsed end to end on 15 Dec 2026, evening: see `demo/day3/RUNBOOK.md`. Still open: the canvas of the visual data prep, which has to be made by hand in the workspace |
 
 ## 4. Primary references
 

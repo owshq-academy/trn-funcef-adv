@@ -182,15 +182,17 @@ Benchmark in rehearsal (2026-12-14):
 
 **Dependencies and fallback.** REPLACE USING needs DBR 18.2 or above in the pipeline: if it fails, cut the chunks with the Tuesday notebook and show the flow on the slide. Files in volumes for a Genie Agent need cross-Geo processing in Brazil South: the main path is the view with one row per article, which works today. Designer must be on in the workspace. Transactions need catalog commits on both tables. Lakehouse//RT and the Lakebase lookup are shown on a slide, not live, unless there is time.
 
+**As built, 15 Dec 2026.** Everything below was built and rehearsed end to end. The checklist, the measured values and the differences from this plan are in `day3/RUNBOOK.md`. Three things differ from the table above: the full recompute shown in 3.1 is `participante_360` (it uses `max_by`), because the sum of a DOUBLE refreshed incrementally in this workspace; the search index reads a plain table, `regulamento_artigos`, that a job task fills from `regulamento_chunks`; and the Genie Agent of the day is a new one, **Retenção · pipeline**.
+
 **Build tasks**
-- [ ] `setup/regulamento_plano_exemplo_v2.md` and its PDF: article 6, 25% to 30%, same file name as version 1
-- [ ] Benchmark: the expected answer for article 6, one per regulation version
-- [ ] `setup/02_landing_files.sql`: 30 days of extract files plus this morning's batch
-- [ ] `pipelines/retencao_medalhao/` (bronze, silver, gold, documents) with the DOUBLE defect switchable on and off
-- [ ] Job `retencao_diario`: file arrival, pipeline, index sync, visual data prep, benchmark
-- [ ] `lista_retencao.designer.ipynb`, saved as a fallback copy
-- [ ] `sql/apuracao_noturna.sql` with a forced-error flag; `sql/bad_query.sql` and `sql/fixed_query.sql`
-- [ ] `agent/config.yaml`: `data_source` switch
+- [x] `setup/regulamento_plano_exemplo_v2.md` and its PDF: article 6, 25% to 30%, same file name as version 1. The PDFs are in `day3/files/`
+- [x] Benchmark: the expected answer for article 6 is read from the article in force (`day3/tasks/benchmark.py`)
+- [x] Landing files: the first load, 30 days of extract files and this morning's batch, written by `day3/00_setup.py` (step `files`), not by `setup/02_landing_files.sql`
+- [x] `day3/pipelines/retencao_medalhao/` (bronze, silver, gold, documents). The defects are shown side by side, not with a switch: `participante` and `participante_ordem_ts`, `contribuicao_total` and `contribuicao_total_double`
+- [x] Job `retencao_diario`: file arrival (created paused), pipeline, index sync, retention list, benchmark. The retention list is a SQL task (`day3/tasks/lista_retencao.sql`) until the canvas exists
+- [ ] `lista_retencao.designer.ipynb`, saved as a fallback copy. Not built: a visual data prep could not be created through the API, it has to be made by hand in the workspace
+- [x] `day3/sql/apuracao_noturna.sql`, with a file that has one bad row instead of a flag; `day3/sql/consulta_ruim.sql` and `day3/sql/consulta_corrigida.sql`
+- [x] The `data_source` switch: `DEMO_TARGET=_gold.retencao` for the data and `DEMO_STATE` for the benchmark, scoreboard and memory (`agent/config.py`)
 - [ ] Optional: Lakebase project and synced table
 
 ---
