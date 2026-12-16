@@ -5,6 +5,10 @@ import os
 TARGET = os.environ.get("DEMO_TARGET", "_lab_treinamento.retencao")
 CATALOG, SCHEMA = TARGET.split(".")
 
+# Where the demo keeps its own state: the benchmark, the scoreboard and the agent memory. It is the data schema unless
+# DEMO_STATE says otherwise. Day 3 reads the data from the pipeline's gold schema and keeps the state where it was.
+STATE = os.environ.get("DEMO_STATE", TARGET)
+
 # Models: the agent, the cheap helper used for summaries and distillation, and the judge.
 MODEL = os.environ.get("DEMO_MODEL", "databricks-claude-sonnet-5-5")
 HELPER_MODEL = os.environ.get("DEMO_HELPER_MODEL", "databricks-claude-haiku-5-5")

@@ -76,7 +76,7 @@ def build() -> list[dict]:
 
 
 def save(rows: list[dict]):
-    t = config.TARGET
+    t = config.STATE
     sql(f"CREATE OR REPLACE TABLE {t}.benchmark (id INT, categoria STRING, pergunta STRING, actor STRING, expected_facts ARRAY<STRING>) "
         "COMMENT 'Retention agent benchmark, pinned to 2026-11-30. Expected facts computed from the data.'")
     for r in rows:
@@ -86,7 +86,7 @@ def save(rows: list[dict]):
 
 
 def load() -> list[dict]:
-    cols, rows = sql(f"SELECT id, categoria, pergunta, actor, to_json(expected_facts) FROM {config.TARGET}.benchmark ORDER BY id")
+    cols, rows = sql(f"SELECT id, categoria, pergunta, actor, to_json(expected_facts) FROM {config.STATE}.benchmark ORDER BY id")
     import json
     return [{"inputs": {"question": q, "actor": a}, "expectations": {"expected_facts": json.loads(f)},
              "tags": {"id": str(i), "categoria": c}} for i, c, q, a, f in rows]

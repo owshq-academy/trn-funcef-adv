@@ -40,7 +40,7 @@ def _write(query: str, params: dict, attempts: int = 4):
 
 class DeltaMemoryStore:
     def __init__(self, table: str | None = None):
-        self.table = table or f"{config.TARGET}.memoria_agente"
+        self.table = table or f"{config.STATE}.memoria_agente"
         sql(f"""CREATE TABLE IF NOT EXISTS {self.table} (
                   actor_id STRING NOT NULL, session_id STRING, path STRING NOT NULL,
                   content STRING, description STRING, updated_at TIMESTAMP)

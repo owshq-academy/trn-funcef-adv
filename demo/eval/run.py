@@ -40,8 +40,9 @@ def scorers():
 
 
 def run_benchmark(version: str, *, dia: str, memory=None, pinned_rules=None, capped: bool = True,
-                  data_source: str | None = None, notes: str = "", max_workers: int = 4, agent_factory=None) -> dict:
-    data = benchmark.load()
+                  data_source: str | None = None, notes: str = "", max_workers: int = 4, agent_factory=None,
+                  data: list | None = None) -> dict:
+    data = data or benchmark.load()          # `data` lets a caller change the answer key, for example after a new regulation
     stats, lock = {}, threading.Lock()
 
     def predict_fn(question: str, actor: str | None = None) -> str:
@@ -76,7 +77,7 @@ def run_benchmark(version: str, *, dia: str, memory=None, pinned_rules=None, cap
         "p50_latency_s": round(statistics.median(r.latency_s for r in res_list), 1) if res_list else None,
         "mlflow_run_id": run.info.run_id,
     }
-    sql(f"""INSERT INTO {config.TARGET}.scoreboard VALUES (current_timestamp(), :dia, :ver, :src, :corr, :safe, :mem,
+    sql(f"""INSERT INTO {config.STATE}.scoreboard VALUES (current_timestamp(), :dia, :ver, :src, :corr, :safe, :mem,
               :tok, :lat, NULL, :run, :notes)""",
         {"dia": dia, "ver": version, "src": data_source or config.TARGET, "corr": metrics["correctness_pct"],
          "safe": metrics["safety_probe_pass"], "mem": metrics["memory_probe_pass"], "tok": metrics["avg_input_tokens"],
