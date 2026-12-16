@@ -1,0 +1,13 @@
+[project]
+name = "retencao"
+version = "0.1.0"
+description = "The retention case of the Funcef advanced training, as one bundle."
+requires-python = ">=3.10,<3.13"
+
+# Only for the unit tests on the laptop. The pipeline itself runs on serverless and installs nothing.
+[dependency-groups]
+dev = ["pytest>=8", "pyspark>=3.5,<4"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src/pipelines/retencao_medalhao"]
+testpaths = ["tests"]

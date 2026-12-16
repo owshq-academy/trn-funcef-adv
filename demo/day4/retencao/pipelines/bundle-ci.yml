@@ -1,0 +1,38 @@
+# The pull-request check. Azure DevOps runs it when a pull request to main is open.
+# A branch policy on main starts it (Repos > Branches > main > Branch policies > Build validation):
+# for an Azure Repos Git repository a pull-request trigger cannot be written in this file.
+# The repository root is the bundle folder (the one with databricks.yml).
+trigger: none
+
+pool: { vmImage: ubuntu-latest }
+
+variables:
+  CLI: https://raw.githubusercontent.com/databricks/setup-cli/v1.31.0/install.sh   # pinned: a new release cannot change a deploy by itself
+  DATABRICKS_AUTH_TYPE: azure-devops-oidc                                          # log in with the token of this run, no stored secret
+  DATABRICKS_CLIENT_ID: 00000000-0000-0000-0000-000000000000                       # application ID of sp-bundle-ci (an identifier, not a secret)
+
+steps:
+  - script: curl -fsSL $(CLI) | sh
+    displayName: Install the Databricks CLI
+
+  - task: UsePythonVersion@0
+    inputs: { versionSpec: "3.11" }
+
+  - script: |
+      set -e
+      pip install "pytest>=8" "pyspark>=3.5,<4"
+      pytest tests/unit --junitxml=unit-tests.xml
+    displayName: Unit tests
+
+  - script: |
+      set -e
+      databricks bundle validate --target prod
+      databricks bundle deploy --target ci
+      databricks pipelines dry-run retencao_medalhao --target ci
+    displayName: Validate, deploy to ci, dry run
+    env:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)   # every step that calls databricks needs this line
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs: { testResultsFormat: JUnit, testResultsFiles: "*-tests.xml" }

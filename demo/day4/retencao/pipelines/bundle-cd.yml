@@ -1,0 +1,48 @@
+# The deploy. Azure DevOps runs it after a merge to main.
+# Stage Plan writes what would change to plan.json. A person approves the environment "prod"
+# (Pipelines > Environments > prod > Approvals and checks: it is set in the web portal, not in this file).
+# Stage Deploy applies that file and nothing else.
+trigger:
+  branches:
+    include: [main]
+
+pool: { vmImage: ubuntu-latest }
+
+variables:
+  CLI: https://raw.githubusercontent.com/databricks/setup-cli/v1.31.0/install.sh
+  DATABRICKS_AUTH_TYPE: azure-devops-oidc
+  DATABRICKS_CLIENT_ID: 00000000-0000-0000-0000-000000000000   # application ID of sp-bundle-cd
+  PLAN: $(Pipeline.Workspace)/plan/plan.json
+
+stages:
+  - stage: Plan
+    jobs:
+      - job: plan_prod
+        steps:
+          - script: curl -fsSL $(CLI) | sh
+            displayName: Install the Databricks CLI
+          - script: databricks bundle plan --target prod --output json > $(Build.ArtifactStagingDirectory)/plan.json
+            displayName: Write the plan
+            env:
+              SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+          - publish: $(Build.ArtifactStagingDirectory)/plan.json
+            artifact: plan
+
+  - stage: Deploy
+    dependsOn: Plan
+    jobs:
+      - deployment: deploy_prod
+        environment: prod                 # the approval is set on it
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self          # a deployment job does not clone the repository by default
+                - download: current       # plan.json, from the Plan stage
+                  artifact: plan
+                - script: curl -fsSL $(CLI) | sh
+                  displayName: Install the Databricks CLI
+                - script: databricks bundle deploy --target prod --plan $(PLAN)
+                  displayName: Deploy the approved plan
+                  env:
+                    SYSTEM_ACCESSTOKEN: $(System.AccessToken)

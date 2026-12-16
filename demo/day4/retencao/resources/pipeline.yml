@@ -1,0 +1,18 @@
+# Wednesday's pipeline. On Wednesday these settings were a dict in a notebook (demo/day3/00_setup.py).
+resources:
+  pipelines:
+    retencao_medalhao:
+      name: retencao_medalhao
+      catalog: ${var.catalog_bronze}
+      schema: ${resources.schemas.bronze.name}
+      serverless: true
+      channel: PREVIEW
+      root_path: ../src/pipelines/retencao_medalhao
+      libraries:
+        - glob:
+            include: ../src/pipelines/retencao_medalhao/transformations/**
+      # The SQL and the Python read these names. They never name a catalog or a schema themselves.
+      configuration:
+        landing: /Volumes/${var.catalog_landing}/retencao
+        silver: ${var.catalog_silver}.${resources.schemas.silver.name}
+        gold: ${var.catalog_gold}.${resources.schemas.gold.name}

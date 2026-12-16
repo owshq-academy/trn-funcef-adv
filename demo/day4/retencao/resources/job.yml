@@ -1,0 +1,30 @@
+# Wednesday's job. A new PDF in the landing volume starts it.
+resources:
+  jobs:
+    retencao_diario:
+      name: retencao_diario
+      description: Retention case. From a landed file to the retention list. Synthetic data.
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      trigger:
+        pause_status: PAUSED
+        file_arrival:
+          url: /Volumes/${var.catalog_landing}/retencao/regulamento/
+      tasks:
+        - task_key: pipeline
+          description: Files and documents to bronze, silver and gold.
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.retencao_medalhao.id}
+
+        - task_key: lista_retencao
+          description: The retention list, for the retention team.
+          depends_on:
+            - task_key: pipeline
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/tasks/lista_retencao.sql
+            parameters:
+              silver: ${var.catalog_silver}.${resources.schemas.silver.name}
+              gold: ${var.catalog_gold}.${resources.schemas.gold.name}

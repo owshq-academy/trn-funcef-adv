@@ -1,0 +1,42 @@
+
+##### 20:21:29 4.4 s1 person
+exit 1
+API message: Cannot bind the service principal provided in 'run_as' field (sp-bundle-cd) to the pipeline. The user creating or updating the pipeline must have 'servicePrincipal.user' role on the service principal.
+Created schemas.bronze
+Created schemas.gold
+Created schemas.silver
+Error: cannot create resources.pipelines.retencao_medalhao: Cannot bind the service principal provided in 'run_as' field (sp-bundle-cd) to the pipeline. The user creating or updating the pipeline must have 'servicePrinci
+
+##### 20:21:36 4.4 s2 sp
+exit 1
+Principal 'sp-bundle-cd' does not have USE SCHEMA on Schema '_bronze.retencao'.
+Principal 'sp-bundle-cd' does not have USE SCHEMA on Schema '_bronze.retencao'. (403 PERMISSION_DENIED)
+Principal 'sp-bundle-cd' does not have USE SCHEMA on Schema '_gold.retencao'.
+
+##### 20:21:42 4.4 s3 person destroy
+Destroy: 3 deleted
+
+##### 20:21:45 4.4 s3 sp deploy
+Resources: 7 created, 0 changed, 0 deleted, 0 unchanged
+
+##### 20:21:57 4.4 s4 change
+Plan: 0 to add, 1 to change, 0 to delete, 6 unchanged
+        "tasks[task_key='pipeline'].max_retries": {
+          "action": "update",
+          "new": 2
+        },
+Updated jobs.retencao_diario
+Files: 1 uploaded, 0 deleted
+Resources: 0 created, 1 changed, 0 deleted, 6 unchanged
+
+##### 20:22:11 4.4 s5 Run now, as the person
+
+real	2m17.241s
+user	0m0.108s
+sys	0m0.051s
+SUCCESS creator 501f6101-0a8b-4fa9-afc9-d2de6e032bbe ms 130849
+[('lista_retencao', 'SUCCESS', 7.0), ('pipeline', 'SUCCESS', 122.0)]
+<claude-code-hint v="1" type="plugin" value="databricks@claude-plugins-official" />
+creator 501f6101-0a8b-4fa9-afc9-d2de6e032bbe run_as 501f6101-0a8b-4fa9-afc9-d2de6e032bbe [('lista_retencao', None), ('pipeline', 2)]
+
+##### 20:24:31 done

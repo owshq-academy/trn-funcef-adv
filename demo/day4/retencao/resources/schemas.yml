@@ -1,0 +1,15 @@
+# The three schemas exist before any table does. The pipeline creates the tables.
+resources:
+  schemas:
+    bronze:
+      catalog_name: ${var.catalog_bronze}
+      name: ${var.schema}
+      comment: Retention case. The files as they landed. Synthetic data.
+    silver:
+      catalog_name: ${var.catalog_silver}
+      name: ${var.schema}
+      comment: Retention case. Types, keys and order. Synthetic data.
+    gold:
+      catalog_name: ${var.catalog_gold}
+      name: ${var.schema}
+      comment: Retention case. What people and agents read. Synthetic data.

@@ -1,0 +1,68 @@
+# The retention case of the week, as one bundle.
+# One folder, three targets: your own copy (dev), the copy the pull-request check uses (ci), the shared one (prod).
+bundle:
+  name: retencao
+  databricks_cli_version: ">= 1.31.0"
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog_landing:
+    description: The catalog with the volumes where the files land.
+    default: _landing
+  catalog_bronze:
+    description: The catalog of the tables as they landed.
+    default: _bronze
+  catalog_silver:
+    description: The catalog of the tables with types, keys and order.
+    default: _silver
+  catalog_gold:
+    description: The catalog of the tables that people and agents read.
+    default: _gold
+  schema:
+    description: The schema, with the same name in the three catalogs.
+    default: retencao
+  warehouse_id:
+    description: The SQL warehouse that runs the SQL task of the job.
+    lookup:
+      warehouse: warehouse_treinamento
+
+targets:
+  # Your own copy. The job and the pipeline get the prefix "[dev your-user]", the schemas get "dev_your-user_",
+  # and every trigger is paused. Two people never write to the same tables.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405610927675520.0.azuredatabricks.net
+
+  # The copy the pull-request check deploys and tests. Same workspace as dev.
+  # The prefix "[ci] " goes on the job and the pipeline, and "ci_" on the schemas, so the check never touches dev or prod tables.
+  ci:
+    workspace:
+      host: https://adb-7405610927675520.0.azuredatabricks.net
+    presets:
+      name_prefix: "[ci] "
+      trigger_pause_status: PAUSED
+      pipelines_development: true
+
+  # The shared copy, in the production workspace. Only the service principal sp-bundle-cd deploys it.
+  # root_path is one fixed folder, in the home of that service principal: production mode asks for it, so that only one copy exists.
+  # run_as and permissions carry the application ID of sp-bundle-cd. It is an identifier, not a secret.
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-2090585310411504.4.azuredatabricks.net
+      root_path: /Workspace/Users/501f6101-0a8b-4fa9-afc9-d2de6e032bbe/.bundle/${bundle.name}/${bundle.target}
+    git:
+      branch: main
+    run_as:
+      service_principal_name: 501f6101-0a8b-4fa9-afc9-d2de6e032bbe
+    permissions:
+      - service_principal_name: 501f6101-0a8b-4fa9-afc9-d2de6e032bbe
+        level: CAN_MANAGE
+    variables:
+      warehouse_id:
+        lookup:
+          warehouse: owshq-uber-eats

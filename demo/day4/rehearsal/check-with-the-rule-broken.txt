@@ -1,0 +1,24 @@
+
+== 1 of 4 · unit tests · on this laptop, no login
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_pending_people_are_not_counted ______________________
+
+spark = <pyspark.sql.session.SparkSession object at 0x10b42fa50>
+
+    def test_pending_people_are_not_counted(spark):
+        df = spark.createDataFrame(ROWS,
+            "id_participante int, motivo string, opcao string")
+>       assert taxa_resgate(df).first()["taxa_resgate"] == 50.0
+E       assert 25.0 == 50.0
+
+tests/unit/test_regras.py:10: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/16 16:08:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+----------------------------- Captured stderr call -----------------------------
+[Stage 0:>                                                          (0 + 0) / 1][Stage 0:>                                                          (0 + 1) / 1]                                                                                
+=========================== short test summary info ============================
+FAILED tests/unit/test_regras.py::test_pending_people_are_not_counted - asser...
+1 failed in 7.15s
