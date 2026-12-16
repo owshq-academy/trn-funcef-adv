@@ -212,11 +212,14 @@ Benchmark in rehearsal (2026-12-14):
 
 **Dependencies.** An Azure DevOps project and repository for the demo, a service principal with a federation policy, a second test user, and the Funcef repository walkthrough with Andrey (AGENDA check #12) for chapter 4.4.
 
+**As built, 16 Dec 2026.** The four chapters were built and rehearsed in class order. Each command, with its measured output, is in `day4/RUNBOOK.md`. Dev and the check copy (`ci`) are in the training workspace. Prod is a second workspace, provided by the instructor. Four things differ from the table above. There is no Azure DevOps project, so the two pipeline files were only checked against the schema, and their commands run from a terminal. The bundle holds the pipeline, the job and the retention list, not the agents, the index or the dashboard. Chapter 4.4 uses a person and a service principal, not two people. The scoreboard row `v2 deployed by CI` was not written.
+
 **Build tasks**
-- [ ] `databricks.yml` and `resources/*.yml`
-- [ ] `azure-pipelines.yml` (PR: tests, validate, dry-run, benchmark gate; merge: deploy)
-- [ ] `tests/test_silver.py`, silver logic kept in plain functions
-- [ ] `eval/gate.py`: fails the build under the baseline
+- [x] `day4/retencao/databricks.yml` and `resources/*.yml`, with the targets `dev`, `ci` and `prod`
+- [x] `day4/retencao/pipelines/bundle-ci.yml` and `bundle-cd.yml`, in place of one `azure-pipelines.yml`. Not run in Azure DevOps. The same check runs on a laptop with `scripts/check.sh`
+- [x] `day4/retencao/tests/unit/`: the test is on a gold rule in Python, because the silver tables are SQL
+- [x] `day4/retencao/scripts/preflight.sh`: checks the state before class
+- [ ] `eval/gate.py`: fails the build under the baseline. Not built
 
 ---
 
@@ -254,7 +257,7 @@ Benchmark in rehearsal (2026-12-14):
 | 3 | Previews: Agent Memory Sessions (off on 2026-12-14; Day 1 runs without it), Agent Bricks CLI, Enhanced Unity Gateway, Genie Agents as subagents, Lakehouse//RT, ZeroOps | Days 1.2, 2.2–2.4, 3.4, 5.4 | Workspace admin (you) |
 | 4 | Cross-geography processing confirmed for Brazil South | Reranker, Genie Agents Agent mode, files in volumes for Genie Agents (Day 3.3) | Account admin |
 | 5 | A serverless warehouse of size Small or larger for Day 3 | Chapter 3.4 | You |
-| 6 | Azure DevOps project, repository, service principal with a federation policy | Day 4 | Funcef DevOps team |
+| 6 | Azure DevOps project, repository, service principal with a federation policy. Not received by 16 Dec 2026: the Day 4 demo runs from a terminal | Day 4 | Funcef DevOps team |
 | 7 | A second test user (and a group `retencao_analistas`) | Days 4.4 and 5.1 | Funcef identity team |
 | 8 | Repository walkthrough with Andrey | Day 4.4 | Andrey |
 

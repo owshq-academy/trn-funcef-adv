@@ -808,6 +808,7 @@ Until 15 Dec 2026 these were three full blocks. They are kept here for questions
 | 16 | `ai_prep_search` | Beta, off on 15 Dec 2026. Block 3.2 cuts by article instead |
 | 17 | Version 2 of the fictional regulation, and the new expected answer in the benchmark | Done, 15 Dec 2026: `demo/setup/regulamento_plano_exemplo_v2.md` and the PDFs in `demo/day3/files/`. The benchmark task reads the expected answer from article 6 in force |
 | 18 | The Day 3 pipeline, landing files, job and visual data prep | Built and rehearsed end to end on 15 Dec 2026, evening: see `demo/day3/RUNBOOK.md`. Still open: the canvas of the visual data prep, which has to be made by hand in the workspace |
+| 19 | The Day 4 bundle, its check and a production target | Built and rehearsed in class order on 16 Dec 2026, evening: see `demo/day4/RUNBOOK.md`. Dev is the training workspace, prod is a second workspace. Still open: an Azure DevOps project, so the pipeline files and the login with no stored secret were not run |
 
 ## 4. Primary references
 
