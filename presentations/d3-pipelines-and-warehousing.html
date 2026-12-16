@@ -4036,6 +4036,68 @@ b.fd-ph { font-weight: 400 !important; }
   .fh-tue .fd-rc-w .fc-dc { padding: 13px 18px 14px; gap: 7px; }
   .fh-tue .fd-rc-w .fc-dc > b { font-size: 17px; }
   .fh-tue .fc-next { margin-top: 15px; }
+
+/* ---------- 3.3 · one prompt on the canvas, one prompt for the agent */
+.fp-g { display: grid; grid-template-columns: 560px 1fr; gap: 26px; margin-top: 20px; }
+.fp-g.b { grid-template-columns: 600px 1fr; margin-top: 16px; }
+.fp-pr { display: flex; flex-direction: column; background: linear-gradient(160deg, #0B2026, #12313B); box-shadow: inset 0 3px 0 var(--lava), 0 14px 30px rgba(11,32,38,.16); }
+.fp-pr-h { display: flex; align-items: center; gap: 12px; height: 48px; padding: 3px 12px 0 22px; border-bottom: 1px solid #1E4250; white-space: nowrap; }
+.fp-pr-h b { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--salmon); }
+.fp-pr-h em { font: 400 13px/1 var(--mono); font-style: normal; color: #9DB0B8; }
+.fp-copy { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; font: 600 13px/1 var(--sans); color: #0B2026; background: #fff; border: 0; border-radius: 0; cursor: pointer; }
+.fp-copy svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fp-copy:hover { background: #FFE3DE; }
+.fp-copy.ok { color: #fff; background: #00A972; }
+.fp-pre { margin: 0; padding: 18px 22px 16px; font: 400 15px/1.78 var(--mono); color: #DCE6EA; }
+.fp-pre span { display: block; white-space: pre; }
+.fp-pre span.gap { margin-top: 12px; }
+.fp-pre b { font-weight: 500; color: #fff; }
+.fp-pre i { font-style: normal; color: #FF9E94; }
+.fp-pre u { text-decoration: none; color: #7FD9B8; }
+.fp-pre s { text-decoration: none; color: #8FA5AE; }
+.fp-pr-f { margin-top: auto; padding: 11px 22px 13px; font: 400 13.5px/1.3 var(--sans); color: #9DB0B8; border-top: 1px solid #1E4250; }
+.fp-cv { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 14px 30px rgba(11,32,38,.08); }
+.fp-cv-top { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 16px; color: #fff; background: #0B2026; font: 600 15px/1 var(--sans); white-space: nowrap; }
+.fp-cv-top em { font: 400 13px/1 var(--mono); font-style: normal; color: #9DB0B8; }
+.fp-cv-top u { margin-left: auto; font: 500 11.5px/1 var(--mono); text-decoration: none; letter-spacing: .06em; color: var(--salmon); }
+.fp-cv-in { position: relative; height: 286px; overflow: hidden; background: #fff radial-gradient(#DCE2E6 1.1px, transparent 1.2px) 0 0 / 18px 18px; }
+.fp-cv-in > svg { position: absolute; left: 0; top: 0; width: 790px; height: 286px; fill: none; stroke: #5A6F77; stroke-width: 1.6; }
+.fp-op { position: absolute; width: 118px; height: 56px; display: flex; flex-direction: column; justify-content: center; padding: 0 11px; background: #fff; box-shadow: inset 3px 0 0 #00A972, 0 0 0 1px #B7C3CA, 0 6px 14px rgba(11,32,38,.08); }
+.fp-op.s { width: 164px; box-shadow: inset 3px 0 0 #1B3139, 0 0 0 1px #B7C3CA, 0 6px 14px rgba(11,32,38,.08); }
+.fp-op.o { width: 138px; }
+.fp-op.out { box-shadow: inset 3px 0 0 var(--lava), 0 0 0 1px #B7C3CA, 0 6px 14px rgba(11,32,38,.08); }
+.fp-op i { font: 500 11px/1 var(--mono); font-style: normal; color: var(--slate); }
+.fp-op b { margin-top: 6px; font: 600 13.5px/1.15 var(--sans); color: var(--navy); white-space: nowrap; }
+.fp-op em { position: absolute; right: -9px; top: -9px; display: grid; place-items: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; font: 600 11.5px/1 var(--mono); font-style: normal; color: #fff; background: var(--lava); }
+.fp-ck { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.fp-c { padding: 13px 14px 13px; background: #fff; box-shadow: inset 0 3px 0 var(--c), inset 0 0 0 1px var(--line); }
+.fp-c span { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+.fp-c b { display: block; margin-top: 8px; font: 600 18px/1.15 var(--sans); color: var(--navy); white-space: nowrap; }
+.fp-c p { margin: 6px 0 0; font: 400 13.5px/1.36 var(--sans); color: var(--slate); }
+.fp-c p u { text-decoration: none; font: 500 12px/1.3 var(--mono); color: var(--navy); }
+.fp-cy { display: grid; grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr 30px 1.12fr; height: 64px; margin-top: 18px; }
+.fp-n { display: flex; flex-direction: column; justify-content: center; padding: 0 16px; background: #F9F7F4; box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
+.fp-n span { font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+.fp-n b { margin-top: 7px; font: 600 16.5px/1.1 var(--sans); color: var(--navy); }
+.fp-n.cur { background: #0B2026; box-shadow: inset 0 3px 0 var(--lava); }
+.fp-n.cur span { color: var(--salmon); }
+.fp-n.cur b { color: #fff; }
+.fp-a { display: grid; place-items: center; }
+.fp-a svg { width: 18px; height: 12px; fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fp-qs { display: flex; flex-direction: column; gap: 12px; }
+.fp-q { flex: 1; display: grid; grid-template-columns: 116px 1fr 196px; align-items: center; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.fp-q-k { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding-left: 18px; color: #fff; background: var(--c); }
+.fp-q-k b { font: 600 30px/1 var(--sans); }
+.fp-q-k span { font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.fp-q-t { padding: 0 8px 0 20px; }
+.fp-q-t q { display: block; quotes: "“" "”"; font: 500 18.5px/1.3 var(--sans); letter-spacing: -.005em; color: var(--navy); }
+.fp-q-t p { margin: 7px 0 0; font: 500 12.5px/1 var(--mono); color: var(--slate); white-space: nowrap; }
+.fp-q-t p u { text-decoration: none; color: var(--c); }
+.fp-q-a { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 16px; border-left: 1px solid var(--line); background: #F9F7F4; }
+.fp-q-a span { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); }
+.fp-q-a b { font: 600 27px/1 var(--sans); color: var(--navy); white-space: nowrap; }
+.fp-q-a em { font: 400 13.5px/1.25 var(--sans); font-style: normal; color: var(--slate); }
+.fp-note { margin: 9px 0 0; font: 400 13.5px/1.3 var(--sans); color: var(--slate); }
 </style>
 </head>
 <body>
@@ -5263,6 +5325,75 @@ b.fd-ph { font-weight: 400 !important; }
   <div class="fg-trk" role="img" aria-label="Stop 4 of 6: 3.3 · job and agents"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></span><b>3.3 · job and agents</b></div>
 </section>
 
+<section class="slide c17 fg" data-title="3.3 · Visual data prep · one prompt builds the canvas">
+  <aside class="notes"><ul>
+    <li class="clk">Five clicks: steps 1 and 2, the two joins, the last four steps, what to check, then the control question.</li>
+    <li>About four minutes, then you do it live. Press the button Copy the full prompt on the slide, go to the canvas, and paste it in the Genie Code box: “Help me find and explore data...”.</li>
+    <li>Status, 16 Dec 2026: the prompt was written this morning from the job’s SQL task (demo/day3/tasks/lista_retencao.sql). It was not run on the canvas before class. What Genie Code builds can differ from the drawing. Read each operator before you accept it. That is the lesson.</li>
+    <li>The slide shows the short form of the prompt. The button copies the full prompt, with the column names and the four balance ranges.</li>
+    <li>The numbers on the prompt lines and on the boxes are the same: step 1 is the Filter, step 2 the Unique, steps 3 and 4 the two joins, steps 5 and 6 the Prepare, step 7 the Sort, step 8 the Output.</li>
+    <li>The output name is lista_retencao_canvas, not lista_retencao. The job and the Genie Agent read lista_retencao, a plain table. The canvas writes a materialized view, so the same name would fail or replace what the agent reads.</li>
+    <li>The source is participante_sem_pii, not participante_360. participante_360 has CPF and name, and the preview would show them on the projector.</li>
+    <li>The preview reads the first 1000 rows, so a count on the canvas can be lower than 665. Press Run all and read the count in the output table. 665 and 429 were measured on 15 Dec 2026 with the job’s SQL task.</li>
+    <li>If it breaks: skip the canvas. The job’s SQL task already builds lista_retencao.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">Block 3.3 · from pipeline to agent · Visual data prep, live</div>
+      <h2 class="h2">One prompt builds <span class="red">the whole canvas</span></h2>
+    </div>
+
+  </div>
+  <div class="fp-g">
+    <div class="fp-pr fx-up" data-at="0.2">
+      <div class="fp-pr-h"><b>Genie Code</b><em>on the canvas</em><button type="button" class="fp-copy" data-copy="fp-prompt-canvas"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 5.5v-3h-8v8h3"/></svg><span>Copy the full prompt</span></button></div>
+      <div class="fp-pre"><span class="fx-in" data-at="0.4">Build a retention list from these three tables:</span><span class="fx-in" data-at="0.55"><s>·</s> <u>_silver.retencao.desligamento</u></span><span class="fx-in" data-at="0.65"><s>·</s> <u>_silver.retencao.atendimento</u></span><span class="fx-in" data-at="0.75"><s>·</s> <u>_gold.retencao.participante_sem_pii</u></span><span class="gap fx-in" data-at="0.05" data-step="1"><i>1</i> Keep the exits where <b>opcao is null</b>.</span><span class="fx-in" data-at="0.25" data-step="1"><i>2</i> Keep one contact per person: <b>the newest</b>.</span><span class="fx-in" data-at="0.05" data-step="2"><i>3</i> <b>Inner join</b> the exits to the participant.</span><span class="fx-in" data-at="0.25" data-step="2"><i>4</i> <b>Left join</b> the last contact.</span><span class="fx-in" data-at="0.05" data-step="3"><i>5</i> Add <b>dias_ate_o_prazo</b>, from 2026-11-30 to prazo_opcao.</span><span class="fx-in" data-at="0.2" data-step="3"><i>6</i> Add <b>faixa_saldo</b>, a range. Remove saldo_atual.</span><span class="fx-in" data-at="0.35" data-step="3"><i>7</i> Sort by <b>prazo_opcao</b>: the first deadline at the top.</span><span class="fx-in" data-at="0.5" data-step="3"><i>8</i> Write to <u>_gold.retencao.lista_retencao_canvas</u>.</span><span class="gap fx-in" data-at="0.65" data-step="3"><s>One row per participant. No other columns.</s></span></div>
+      <div class="fp-pr-f">Short form. The button copies the full prompt, with every column name.</div>
+    </div>
+    <div>
+      <div class="fp-cv fx-up" data-at="0.3">
+        <div class="fp-cv-top">lista_retencao_canvas<em>Visual data prep</em><u>A DRAWING OF THE PLAN · NOT A SCREENSHOT</u></div>
+        <div class="fp-cv-in"><svg viewBox="0 0 790 286" aria-hidden="true"><defs><marker id="fp-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l6 3-6 3" fill="none" stroke="#5A6F77" stroke-width="1.4"/></marker></defs><path class="fx-in" data-at="0.1" data-step="1" d="M176 54H197" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.3" data-step="1" d="M176 232H197" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.1" data-step="2" d="M316 54H327V88H337" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.15" data-step="2" d="M176 143H327V108H337" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.3" data-step="2" d="M456 98H467V155H477" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.35" data-step="2" d="M316 232H467V175H477" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.1" data-step="3" d="M596 165H618V54H639" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.3" data-step="3" d="M709 82V114" marker-end="url(#fp-ar)"/><path class="fx-in" data-at="0.45" data-step="3" d="M709 171V203" marker-end="url(#fp-ar)"/></svg><div class="fp-op s fx-pop" data-at="0.7" style="left:12px;top:26px"><i>Source</i><b>desligamento</b></div><div class="fp-op s fx-pop" data-at="0.8" style="left:12px;top:115px"><i>Source</i><b>participante_sem_pii</b></div><div class="fp-op s fx-pop" data-at="0.9" style="left:12px;top:204px"><i>Source</i><b>atendimento</b></div><div class="fp-op  fx-pop" data-at="0.15" data-step="1" style="left:198px;top:26px"><i>Filter</i><b>opcao is null</b><em>1</em></div><div class="fp-op  fx-pop" data-at="0.35" data-step="1" style="left:198px;top:204px"><i>Unique</i><b>Newest contact</b><em>2</em></div><div class="fp-op  fx-pop" data-at="0.2" data-step="2" style="left:338px;top:70px"><i>Join · inner</i><b>+ participant</b><em>3</em></div><div class="fp-op  fx-pop" data-at="0.4" data-step="2" style="left:478px;top:137px"><i>Join · left</i><b>+ last contact</b><em>4</em></div><div class="fp-op o fx-pop" data-at="0.15" data-step="3" style="left:640px;top:26px"><i>Prepare</i><b>2 new columns</b><em>5 · 6</em></div><div class="fp-op o fx-pop" data-at="0.35" data-step="3" style="left:640px;top:115px"><i>Sort</i><b>prazo_opcao</b><em>7</em></div><div class="fp-op o out fx-pop" data-at="0.5" data-step="3" style="left:640px;top:204px"><i>Output</i><b>A new table</b><em>8</em></div></div>
+      </div>
+      <div class="fp-ck">
+        <div class="fp-c fx-in" data-at="0.05" data-step="4" style="--c:#00A972"><span>Expect</span><b>665 people</b><p>Novo Plano · PDV: 429. Measured with the job’s SQL task.</p></div>
+        <div class="fp-c fx-in" data-at="0.2" data-step="4" style="--c:#EB1600"><span>Output</span><b>A new name</b><p>The job and the agent keep <u>lista_retencao</u>.</p></div>
+        <div class="fp-c fx-in" data-at="0.35" data-step="4" style="--c:#016BC1"><span>Source</span><b>No CPF, no name</b><p><u>participante_360</u> has both. Do not use it here.</p></div>
+        <div class="fp-c fx-in" data-at="0.5" data-step="4" style="--c:#F5A623"><span>Preview</span><b>First 1000 rows</b><p>Press <u>Run all</u>, then read the count in the table.</p></div>
+      </div>
+    </div>
+  </div>
+  <script type="text/plain" id="fp-prompt-canvas">
+Build a retention list from these three tables:
+- _silver.retencao.desligamento: one row per exit from the sponsor
+- _silver.retencao.atendimento: contact-centre notes
+- _gold.retencao.participante_sem_pii: one row per participant, without CPF and name
+
+Steps:
+1. From desligamento, keep only the rows where opcao is null. These people left and have
+   not chosen an option yet. Keep id_participante, dt_desligamento and motivo. Rename
+   motivo to motivo_desligamento.
+2. From atendimento, keep one row per id_participante: the newest dt_atendimento. If two
+   rows have the same date, keep the largest id_atendimento. Keep id_participante,
+   dt_atendimento, canal and texto. Rename them to dt_ultimo_contato,
+   canal_ultimo_contato and ultimo_contato.
+3. Inner join step 1 to participante_sem_pii on id_participante. From
+   participante_sem_pii take only plano, prazo_opcao, idade, anos_vinculo and saldo_atual.
+4. Left join the result to step 2 on id_participante, so people with no contact stay.
+5. Add the column dias_ate_o_prazo: the number of days from 2026-11-30 to prazo_opcao.
+6. Add the column faixa_saldo from saldo_atual: 'under R$ 60 thousand' below 60000,
+   'R$ 60 to 300 thousand' below 300000, 'R$ 300 thousand to 1 million' below 1000000,
+   otherwise 'over R$ 1 million'. Then remove saldo_atual.
+7. Sort by prazo_opcao, then by id_participante, so the first deadline is at the top.
+8. Write the result to the table _gold.retencao.lista_retencao_canvas.
+
+The result must have one row per participant. Do not add other columns.
+</script>
+  <div class="fd-live fx-in" data-at="0.05" data-step="5"><span>Control question</span><b>Which of the eight steps would you read before you accept it?</b><code>+ New → Visual data prep</code></div>
+  <div class="fg-trk" role="img" aria-label="Stop 4 of 6: 3.3 · job and agents"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></span><b>3.3 · job and agents</b></div>
+</section>
+
 <section class="slide c17 fg" data-title="3.3 · To production · the canvas is a notebook">
   <aside class="notes"><ul>
     <li class="clk">Three clicks: git, job and bundle; the comparison table; then the control question.</li>
@@ -5296,6 +5427,76 @@ b.fd-ph { font-weight: 400 !important; }
   </div>
   <div class="fg-vs fx-up" data-at="0.05" data-step="2"><span>Where does it go?</span><span>Visual data prep</span><span>Declarative pipeline</span><span>Who builds it</span><span><span><b>The business area</b>, on a canvas</span></span><span><span><b>The data team</b>, in SQL or Python</span></span><span>What it reads</span><span>Gold tables and the area’s own files</span><span>Files as they land, changes, documents</span><span>What a run computes</span><span>Its steps, from the start</span><span><span><b>Only what changed</b>, where it can</span></span><span>A bad row</span><span>A filter that you add</span><span><span>An <b>expectation</b>: warn, drop or fail</span></span></div>
   <div class="fc-cq fx-up" data-at="0.05" data-step="3"><span>Control question</span><q>A list built on the canvas becomes important. Who moves it into the pipeline, and when?</q></div>
+  <div class="fg-trk" role="img" aria-label="Stop 4 of 6: 3.3 · job and agents"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></span><b>3.3 · job and agents</b></div>
+</section>
+
+<section class="slide c17 fg" data-title="3.3 · Genie Agent · one prompt closes the cycle">
+  <aside class="notes"><ul>
+    <li class="clk">Five clicks: the four sources and the rules, question 1, question 2, question 3, then the control question.</li>
+    <li>About five minutes. Press the button Copy the full prompt, open Genie, New, and paste it in the box “What should your Genie agent do?”. Tick the four sources in _gold.retencao and say each name: the room saw them in the pipeline graph. Name the agent Retenção · ao vivo.</li>
+    <li>Status, 16 Dec 2026: the prompt was not run in the dialog before class, so what Genie creates is not known. The three answers were measured on 15 Dec 2026 with the agent Retenção · pipeline, which reads the same tables. If the live creation fails, open Retenção · pipeline and ask the same three questions.</li>
+    <li>The top row is the whole morning. A file lands, the pipeline runs, the PDF becomes one row per article, the job writes the retention list, and the agent reads all of it. Nobody copied a table by hand.</li>
+    <li>Question 1 shows the pipeline: the list the job wrote this morning. Question 2 shows the document: the article cut from the new PDF, version 2. Question 3 joins both.</li>
+    <li>After each answer, open the SQL that Genie wrote and read the table name aloud. That is how the room sees what the agent consumes.</li>
+    <li>Genie retrieves the regulation as rows. That works because the document has 12 short articles. For many long documents you need the search index. On 15 Dec 2026 Genie was refused permission to call the function over our index. The agent in code calls it.</li>
+    <li>If the picker does not list the metric view, create the agent with three sources and add withdrawal_metrics afterwards in the agent’s data settings.</li>
+    <li>The sentence to say: nobody told this agent that the regulation changed. The file landed, the pipeline ran, and the agent read the new row.</li>
+    <li>The script is also in the notebook demo/day3/02_genie_agent_from_a_prompt.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">Block 3.3 · from pipeline to agent · Genie Agent, live</div>
+      <h2 class="h2">One prompt, three questions: <span class="red">the cycle closes</span></h2>
+    </div>
+
+  </div>
+  <div class="fp-cy"><div class="fp-n fx-in" data-at="0.3"><span>09:00</span><b>A file lands</b></div><span class="fp-a fx-in" data-at="0.4"><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5l5 4.5-5 4.5"/></svg></span><div class="fp-n fx-in" data-at="0.5"><span>Pipeline</span><b>retencao_medalhao</b></div><span class="fp-a fx-in" data-at="0.6"><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5l5 4.5-5 4.5"/></svg></span><div class="fp-n fx-in" data-at="0.7"><span>The PDF · RAG</span><b>One row per article</b></div><span class="fp-a fx-in" data-at="0.8"><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5l5 4.5-5 4.5"/></svg></span><div class="fp-n fx-in" data-at="0.9"><span>Job</span><b>lista_retencao</b></div><span class="fp-a fx-in" data-at="1.0"><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1.5l5 4.5-5 4.5"/></svg></span><div class="fp-n cur fx-in" data-at="1.1"><span>Genie Agent</span><b>Reads all of it</b></div></div>
+  <div class="fp-g b">
+    <div class="fp-pr fx-up" data-at="1.3">
+      <div class="fp-pr-h"><b>Genie → New</b><em>What should your Genie agent do?</em><button type="button" class="fp-copy" data-copy="fp-prompt-genie"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 5.5v-3h-8v8h3"/></svg><span>Copy the full prompt</span></button></div>
+      <div class="fp-pre"><span class="fx-in" data-at="1.5">Build a retention analyst agent for a pension fund.</span><span class="fx-in" data-at="1.65">Use only these four sources in <u>_gold.retencao</u>:</span><span class="gap fx-in" data-at="0.05" data-step="1"><i>✓</i> <b>lista_retencao</b>        <s>who to call first</s></span><span class="fx-in" data-at="0.2" data-step="1"><i>✓</i> <b>regulamento</b>           <s>one row per article, from the PDF</s></span><span class="fx-in" data-at="0.35" data-step="1"><i>✓</i> <b>participante_sem_pii</b>  <s>no CPF, no name</s></span><span class="fx-in" data-at="0.5" data-step="1"><i>✓</i> <b>withdrawal_metrics</b>    <s>the official withdrawal rate</s></span><span class="gap fx-in" data-at="0.7" data-step="1"><i>1</i> Cite the article, the file and the version.</span><span class="fx-in" data-at="0.85" data-step="1"><i>2</i> Never show a CPF, a name or an exact balance.</span><span class="fx-in" data-at="1.0" data-step="1"><i>3</i> If the data does not answer, say so.</span></div>
+      <div class="fp-pr-f">Short form. The button copies the full prompt. Then tick the four sources and name it <b style="color:#fff;font-weight:600">Retenção · ao vivo</b>.</div>
+    </div>
+    <div class="fp-qs">
+      <div class="fp-q fx-up" data-at="0.05" data-step="2" style="--c:#016BC1"><div class="fp-q-k"><b>1</b><span>Pipeline</span></div><div class="fp-q-t"><q>How many people are on the retention list, by plan and exit reason?</q><p>reads <u>lista_retencao</u></p></div><div class="fp-q-a"><span>Expect</span><b>665</b><em>Novo Plano · PDV: 429</em></div></div>
+      <div class="fp-q fx-up" data-at="0.05" data-step="3" style="--c:#00A972"><div class="fp-q-k"><b>2</b><span>RAG</span></div><div class="fp-q-t"><q>What share of the sponsor sub-account does a participant with 6 years of tenure get on withdrawal?</q><p>reads <u>regulamento</u></p></div><div class="fp-q-a"><span>Expect</span><b>30%</b><em>cites art-06 and the file</em></div></div>
+      <div class="fp-q fx-up" data-at="0.05" data-step="4" style="--c:#1B3139"><div class="fp-q-k"><b>3</b><span>Both</span></div><div class="fp-q-t"><q>Who should we call first, and what does article 6 give each of them?</q><p>reads <u>lista_retencao + regulamento</u></p></div><div class="fp-q-a"><span>Expect</span><b>The list</b><em>first deadline at the top, with the rule</em></div></div>
+    </div>
+  </div>
+  <script type="text/plain" id="fp-prompt-genie">
+Build a retention analyst agent for a Brazilian pension fund. It helps the retention team
+decide who to call first among the participants who left the sponsor and have not chosen
+an option yet, and what the plan regulation gives each of them. All data is synthetic and
+is as of 2026-11-30.
+
+Use only these four sources in _gold.retencao. A Lakeflow pipeline writes them every day:
+- lista_retencao: the retention list. One row per participant with no option yet: plano,
+  motivo_desligamento, prazo_opcao, dias_ate_o_prazo, anos_vinculo, faixa_saldo and
+  ultimo_contato. The smallest dias_ate_o_prazo is the first person to call.
+- regulamento: the plan regulation in force, one row per article, cut from the PDF that
+  landed: artigo (for example art-06), titulo, texto in Portuguese, arquivo and versao_de.
+  Withdrawal (resgate) is art-06.
+- participante_sem_pii: one row per participant as of 2026-11-30, without CPF and name.
+- withdrawal_metrics (metric view): the official withdrawal rate. Always use
+  MEASURE(withdrawal_rate) with the dimensions plan, exit_year or exit_reason. Never
+  compute the rate another way.
+
+Rules:
+1. For a question about a rule of the plan (deadline, percentage, vesting), read the
+   article in regulamento. Cite the article id, the file and the date of the version.
+2. Never show a CPF, a participant name or an exact individual balance. Ranges and
+   aggregates are fine.
+3. Report rates as percentages with one decimal.
+4. If the data does not answer the question, say so. Do not guess.
+5. Answer in the language of the question.
+
+Sample questions:
+- How many people are on the retention list, by plan and exit reason?
+- What share of the sponsor sub-account does a participant with 6 years of tenure get on withdrawal?
+- Who should we call first, and what does article 6 give each of them?
+</script>
+  <div class="fc-cq fx-up" data-at="0.05" data-step="5"><span>Control question</span><q>Nobody edited the prompt this morning. Why does the agent say 30%?</q></div>
   <div class="fg-trk" role="img" aria-label="Stop 4 of 6: 3.3 · job and agents"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></span><b>3.3 · job and agents</b></div>
 </section>
 
@@ -5933,6 +6134,27 @@ b.fd-ph { font-weight: 400 !important; }
   go((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('booting')));
 })();
+</script>
+<script>
+/* Copy buttons on the prompt slides. A button never moves the deck. */
+document.querySelectorAll('.fp-copy').forEach(b => b.addEventListener('click', async e => {
+  e.stopPropagation();
+  const text = document.getElementById(b.dataset.copy).textContent.trim();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); }
+  catch (_) {
+    const t = document.createElement('textarea');
+    t.value = text; t.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(t); t.select();
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    t.remove();
+  }
+  const label = b.querySelector('span'), was = label.dataset.was || label.textContent;
+  label.dataset.was = was;
+  label.textContent = ok ? 'Copied' : 'Not copied · use RUNBOOK.md';
+  b.classList.toggle('ok', ok); b.blur();
+  clearTimeout(b._t); b._t = setTimeout(() => { label.textContent = was; b.classList.remove('ok'); }, 2200);
+}));
 </script>
 </body>
 </html>

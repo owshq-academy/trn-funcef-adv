@@ -446,6 +446,8 @@ show("""SELECT id_participante, plano, motivo_desligamento, prazo_opcao, dias_at
 # MAGIC
 # MAGIC Genie reads the regulation as **rows** (the view `regulamento`), so it was right as soon as the pipeline finished.
 # MAGIC The agent in code reads the **index**, so it needed the sync. One table feeds both.
+# MAGIC
+# MAGIC To create a Genie Agent live from one prompt, over these same tables, open `02_genie_agent_from_a_prompt`.
 
 # COMMAND ----------
 

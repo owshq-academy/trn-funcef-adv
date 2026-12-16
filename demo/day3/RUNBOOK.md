@@ -13,6 +13,7 @@ All data is synthetic. The plan and its regulation are fictional.
 | 2 | Pipeline `retencao_medalhao` | Block 3.1 and 3.2: the graph, the Tables panel, Data quality |
 | 3 | Job `retencao_diario` | Block 3.3: the graph and **Run now** |
 | 4 | Genie Agent **Retenção · pipeline** | Block 3.3: five questions |
+| 4b | Notebook `demo/day3/02_genie_agent_from_a_prompt` | Block 3.3, optional: create a Genie Agent live from one prompt, over the pipeline's tables. Not tested in the dialog, and not uploaded to the workspace yet |
 | 5 | `demo/day3/sql/apuracao_noturna.sql` in the SQL editor | Block 3.4, by hand, with a second window |
 
 The notebook prints the links to the pipeline, the job and the Genie Agent.
@@ -50,6 +51,7 @@ To go back to 09:00 at any time, run `00_setup` again. The notebook `01_from_fil
 | Regulation, versions 1 and 2 | `files/regulamento_plano_exemplo_v1.pdf`, `_v2.pdf`; source in `demo/setup/regulamento_plano_exemplo_v2.md` |
 | Context engineering over Lakeflow | this file, next section |
 | Genie Agent configuration | `00_setup.py`, step `genie` |
+| Genie Agent from one prompt (pipeline, RAG, agent) | `02_genie_agent_from_a_prompt.py` |
 
 ## Context engineering, built by Lakeflow
 
@@ -182,3 +184,42 @@ These were found by running the demos. The slides and their notes were corrected
 | The job fails on `benchmark` | The scoreboard keeps the three rows `Day 3 · rehearsal`: 84.6%, 84.6% and 92.3% on `_gold.retencao` |
 | The Genie Agent is slow or fails | Run sections 15 and 20 of the notebook: the same answers, in code |
 | Block 3.4 is out of time | Skip section 18 (the bad query). Sections 19 and 20 are the close |
+
+## Prompts for block 3.3
+
+Two slides in the deck carry these prompts, each with a **Copy the full prompt** button:
+"3.3 · Visual data prep · one prompt builds the canvas" and "3.3 · Genie Agent · one prompt closes the cycle".
+Neither prompt was run in Databricks before class on 16 Dec 2026.
+
+**Genie Agent.** The prompt, the four sources to tick and the three questions are in `02_genie_agent_from_a_prompt.py`, section 3.
+
+**Visual data prep.** Paste this in the Genie Code box on the canvas. The output is `lista_retencao_canvas`, so the job and
+the Genie Agent keep reading `lista_retencao`. The source is `participante_sem_pii`, because `participante_360` has CPF and name.
+Expect 665 people, and 429 for Novo Plano · PDV, after **Run all** (the preview reads the first 1000 rows).
+
+```
+Build a retention list from these three tables:
+- _silver.retencao.desligamento: one row per exit from the sponsor
+- _silver.retencao.atendimento: contact-centre notes
+- _gold.retencao.participante_sem_pii: one row per participant, without CPF and name
+
+Steps:
+1. From desligamento, keep only the rows where opcao is null. These people left and have
+   not chosen an option yet. Keep id_participante, dt_desligamento and motivo. Rename
+   motivo to motivo_desligamento.
+2. From atendimento, keep one row per id_participante: the newest dt_atendimento. If two
+   rows have the same date, keep the largest id_atendimento. Keep id_participante,
+   dt_atendimento, canal and texto. Rename them to dt_ultimo_contato,
+   canal_ultimo_contato and ultimo_contato.
+3. Inner join step 1 to participante_sem_pii on id_participante. From
+   participante_sem_pii take only plano, prazo_opcao, idade, anos_vinculo and saldo_atual.
+4. Left join the result to step 2 on id_participante, so people with no contact stay.
+5. Add the column dias_ate_o_prazo: the number of days from 2026-11-30 to prazo_opcao.
+6. Add the column faixa_saldo from saldo_atual: 'under R$ 60 thousand' below 60000,
+   'R$ 60 to 300 thousand' below 300000, 'R$ 300 thousand to 1 million' below 1000000,
+   otherwise 'over R$ 1 million'. Then remove saldo_atual.
+7. Sort by prazo_opcao, then by id_participante, so the first deadline is at the top.
+8. Write the result to the table _gold.retencao.lista_retencao_canvas.
+
+The result must have one row per participant. Do not add other columns.
+```
