@@ -799,7 +799,7 @@ Until 15 Dec 2026 these were three full blocks. They are kept here for questions
 | 7 | Real-time mode GA date | Sources give 19 Mar 2026 and 29 Oct 2026 |
 | 8 | ABAC GA date | Sources give April 2026 and 1 Oct 2026 |
 | 9 | Spark version in DBR 19 | Sources give 4.2 and 4.3 |
-| 10 | Billing label for AI Functions in `system.billing.usage` | Sources disagree; run the query |
+| 10 | Billing label for AI Functions in `system.billing.usage` | Done, 17 Dec 2026: `ai_parse_document` inside the pipeline is billed as `AI_FUNCTIONS`, on its own line, with the id of the pipeline |
 | 11 | Stored procedures status | GA date not found |
 | 12 | Funcef repository walkthrough with Andrey | Block 4.4 has no real content yet |
 | 13 | Cross-Geo processing turned on by an account admin | In Brazil South, files in volumes for Genie Agents (block 3.3) need it |
@@ -809,6 +809,7 @@ Until 15 Dec 2026 these were three full blocks. They are kept here for questions
 | 17 | Version 2 of the fictional regulation, and the new expected answer in the benchmark | Done, 15 Dec 2026: `demo/setup/regulamento_plano_exemplo_v2.md` and the PDFs in `demo/day3/files/`. The benchmark task reads the expected answer from article 6 in force |
 | 18 | The Day 3 pipeline, landing files, job and visual data prep | Built and rehearsed end to end on 15 Dec 2026, evening: see `demo/day3/RUNBOOK.md`. Still open: the canvas of the visual data prep, which has to be made by hand in the workspace |
 | 19 | The Day 4 bundle, its check and a production target | Built and rehearsed in class order on 16 Dec 2026, evening: see `demo/day4/RUNBOOK.md`. Dev is the training workspace, prod is a second workspace. Still open: an Azure DevOps project, so the pipeline files and the login with no stored secret were not run |
+| 20 | The Day 5 masks, the late load, the bill and the job that hangs | Built and rehearsed in class order on 17 Dec 2026, evening: see `demo/day5/RUNBOOK.md`. It runs in the second workspace. Still open: the Betas Impact Analysis (account admin) and ZeroOps (workspace admin) are not turned on |
 
 ## 4. Primary references
 

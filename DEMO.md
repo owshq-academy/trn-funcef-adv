@@ -240,11 +240,15 @@ Benchmark in rehearsal (2026-12-14):
 
 **Dependencies.** System table grants (all of chapter 5.3, and parts of 5.2 and 5.4). Runs scheduled on Wednesday and Thursday nights so monitoring and billing have history. ZeroOps Beta. Two users for 5.1.
 
+**As built, 17 Dec 2026.** The four chapters were built and rehearsed in class order. Each step, with its measured output, is in `day5/RUNBOOK.md`. They run in the second workspace, where Thursday's bundle is production, because the user of the training workspace has no right on the system tables. Five things differ from the table above. Chapter 5.2 uses a small load (`carga_contribuicao`) that ran every 15 minutes in the night and stopped at 06:45, so the monitor has a history and the load is late in class. The lineage step starts from the gold column `saldo_atual`: for this pipeline Databricks records no column lineage from silver to gold. Chapter 5.3 uses `usage` and `list_prices`, not `system.ai_gateway.usage`: our agent does not go through the gateway. ZeroOps is a Beta that is not turned on, so chapter 5.4 shows the repair of a run instead. The backlog is slide 50, and the final scoreboard row was not written.
+
 **Build tasks**
-- [ ] `governance/tags_and_policies.sql`
-- [ ] Enable anomaly detection on Wednesday; schedule the skipped batch
-- [ ] `finops/top_jobs.sql`, `finops/perf_vs_standard.sql`, `finops/cost_per_answer.sql`
-- [ ] `ops/hang_job.yml`, `ops/bundle-template/`
+- [x] `day5/01_protect.py`: the tags, the two masks, the two policies, and one agent under two names, in place of `governance/tags_and_policies.sql`
+- [x] `day5/02_watch.py`, and the monitor on `_silver.retencao`, on since Thursday 17:40
+- [x] `day5/03_pay.py`: the bill by product, the two modes and the price of one answer, in place of the three files in `finops/`
+- [x] `day5/operacao/`: one small bundle with the night load and `hang_job`
+- [x] `day5/padrao/`: the template for `databricks bundle init`
+- [x] `day5/00_reset.py`, `day5/preflight.py` and `day5/RUNBOOK.md`
 
 ---
 
