@@ -5229,6 +5229,61 @@ b.fd-ph { font-weight: 400 !important; }
 .fs-lk.on .fs-ln .h { opacity: 1; transition-delay: .65s; }
 .fs-lk.ok .fs-ln .w { stroke: url(#fs-g39); } .fs-lk.ok .fs-ln .o { fill: #0078D4; } .fs-lk.ok .fs-ln .h { stroke: #00A972; }
 .fs-lk.no .fs-ln .w, .fs-lk.no .fs-ln .h { stroke: var(--lava); } .fs-lk.no .fs-ln .o { fill: var(--lava); }
+
+/* ---- day 4 · the basics (API, CLI, Terraform) · prefix ba- */
+.ba .e20-plain { margin-top: 20px; padding: 11px 20px; } .ba .fc-cq { margin-top: 16px; }
+.ba-api, .ba-tf, .ba-way, .ba-all { position: relative; flex: none; } .ba .fs-wire { pointer-events: none; }
+.ba-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; flex: none; } .ba-3 .fc-dc { padding: 14px 20px 15px; gap: 7px; } .ba-3 .fc-dc > b { font-size: 19px; } .ba-3 .fc-dc p { font-size: 16px; } .ba-3 .fc-dc p code { padding: 0; font: 500 15px/1 var(--mono); color: var(--navy); background: none !important; border: 0 !important; box-shadow: none !important; }
+.ba-api { height: 330px; margin-top: 18px; } .ba-api p, .ba-way p, .ba-tf p, .ba-all p, .ba-cmd p { margin: 0; }
+.ba-api .who { position: absolute; left: 0; top: var(--y); width: 290px; height: 98px; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: #fff; box-shadow: inset 4px 0 0 var(--navy), inset 0 0 0 1px var(--line), 0 6px 16px rgba(11,32,38,.05); } .ba-api .who > span { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; background: var(--navy); } .ba-api .who svg { width: 24px; height: 24px; } .ba-api .who b { display: block; font: 600 20px/1 var(--sans); letter-spacing: -.01em; color: var(--navy); } .ba-api .who em { display: block; margin-top: 8px; font: 400 15.5px/1 var(--sans); font-style: normal; color: var(--slate); white-space: nowrap; }
+.ba-api .box { position: absolute; left: 370px; top: 0; width: 620px; height: 330px; padding: 22px 26px 0; color: #fff; background: linear-gradient(155deg, #0B2026, #173C47); box-shadow: inset 0 3px 0 var(--lava), 0 20px 42px rgba(11,32,38,.26); } .ba-api .box header { display: flex; align-items: center; gap: 14px; } .ba-api .box header span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--lava); } .ba-api .box header .ic { width: 22px; height: 22px; } .ba-api .box header b { font: 600 23px/1 var(--sans); letter-spacing: -.01em; }
+.ba-api .rq { margin-top: 18px; padding: 16px 18px 15px; background: rgba(255,255,255,.07); box-shadow: inset 3px 0 0 var(--lava); } .ba-api .rq.an { box-shadow: inset 3px 0 0 #00A972; } .ba-api .rq > i { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #AFC0C8; } .ba-api .rq > p { display: flex; gap: 22px; margin-top: 13px; } .ba-api .rq u { text-decoration: none; } .ba-api .rq code { display: block; padding: 0 0 8px; font: 500 16px/1 var(--mono); letter-spacing: -.03em; color: var(--c); white-space: nowrap; background: none !important; border: 0 !important; border-bottom: 2px solid var(--c) !important; box-shadow: none !important; } .ba-api .rq em { display: block; margin-top: 8px; font: 400 15px/1 var(--sans); font-style: normal; color: #DCE5E8; }
+.ba-api .ws { position: absolute; left: 1070px; top: 70px; width: 306px; height: 230px; padding: 20px; background: #F3FBF8; box-shadow: inset 0 4px 0 #007A52, inset 0 0 0 1px rgba(0,122,82,.3); } .ba-api .ws .tag { font-size: 12.5px; color: #006B48; } .ba-api .ws > div { display: flex; flex-direction: column; justify-content: center; height: 152px; margin-top: 16px; padding: 0 20px; background: #fff; box-shadow: 0 8px 20px rgba(11,32,38,.08), inset 0 0 0 1px var(--line); } .ba-api .ws > div span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; background: #007A52; } .ba-api .ws .ic { width: 20px; height: 20px; stroke-width: 2.6; } .ba-api .ws b { margin-top: 14px; font: 600 21px/1 var(--sans); letter-spacing: -.01em; color: var(--navy); } .ba-api .ws em { margin-top: 8px; font: 400 15.5px/1 var(--sans); font-style: normal; color: var(--slate); }
+
+.ba-cmd { margin-top: 18px; height: 218px; flex: none; color: #fff; background: linear-gradient(155deg, #0B2026, #173C47); box-shadow: 0 20px 42px rgba(11,32,38,.24); } .ba-cmd header { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 20px; background: #06171C; } .ba-cmd header i { width: 11px; height: 11px; border-radius: 50%; background: #35515C; } .ba-cmd header span { margin-left: 12px; font: 500 13px/1 var(--mono); color: #AFC0C8; }
+.ba-cmd > div { display: flex; align-items: flex-start; justify-content: center; gap: 34px; padding-top: 38px; } .ba-cmd s { text-decoration: none; font: 400 46px/1 var(--mono); color: #7E949E; } .ba-cmd p code { display: block; padding: 0 0 14px; font: 500 46px/1 var(--mono); letter-spacing: -.04em; color: #fff; white-space: nowrap; background: none !important; border: 0 !important; border-bottom: 4px solid var(--c) !important; box-shadow: none !important; } .ba-cmd p em { display: block; margin-top: 14px; font: 400 16px/1 var(--sans); font-style: normal; color: #C9D5DA; white-space: nowrap; } .ba-cmd p em b { display: block; margin-bottom: 8px; font: 600 19px/1 var(--sans); color: var(--c); }
+.ba-way { height: 104px; margin-top: 20px; } .ba-way > div { position: absolute; left: var(--x); top: 0; width: 296px; height: 104px; display: flex; align-items: center; gap: 16px; padding: 0 20px; background: #fff; box-shadow: inset 0 4px 0 var(--c), inset 0 0 0 1px var(--line), 0 8px 20px rgba(11,32,38,.06); } .ba-way > div > span { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff; background: var(--c); } .ba-way .ic { width: 24px; height: 24px; } .ba-way b { display: block; font: 600 21px/1 var(--sans); letter-spacing: -.01em; color: var(--navy); } .ba-way em { display: block; margin-top: 8px; font: 400 16px/1 var(--sans); font-style: normal; color: var(--slate); white-space: nowrap; }
+
+.ba-tf { height: 322px; margin-top: 18px; } .ba-tf .fk-cw { position: absolute; left: 0; top: 0; width: 500px; height: 322px; } .ba-tf .fk-cw > .fc-code { font-size: 14px; line-height: 1.6; padding: 12px 20px; }
+.ba-tf .en { position: absolute; left: 570px; top: 25px; width: 290px; height: 272px; padding: 24px 22px 0; color: #fff; background: linear-gradient(155deg, #3A1F63, #7B42BC); box-shadow: 0 18px 38px rgba(58,31,99,.3); } .ba-tf .en header { display: flex; align-items: center; gap: 14px; } .ba-tf .en header span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #7B42BC; background: #fff; } .ba-tf .en header .ic { width: 23px; height: 23px; } .ba-tf .en header b { font: 600 25px/1 var(--sans); letter-spacing: -.015em; } .ba-tf .en > div { margin-top: 14px; padding: 14px 16px 15px; background: rgba(255,255,255,.13); } .ba-tf .en > div:first-of-type { margin-top: 22px; } .ba-tf .en code { display: block; padding: 0; font: 600 17px/1 var(--mono); letter-spacing: -.02em; color: #fff; background: none !important; border: 0 !important; box-shadow: none !important; } .ba-tf .en em { display: block; margin-top: 9px; font: 400 16px/1 var(--sans); font-style: normal; color: #EADFF7; }
+.ba-tf .pl, .ba-all .nd { position: absolute; display: flex; align-items: center; gap: 17px; padding: 0 20px 0 22px; background: #fff; box-shadow: inset 4px 0 0 var(--c), inset 0 0 0 1px var(--line), 0 8px 20px rgba(11,32,38,.06); } .ba-tf .pl { left: 930px; top: var(--y); width: 446px; height: 94px; } .ba-tf .pl > span, .ba-all .nd > span { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; color: #fff; background: var(--c); } .ba-tf .pl .ic, .ba-all .nd .ic { width: 25px; height: 25px; } .ba-tf .pl b, .ba-all .nd b { display: block; font: 600 21px/1 var(--sans); letter-spacing: -.015em; color: var(--navy); white-space: nowrap; } .ba-tf .pl em, .ba-all .nd em { display: block; margin-top: 9px; font: 400 16px/1 var(--sans); font-style: normal; color: var(--slate); white-space: nowrap; }
+
+.ba-all { height: 496px; margin-top: 24px; } .ba-all .hd { position: absolute; left: var(--x); top: 0; width: var(--w); display: flex; align-items: center; gap: 10px; font: 600 18px/26px var(--sans); color: var(--navy); } .ba-all .hd i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 600 14px/1 var(--sans); font-style: normal; color: #fff; background: var(--navy); }
+.ba-all .nd { left: var(--x); top: var(--y); width: var(--w); height: 140px; } .ba-all .nd b code { padding: 0; font: 600 18.5px/1 var(--mono); letter-spacing: -.04em; color: var(--navy); background: none !important; border: 0 !important; box-shadow: none !important; } .ba-all .nd.no { background: #F6F8F9; } .ba-all .hot { background: #FFF6F4; box-shadow: inset 4px 0 0 var(--c), inset 0 0 0 1.5px rgba(235,22,0,.4), 0 12px 26px rgba(235,22,0,.09); }
+.ba-all .api { position: absolute; left: 744px; top: 42px; width: 220px; height: 452px; color: #fff; background: linear-gradient(170deg, #0B2026, #1D4A57); box-shadow: inset 0 3px 0 var(--lava), 0 20px 42px rgba(11,32,38,.28); } .ba-all .api > span, .ba-all .api > b, .ba-all .api > em { display: none; } .ba-all .api p { position: absolute; left: 0; right: 0; top: var(--y); height: 96px; display: grid; place-content: center; text-align: center; font: 600 20px/1.3 var(--sans); } .ba-all .api p + p::before { content: ""; position: absolute; left: 26px; right: 26px; top: -30px; height: 1px; background: rgba(255,255,255,.2); }
+.ba-s4 .fc-next { margin-top: 20px; padding: 18px 26px; } .ba-s4 .fc-next b { font-size: 22px; }
+.ba-s1 .e20-plain, .ba-s2 .e20-plain, .ba-s3 .e20-plain { margin-top: 14px; padding: 8px 20px; } .ba-s1 .fc-cq, .ba-s2 .fc-cq, .ba-s3 .fc-cq { margin-top: 14px; padding-top: 14px; padding-bottom: 14px; }
+.ba-api, .ba-tf, .ba-cmd { margin-top: 14px; } .ba-3 { margin-top: 14px; } .ba-3 .fc-dc { padding: 12px 20px 12px; gap: 6px; }
+.ba-api .box { padding-top: 16px; } .ba-api .box header span { width: 38px; height: 38px; } .ba-api .rq { margin-top: 13px; padding: 14px 18px 14px; } .ba-api .rq > p { margin-top: 12px; }
+.ba-cmd { height: 204px; } .ba-cmd > div { padding-top: 30px; } .ba-way { margin-top: 16px; }
+.ba .c17-head { position: relative; }
+/* ba- v2: avatars, logos, cards */
+.ba .lg { width: 60%; height: 60%; } .ba .wh { background: #fff !important; box-shadow: inset 0 0 0 1px var(--line), 0 4px 10px rgba(11,32,38,.1); }
+.ba .pa { position: relative; flex: none; display: block !important; width: 64px !important; height: 64px !important; border-radius: 50%; background: none !important; } .ba .pa .ph { width: 100% !important; height: 100% !important; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--c, var(--navy)), 0 8px 16px rgba(11,32,38,.16); } .ba .pa > i { position: absolute; right: -5px; bottom: -4px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 3px 8px rgba(11,32,38,.18); } .ba .pa > i svg { width: 15px !important; height: 15px !important; } .ba .pa.sq { display: grid !important; place-items: center; color: #fff; background: linear-gradient(150deg, #24454F, #0B2026) !important; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--navy), 0 8px 16px rgba(11,32,38,.16); } .ba .pa.sq > .ic { width: 28px; height: 28px; }
+.ba-3.v2 { gap: 16px; } .bc { position: relative; overflow: hidden; display: flex; gap: 18px; padding: 16px 20px 15px; background: linear-gradient(120deg, color-mix(in srgb, var(--c) 9%, #fff), #fff 62%); box-shadow: inset 0 3px 0 var(--c), inset 0 0 0 1px color-mix(in srgb, var(--c) 26%, #fff), 0 10px 24px rgba(11,32,38,.07); } .bc .bi { flex: none; display: grid; place-items: center; width: 54px; height: 54px; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c)); box-shadow: 0 8px 18px color-mix(in srgb, var(--c) 32%, transparent); } .bc .bi svg { width: 27px; height: 27px; } .bc .bw { position: absolute; right: -30px; bottom: -30px; color: var(--c); opacity: .055; } .bc .bw svg { width: 104px; height: 104px; stroke-width: 1.6; }
+.bc > div { min-width: 0; } .bc > div > i { display: block; font: 600 12px/1 var(--mono); font-style: normal; letter-spacing: .07em; text-transform: uppercase; color: var(--c); } .bc > div > b { display: block; margin-top: 8px; font: 600 20px/1.1 var(--sans); letter-spacing: -.015em; color: var(--navy); } .bc p { margin: 7px 0 0; font: 400 15.5px/1.36 var(--sans); color: #40565F; } .bc p code { padding: 0; font: 500 14.5px/1 var(--mono); color: var(--navy); background: none !important; border: 0 !important; box-shadow: none !important; }
+.ba-s1 .e20-plain, .ba-s2 .e20-plain, .ba-s3 .e20-plain { margin-top: 10px; padding: 6px 20px; }
+.ba-api .who { height: 98px; padding: 0 16px 0 20px; gap: 18px; background: linear-gradient(100deg, #EEF3F5, #fff 60%); } .ba-api .who em { line-height: 1.28; margin-top: 5px; } .ba-api .box header .wh { background: #fff !important; } .ba-api .box header u { margin-left: auto; padding: 7px 11px; font: 500 12.5px/1 var(--mono); letter-spacing: -.01em; text-decoration: none; color: #BFD0D6; background: rgba(255,255,255,.08); } .ba-api .box header .lg { width: 22px; height: 22px; }
+.ba-api .rq > i { display: flex; align-items: center; gap: 8px; } .ba-api .rq > i .ic { width: 14px; height: 14px; color: var(--salmon); stroke-width: 2.6; } .ba-api .rq.an > i .ic { color: #6FE0B5; }
+.ba-api .ws { top: 46px; height: 250px; } .ba-api .ws .tag { display: flex; align-items: center; gap: 9px; } .ba-api .ws .tag .lg { width: 17px; height: 19px; } .ba-api .ws > div { height: 178px; margin-top: 14px; } .ba-api .ws > div span { width: 46px; height: 46px; box-shadow: 0 8px 16px rgba(0,122,82,.28); } .ba-api .ws > div .ic { width: 23px; height: 23px; stroke-width: 2; } .ba-api .ws em { line-height: 1.35; margin-top: 6px; }
+.ba-cmd { height: 196px; } .ba-cmd > div { padding-top: 26px; } .ba-cmd p em b { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; } .ba-cmd p em .ic { width: 18px; height: 18px; } .ba-cmd p code { padding-bottom: 12px; } .ba-cmd p em { margin-top: 12px; }
+.ba-way > div { background: linear-gradient(120deg, color-mix(in srgb, var(--c) 8%, #fff), #fff 60%); } .ba-way > div > span { width: 60px; height: 60px; box-shadow: 0 8px 16px color-mix(in srgb, var(--c) 26%, transparent); } .ba-way > div > span .ic { width: 28px; height: 28px; } .ba-way em { line-height: 1.28; margin-top: 5px; font-size: 15.5px; }
+.ba-tf .fk-cw > .fc-code { line-height: 1.56; } .ba-tf .by { position: absolute; right: 10px; bottom: 9px; display: flex; align-items: center; gap: 10px; padding: 5px 12px 5px 7px; background: #14323B; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); } .ba-tf .by .pa { width: 34px !important; height: 34px !important; } .ba-tf .by .pa .ph { box-shadow: 0 0 0 2px #7B42BC; } .ba-tf .by p { font: 400 12.5px/1.2 var(--sans); color: #B9C9CF; } .ba-tf .by b { display: block; margin-top: 3px; font: 600 14.5px/1 var(--sans); color: #fff; }
+.ba-tf .en header .lg { width: 25px; height: 25px; } .ba-tf .en > div { padding: 14px 14px 15px; } .ba-tf .en em { font-size: 15.5px; white-space: nowrap; letter-spacing: -.01em; } .ba-tf .pl { background: linear-gradient(100deg, color-mix(in srgb, var(--c) 8%, #fff), #fff 55%); } .ba-tf .pl > span { width: 56px; height: 56px; } .ba-tf .pl em { line-height: 1.25; margin-top: 5px; font-size: 15.5px; } .ba-tf .pl u { margin-left: auto; align-self: flex-start; margin-top: 14px; padding: 5px 8px; font: 500 12.5px/1 var(--mono); text-decoration: none; color: var(--c); background: #fff; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, #fff); }
+.ba-all .nd { gap: 18px; padding: 0 14px 0 22px; background: linear-gradient(110deg, color-mix(in srgb, var(--c) 10%, #fff), #fff 58%); } .ba-all .nd.no { background: linear-gradient(110deg, #E6EBED, #fff 58%); } .ba-all .hot { background: linear-gradient(110deg, #FFE1DB, #FFF8F6 60%); } .ba-all .nd > span { width: 62px; height: 62px; box-shadow: 0 9px 18px color-mix(in srgb, var(--c) 28%, transparent); } .ba-all .nd > span .ic, .ba-all .nd > span .lg { width: 29px; height: 29px; } .ba-all .nd em { line-height: 1.3; margin-top: 6px; } .ba-all .nd p > i { display: block; margin-bottom: 9px; font: 600 12px/1 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--c); white-space: nowrap; } .ba-all .nd q { quotes: none; font: 600 14.5px/1 var(--mono); color: var(--navy); }
+.ba-all .api p { gap: 12px; font-size: 19px; } .ba-all .api p u { display: flex; justify-content: center; gap: 12px; text-decoration: none; } .ba-all .api .wh { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; } .ba-all .api .wh .lg { width: 27px; height: 27px; }
+.ba-api .rq u:first-child em { white-space: nowrap; }
+/* ba- v2 end */
+/* bs- if the pipeline stops */
+.bs .c17-head { position: relative; } .bs .e20-plain { margin-top: 14px; padding: 8px 20px; } .bs .fs-wire { position: static; }
+.bs-r { display: flex; align-items: stretch; margin-top: 18px; height: 440px; flex: none; } .bs-r p { margin: 0; } .bs-r .bs-a { flex: none; width: 56px; height: 24px; align-self: center; overflow: visible; }
+.bs-c { position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 24px 24px 0; background: linear-gradient(165deg, color-mix(in srgb, var(--c) 11%, #fff), #fff 46%); box-shadow: inset 0 4px 0 var(--c), inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, #fff), 0 14px 30px rgba(11,32,38,.08); } .bs-w { position: absolute; right: -26px; top: -18px; color: var(--c); opacity: .06; } .bs-w .ic { width: 150px; height: 150px; stroke-width: 1.5; }
+.bs-c header { display: flex; align-items: center; gap: 16px; } .bs-c header > span { flex: none; display: grid; place-items: center; width: 60px; height: 60px; color: #fff; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c)); box-shadow: 0 9px 20px color-mix(in srgb, var(--c) 32%, transparent); } .bs-c header .ic { width: 30px; height: 30px; } .bs-c i { display: block; font: 600 12px/1 var(--mono); font-style: normal; letter-spacing: .07em; text-transform: uppercase; color: var(--c); } .bs-c header b { display: block; margin-top: 8px; font: 600 21px/1.14 var(--sans); letter-spacing: -.02em; color: var(--navy); }
+.bs-s { margin-top: 18px; padding: 13px 16px 14px; color: #fff; background: linear-gradient(155deg, #0B2026, #173C47); } .bs-s i { color: #9FB4BC; } .bs-s p { margin-top: 9px !important; font: 500 16px/1.2 var(--sans); white-space: nowrap; } .bs-s p.m { font: 500 16px/1.2 var(--mono); letter-spacing: -.02em; color: #FFB4AB; }
+.bs-t { margin-top: 16px; } .bs-t p { margin-top: 7px !important; font: 400 16.5px/1.36 var(--sans); color: #33474F; } .bs-t + .bs-t p { font-weight: 600; color: var(--navy); }
+.bs-c footer { display: flex; align-items: center; gap: 13px; margin: auto -24px 0; padding: 11px 24px; background: color-mix(in srgb, var(--c) 8%, #fff); border-top: 1px solid color-mix(in srgb, var(--c) 20%, #fff); } .bs-c footer svg { display: block; width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--c); } .bs-c footer p { font: 400 14px/1.2 var(--sans); color: var(--slate); } .bs-c footer b { display: block; margin-top: 3px; font: 600 17px/1.1 var(--sans); color: var(--navy); }
+.bs .fc-next { margin-top: 18px; }
+/* bs- end */
 </style>
 </head>
 <body>
@@ -5262,6 +5317,17 @@ b.fd-ph { font-weight: 400 !important; }
   <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="m10.2 6.3-3.9 3.9"/><circle cx="4.5" cy="12" r="2.5"/><path d="M7 12h10"/><circle cx="19.5" cy="12" r="2.5"/><path d="m13.8 17.7 3.9-3.9"/><circle cx="12" cy="19.5" r="2.5"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
   <symbol id="i-pr" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></symbol>
+  <symbol id="ba-p1" viewBox="0 0 64 64"><path fill="#FFDCD5" d="M0 0h64v64H0z"/><path fill="#3A2626" d="M17 31c0-11 6-18 15-18s15 7 15 18v14H17z"/><path fill="#EB1600" d="M8 64c1-11 11-16 24-16s23 5 24 16z"/><path fill="#D8946F" d="M27 39h10v9a5 5 0 0 1-10 0z"/><ellipse cx="32" cy="31.500" rx="10.500" ry="12" fill="#F2BC98"/><path fill="#3A2626" d="M20.500 31c0-9 5-13.500 12-13.500S43.500 22 43.500 31c-5-1-9-3.500-11.500-7.500-2 4-6 6.800-11.500 7.500z"/><g fill="#3A2626"><circle cx="28" cy="32.500" r="1.300"/><circle cx="36" cy="32.500" r="1.300"/></g><path d="M28.500 37c2 2 5 2 7 0" fill="none" stroke="#A3542F" stroke-width="1.500" stroke-linecap="round"/></symbol>
+  <symbol id="ba-p2" viewBox="0 0 64 64"><path fill="#E6D8F6" d="M0 0h64v64H0z"/><path fill="#7B42BC" d="M7 64c1-11 11-16 25-16s24 5 25 16z"/><path fill="#fff" d="m26 48 6 7 6-7z"/><path fill="#A86B47" d="M27 39h10v9l-5 5-5-5z"/><ellipse cx="32" cy="30.500" rx="11" ry="12.500" fill="#C98B64"/><path fill="#2B1D18" d="M21 32c0 9 5 13.500 11 13.500S43 41 43 32c-2 4-4 5-6 5h-10c-2 0-4-1-6-5z"/><path fill="#2B1D18" d="M20.500 29C19 18 25 13 33 13c8 0 12 6 10.500 16-1-5-3-7.500-5-8-5 1.500-9 1-13-.5-2.500 1.500-4 4-5 8.500z"/><g fill="#fff" fill-opacity=".35" stroke="#1B3139" stroke-width="1.500"><circle cx="27.500" cy="30.500" r="3.700"/><circle cx="36.500" cy="30.500" r="3.700"/></g><path d="M31.200 30.500h1.600" stroke="#1B3139" stroke-width="1.500"/><path d="M29 40c2 1.500 4 1.500 6 0" fill="none" stroke="#F2D3C0" stroke-width="1.600" stroke-linecap="round"/></symbol>
+  <symbol id="ba-p3" viewBox="0 0 64 64"><path fill="#CFEFE3" d="M0 0h64v64H0z"/><g fill="#1F1512"><circle cx="21" cy="26" r="8"/><circle cx="43" cy="26" r="8"/><circle cx="26" cy="18" r="8"/><circle cx="38" cy="18" r="8"/><circle cx="20" cy="34" r="6"/><circle cx="44" cy="34" r="6"/></g><path fill="#1B3139" d="M8 64c1-11 11-16 24-16s23 5 24 16z"/><path fill="#7B4A30" d="M27 39h10v9a5 5 0 0 1-10 0z"/><ellipse cx="32" cy="31" rx="10.500" ry="12" fill="#99603F"/><path fill="#1F1512" d="M21.500 28c1-7 5-9.500 10.500-9.500S41.500 21 42.500 28c-6-3.500-15-3.500-21 0z"/><g fill="#1F1512"><circle cx="28" cy="32" r="1.300"/><circle cx="36" cy="32" r="1.300"/></g><path d="M28 36.500c2 2.500 6 2.500 8 0" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round"/></symbol>
+  <symbol id="ba-bot" viewBox="0 0 64 64"><path fill="#D3E8FA" d="M0 0h64v64H0z"/><path d="M32 11v8" stroke="#1B3139" stroke-width="2.500"/><circle cx="32" cy="10.500" r="3.500" fill="#EB1600"/><path fill="#0078D4" d="M10 64c1-9 9-13 22-13s21 4 22 13z"/><path fill="#1B3139" d="M27 44h10v8H27z"/><rect x="15" y="18" width="34" height="28" rx="9" fill="#fff" stroke="#1B3139" stroke-width="2.500"/><rect x="20" y="25" width="24" height="12" rx="6" fill="#1B3139"/><g fill="#6FE0B5"><circle cx="27" cy="31" r="2.600"/><circle cx="37" cy="31" r="2.600"/></g><path d="M28 41.500h8" stroke="#1B3139" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ba-dbx" viewBox="0 0 19.400 22"><path fill="#EE3D2C" d="m18.318 9.275-8.631 4.859L.445 8.942 0 9.182v3.770l9.687 5.431 8.630-4.840v1.995l-8.630 4.860-9.242-5.192-.445.240v.646l9.687 5.432 9.668-5.432v-3.769l-.445-.240-9.223 5.173-8.650-4.840V10.420l8.650 4.840 9.668-5.430V6.114l-.482-.277-9.186 5.155L1.482 6.410l8.205-4.600 6.741 3.787.593-.332v-.462L9.687.684 0 6.115v.592l9.687 5.432 8.630-4.860z"/></symbol>
+  <symbol id="ba-tfl" viewBox="0 0 24 24"><path fill="currentColor" d="M1.440 0v7.575l6.561 3.790V3.787zm21.120 4.227l-6.561 3.791v7.574l6.560-3.787zM8.720 4.230v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.280 24v-7.578z"/></symbol>
+  <symbol id="ba-git" viewBox="0 0 24 24"><path fill="currentColor" d="M23.546 10.930L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.760 2.760c.645-.215 1.379-.070 1.889.441.516.515.658 1.258.438 1.900l2.658 2.660c.645-.223 1.387-.078 1.900.435.721.720.721 1.884 0 2.604-.719.719-1.881.719-2.600 0-.539-.541-.674-1.337-.404-1.996L12.860 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.600-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.180.387-.316.605-.406V8.835c-.217-.091-.424-.222-.600-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.700.450 10.881c-.600.605-.600 1.584 0 2.189l10.480 10.477c.604.604 1.582.604 2.186 0l10.430-10.430c.605-.603.605-1.582 0-2.187"/></symbol>
+  <symbol id="ba-az" viewBox="0 0 96 96"><path fill="#1069BE" d="M33.300 6.500h26.100L32.300 86.900a4.200 4.200 0 0 1-3.900 2.800H8.100a4.200 4.200 0 0 1-3.900-5.500L29.400 9.400a4.200 4.200 0 0 1 3.900-2.900z"/><path fill="#0078D4" d="M71.200 60.300H29.900a1.900 1.900 0 0 0-1.300 3.300l26.500 24.800a4.200 4.200 0 0 0 2.800 1.100h23.400z"/><path fill="#3CB6F0" d="M66.600 9.400a4.200 4.200 0 0 0-3.900-2.900H33.600a4.200 4.200 0 0 1 3.900 2.900l25.200 74.800a4.200 4.200 0 0 1-3.900 5.500h29.100a4.200 4.200 0 0 0 3.900-5.500z"/></symbol>
+  <symbol id="ba-ado" viewBox="0 0 24 24"><path fill="#0078D4" d="M0 8.877L2.247 5.910l8.405-3.416V.022l7.370 5.393L2.966 8.338v8.225L0 15.707zm24-4.450v14.651l-5.753 4.900-9.303-3.057v3.056l-5.978-7.416 15.057 1.798V5.415z"/></symbol>
+  <symbol id="ba-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.500"/><path d="M11 18h2M9.500 7h5M9.500 11h3"/></g></symbol>
+  <symbol id="ba-win" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5.500 6.500h.01M8.500 6.500h.01M12 12l1.800 5 1-2.200 2.200-1z"/></g></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.07-10.12a2 2 0 0 1-.21-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
@@ -5537,6 +5603,203 @@ b.fd-ph { font-weight: 400 !important; }
     </div>
   </div>
   <div class="fd-live fx-in" data-at="0.05" data-step="3"><span>Then, live</span><b>One bundle: the plan shows the click before the deploy removes it</b><code>databricks bundle plan -o json</code></div>
+  <div class="fg-trk" role="img" aria-label="Stop 2 of 6: 4.1 · the bundle"><span><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.1 · the bundle</b></div>
+</section>
+
+<section class="slide c17 fg fk ba ba-s1" data-title="4.1 · The basics · 1 · what an API is">
+  <aside class="notes"><ul>
+    <li class="clk">Four clicks: the request, the answer, the three cards, then the control question.</li>
+    <li>About a minute and a half. Four short slides explain three words that the rest of the day uses: API, CLI and Terraform. If everybody in the room knows them, show only the fourth slide.</li>
+    <li>The bridge from the last slide: it showed two lines that start with POST. Those two lines are API requests.</li>
+    <li>On the left, three different senders: a person in the browser, our notebook, and Azure DevOps. They all send a request. The API does not care who writes it, only if the sender has permission.</li>
+    <li>Click 1: a request has three parts. The word POST says “create”. The address says where. The text between the brackets says what. This is the real address of our job. The text is shorter than the real one.</li>
+    <li>Click 2: the answer. 200 means “done”. The job number is an example.</li>
+    <li>A click in the browser also sends requests. The exact address can be different from the public one.</li>
+    <li>Click 3: the third card is the reason for this block. An API does what you ask, at once. Nobody reads the request before.</li>
+    <li>Control question: take one answer. The bank app, the weather app and the payment card are good ones.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">Block 4.1 · the basics · 1 of 4 · API</div>
+      <h2 class="h2">An API: <span class="red">how one program asks another</span></h2>
+    </div>
+    <div class="fc-rail" aria-label="Step: API"><span class="fc-rail-on">API</span><i></i><span>CLI</span><i></i><span>Terraform</span><i></i><span>Together</span></div>
+  </div>
+  <div class="e20-plain fx-up" data-at="0.1">
+    <span class="e20-pi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12.5h5"/></svg></span>
+    <p><b>In plain words:</b> an API is the list of requests that a program accepts. <strong>You send a request, and you get an answer.</strong></p>
+  </div>
+  <div class="ba-api">
+    <svg class="fs-wire" viewBox="0 0 1376 330" aria-hidden="true">
+      <g data-at="0.1" data-step="1"><linearGradient id="ba-w1" gradientUnits="userSpaceOnUse" x1="290" y1="49" x2="363" y2="100"><stop offset="0" stop-color="#1B3139"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w1)" d="M290 49C326.5 49 326.5 100 363 100"/><circle class="o" cx="290" cy="49" r="4" style="--w:#1B3139"/><path class="h" style="--w:#EB1600" d="M357 94 363 100 357 106"/></g><g data-at="0.2" data-step="1"><linearGradient id="ba-w2" gradientUnits="userSpaceOnUse" x1="290" y1="165" x2="363" y2="120"><stop offset="0" stop-color="#1B3139"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w2)" d="M290 165C326.5 165 326.5 120 363 120"/><circle class="o" cx="290" cy="165" r="4" style="--w:#1B3139"/><path class="h" style="--w:#EB1600" d="M357 114 363 120 357 126"/></g><g data-at="0.3" data-step="1"><linearGradient id="ba-w3" gradientUnits="userSpaceOnUse" x1="290" y1="281" x2="363" y2="140"><stop offset="0" stop-color="#1B3139"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w3)" d="M290 281C326.5 281 326.5 140 363 140"/><circle class="o" cx="290" cy="281" r="4" style="--w:#1B3139"/><path class="h" style="--w:#EB1600" d="M357 134 363 140 357 146"/></g>
+      <g data-at="0.3" data-step="2"><linearGradient id="ba-w4" gradientUnits="userSpaceOnUse" x1="990" y1="239" x2="1063" y2="200"><stop offset="0" stop-color="#00A972"/><stop offset="1" stop-color="#007A52"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w4)" d="M990 239C1026.5 239 1026.5 200 1063 200"/><circle class="o" cx="990" cy="239" r="4" style="--w:#00A972"/><path class="h" style="--w:#007A52" d="M1057 194 1063 200 1057 206"/></g>
+    </svg>
+    <div class="who fx-up" data-at="0.3" style="--y:0px"><span class="pa"><svg class="ph" aria-hidden="true"><use href="#ba-p1"/></svg></span><p><b>A person</b><em>clicks “Create job”<br>in the browser</em></p></div>
+    <div class="who fx-up" data-at="0.45" style="--y:116px"><span class="pa sq"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><i><svg aria-hidden="true"><use href="#ba-dbx"/></svg></i></span><p><b>Our notebook</b><em>runs the setup code<br>of Wednesday</em></p></div>
+    <div class="who fx-up" data-at="0.6" style="--y:232px"><span class="pa"><svg class="ph" aria-hidden="true"><use href="#ba-bot"/></svg><i><svg aria-hidden="true"><use href="#ba-ado"/></svg></i></span><p><b>Azure DevOps</b><em>runs the line alone,<br>with no person</em></p></div>
+    <div class="box fx-up" data-at="0.5">
+      <header><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-dbx"/></svg></span><b>The Databricks API</b><u>checks your permission first</u></header>
+      <div class="rq fx-in" data-at="0.2" data-step="1"><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>The request</i>
+        <p><u style="--c:#FF9E94"><code>POST</code><em>create</em></u><u style="--c:#8CC4F5"><code>/api/2.2/jobs/create</code><em>the address: the jobs</em></u><u style="--c:#F5C26B"><code>{ name: retencao_diario }</code><em>the details: its name</em></u></p></div>
+      <div class="rq an fx-in" data-at="0.05" data-step="2"><i><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>The answer</i>
+        <p><u style="--c:#6FE0B5"><code>200</code><em>done</em></u><u style="--c:#6FE0B5"><code>{ job_id: 4821 }</code><em>the number of the new job (an example)</em></u></p></div>
+    </div>
+    <div class="ws fx-up" data-at="0.2" data-step="2"><span class="tag"><svg class="lg" aria-hidden="true"><use href="#ba-dbx"/></svg>In the workspace</span><div><span><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg></span><b>retencao_diario</b><em>The job exists now. You can open it and run it.</em></div></div>
+  </div>
+  <div class="ba-3 v2">
+    <div class="bc fx-up" data-at="0.05" data-step="3" style="--c:#016BC1"><span class="bi"><svg class="lg" aria-hidden="true"><use href="#ba-phone"/></svg></span><div><i>In daily life</i><b>The app of your bank</b><p>You open the app, and it asks the bank for your balance. The bank sends a number back.</p></div><span class="bw"><svg class="lg" aria-hidden="true"><use href="#ba-phone"/></svg></span></div>
+    <div class="bc fx-up" data-at="0.20" data-step="3" style="--c:#007A52"><span class="bi"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><div><i>In this course</i><b>Wednesday’s notebook</b><p>It sent two requests to Databricks. One created the pipeline, and one created the job.</p></div><span class="bw"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span></div>
+    <div class="bc fx-up" data-at="0.35" data-step="3" style="--c:#EB1600"><span class="bi"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><div><i>The limit</i><b>Nobody reads the request first</b><p>If you have permission, the API does it at once. It does not ask who approved the change.</p></div><span class="bw"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span></div>
+  </div>
+  <div class="fc-cq fx-up" data-at="0.05" data-step="4"><span>Control question</span><q>Which app on your phone used an API today?</q></div>
+  <div class="fg-trk" role="img" aria-label="Stop 2 of 6: 4.1 · the bundle"><span><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.1 · the bundle</b></div>
+</section>
+
+<section class="slide c17 fg fk ba ba-s2" data-title="4.1 · The basics · 2 · what a CLI is">
+  <aside class="notes"><ul>
+    <li class="clk">Four clicks: the parts of the command, the way to the workspace, the three cards, then the control question.</li>
+    <li>About a minute and a half. CLI means command line interface. Say the three words once, and then use only CLI.</li>
+    <li>The line on the screen is a real command of today. You see it in the demo of this block.</li>
+    <li>Click 1: read the four parts from left to right. The program, the topic, the action and the place. Almost every command of the Databricks CLI has this form.</li>
+    <li>Click 2: the CLI is not a different way into the workspace. It logs in and sends API requests for you. One command can send many requests.</li>
+    <li>“Resources: 5 created” is the real answer of the first deploy of our bundle to dev.</li>
+    <li>Click 3: the first card. Everybody who uses git knows a CLI already. The second card is the reason why the CLI matters for block 4.2: Azure DevOps runs the same line.</li>
+    <li>The third card is the bridge to the next slide: a command says what to do now. We also need a file that says what must exist.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">Block 4.1 · the basics · 2 of 4 · CLI</div>
+      <h2 class="h2">A CLI: <span class="red">a program that you use by typing</span></h2>
+    </div>
+    <div class="fc-rail" aria-label="Step: CLI"><span class="fc-rail-done">API</span><i></i><span class="fc-rail-on">CLI</span><i></i><span>Terraform</span><i></i><span>Together</span></div>
+  </div>
+  <div class="e20-plain fx-up" data-at="0.1">
+    <span class="e20-pi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12.5h5"/></svg></span>
+    <p><b>In plain words:</b> a CLI has no buttons. <strong>You type one line, and it sends the API requests for you.</strong></p>
+  </div>
+  <div class="ba-cmd fx-up" data-at="0.3">
+    <header><i></i><i></i><i></i><span>the terminal</span></header>
+    <div><s>$</s>
+      <p style="--c:#FF9E94"><code>databricks</code><em class="fx-in" data-at="0.05" data-step="1"><b><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg>the program</b>the Databricks CLI</em></p>
+      <p style="--c:#8CC4F5"><code>bundle</code><em class="fx-in" data-at="0.2" data-step="1"><b><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg>the topic</b>our folder</em></p>
+      <p style="--c:#6FE0B5"><code>deploy</code><em class="fx-in" data-at="0.35" data-step="1"><b><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>the action</b>create or update</em></p>
+      <p style="--c:#F5C26B"><code>-t dev</code><em class="fx-in" data-at="0.5" data-step="1"><b><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>the place</b>dev, not prod</em></p>
+    </div>
+  </div>
+  <div class="ba-way">
+    <svg class="fs-wire" viewBox="0 0 1376 104" aria-hidden="true"><g data-at="0.15" data-step="2"><linearGradient id="ba-w5" gradientUnits="userSpaceOnUse" x1="296" y1="52" x2="353" y2="52"><stop offset="0" stop-color="#1B3139"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w5)" d="M296 52C324.5 52 324.5 52 353 52"/><circle class="o" cx="296" cy="52" r="4" style="--w:#1B3139"/><path class="h" style="--w:#EB1600" d="M347 46 353 52 347 58"/></g><g data-at="0.35" data-step="2"><linearGradient id="ba-w6" gradientUnits="userSpaceOnUse" x1="656" y1="52" x2="713" y2="52"><stop offset="0" stop-color="#EB1600"/><stop offset="1" stop-color="#016BC1"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w6)" d="M656 52C684.5 52 684.5 52 713 52"/><circle class="o" cx="656" cy="52" r="4" style="--w:#EB1600"/><path class="h" style="--w:#016BC1" d="M707 46 713 52 707 58"/></g><g data-at="0.55" data-step="2"><linearGradient id="ba-w7" gradientUnits="userSpaceOnUse" x1="1016" y1="52" x2="1073" y2="52"><stop offset="0" stop-color="#016BC1"/><stop offset="1" stop-color="#007A52"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w7)" d="M1016 52C1044.5 52 1044.5 52 1073 52"/><circle class="o" cx="1016" cy="52" r="4" style="--w:#016BC1"/><path class="h" style="--w:#007A52" d="M1067 46 1073 52 1067 58"/></g></svg>
+    <div class="fx-up" data-at="0.05" data-step="2" style="--x:0px; --c:#1B3139"><span class="pa"><svg class="ph" aria-hidden="true"><use href="#ba-p3"/></svg></span><p><b>You</b><em>type one line<br>in the terminal</em></p></div>
+    <div class="fx-up" data-at="0.2" data-step="2" style="--x:360px; --c:#EB1600"><span><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span><p><b>The CLI</b><em>logs in and sends<br>the requests</em></p></div>
+    <div class="fx-up" data-at="0.4" data-step="2" style="--x:720px; --c:#016BC1"><span><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg></span><p><b>The API</b><em>checks permission<br>and does the work</em></p></div>
+    <div class="fx-up" data-at="0.6" data-step="2" style="--x:1080px; --c:#007A52"><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-dbx"/></svg></span><p><b>The workspace</b><em>“Resources:<br>5 created”</em></p></div>
+  </div>
+  <div class="ba-3 v2">
+    <div class="bc fx-up" data-at="0.05" data-step="3" style="--c:#016BC1"><span class="bi"><svg class="lg" aria-hidden="true"><use href="#ba-git"/></svg></span><div><i>In daily life</i><b>You know one already</b><p>When you type <code>git push</code>, you use the git CLI. The Databricks CLI works the same way.</p></div><span class="bw"><svg class="lg" aria-hidden="true"><use href="#ba-git"/></svg></span></div>
+    <div class="bc fx-up" data-at="0.20" data-step="3" style="--c:#007A52"><span class="bi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><div><i>Why we use it</i><b>One line can run again</b><p>You save the line and run it again tomorrow. Azure DevOps can run the same line for you.</p></div><span class="bw"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span></div>
+    <div class="bc fx-up" data-at="0.35" data-step="3" style="--c:#EB1600"><span class="bi"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><div><i>The limit</i><b>A command is only an action</b><p>It says what to do now. It does not say what must exist at the end. For this, we need a file.</p></div><span class="bw"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span></div>
+  </div>
+  <div class="fc-cq fx-up" data-at="0.05" data-step="4"><span>Control question</span><q>Which task do you do every week with the same clicks?</q></div>
+  <div class="fg-trk" role="img" aria-label="Stop 2 of 6: 4.1 · the bundle"><span><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.1 · the bundle</b></div>
+</section>
+
+<section class="slide c17 fg fk ba ba-s3" data-title="4.1 · The basics · 3 · what Terraform is">
+  <aside class="notes"><ul>
+    <li class="clk">Four clicks: the two commands, what it can create, the three cards, then the control question.</li>
+    <li>About two minutes. Terraform is a tool from the company HashiCorp. Many companies use it to create their cloud.</li>
+    <li>On the left, a small example. It is not a file of Funcef. It says: there must be one resource group and one Databricks workspace. It does not say how to create them.</li>
+    <li>Click 1: plan shows what will change, and changes nothing. apply makes the change. If you run it again and nothing is different, it does nothing. The bundle has the same two steps: plan and deploy.</li>
+    <li>Click 2: Terraform has plug-ins, called providers. One knows the API of Azure, one knows the API of Databricks, and there are many more. So one tool can create things in many places.</li>
+    <li>Click 3: who uses what. The rule is from the Databricks docs, read on 17 December 2026: Terraform for the cloud, for the workspace and for the network. Bundles for jobs, pipelines, notebooks and other Databricks resources.</li>
+    <li>The third card prepares two later slides, “What is new” and “The engine”. Until this year, a bundle used Terraform inside. The CLI 1.20 of 7 October 2026 removed it. The tool Terraform itself did not go away.</li>
+    <li>Control question: we do not know how Funcef creates a workspace. Listen to the answer, because it is useful for block 4.4.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">Block 4.1 · the basics · 3 of 4 · Terraform</div>
+      <h2 class="h2">Terraform: <span class="red">you write what must exist</span></h2>
+    </div>
+    <div class="fc-rail" aria-label="Step: Terraform"><span class="fc-rail-done">API</span><i></i><span class="fc-rail-done">CLI</span><i></i><span class="fc-rail-on">Terraform</span><i></i><span>Together</span></div>
+  </div>
+  <div class="e20-plain fx-up" data-at="0.1">
+    <span class="e20-pi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12.5h5"/></svg></span>
+    <p><b>In plain words:</b> Terraform reads your file and looks at the cloud. <strong>Then it makes the cloud match the file.</strong></p>
+  </div>
+  <div class="ba-tf">
+    <svg class="fs-wire" viewBox="0 0 1376 322" aria-hidden="true">
+      <g data-at="0.1" data-step="1"><linearGradient id="ba-w8" gradientUnits="userSpaceOnUse" x1="500" y1="161" x2="563" y2="161"><stop offset="0" stop-color="#1B3139"/><stop offset="1" stop-color="#7B42BC"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w8)" d="M500 161C531.5 161 531.5 161 563 161"/><circle class="o" cx="500" cy="161" r="4" style="--w:#1B3139"/><path class="h" style="--w:#7B42BC" d="M557 155 563 161 557 167"/></g>
+      <g data-at="0.1" data-step="2"><linearGradient id="ba-w9" gradientUnits="userSpaceOnUse" x1="860" y1="100" x2="923" y2="47"><stop offset="0" stop-color="#7B42BC"/><stop offset="1" stop-color="#016BC1"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w9)" d="M860 100C891.5 100 891.5 47 923 47"/><circle class="o" cx="860" cy="100" r="4" style="--w:#7B42BC"/><path class="h" style="--w:#016BC1" d="M917 41 923 47 917 53"/></g><g data-at="0.25" data-step="2"><linearGradient id="ba-w10" gradientUnits="userSpaceOnUse" x1="860" y1="161" x2="923" y2="161"><stop offset="0" stop-color="#7B42BC"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w10)" d="M860 161C891.5 161 891.5 161 923 161"/><circle class="o" cx="860" cy="161" r="4" style="--w:#7B42BC"/><path class="h" style="--w:#EB1600" d="M917 155 923 161 917 167"/></g><g data-at="0.4" data-step="2"><linearGradient id="ba-w11" gradientUnits="userSpaceOnUse" x1="860" y1="222" x2="923" y2="275"><stop offset="0" stop-color="#7B42BC"/><stop offset="1" stop-color="#1B3139"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w11)" d="M860 222C891.5 222 891.5 275 923 275"/><circle class="o" cx="860" cy="222" r="4" style="--w:#7B42BC"/><path class="h" style="--w:#1B3139" d="M917 269 923 275 917 281"/></g>
+    </svg>
+    <div class="fk-cw fx-up" data-at="0.3"><span>main.tf<em>an example</em></span>
+<pre class="fc-code"><span class="cm"># one group for the resources</span>
+<span class="kw">resource</span> <span class="st">"azurerm_resource_group"</span> <span class="st">"dados"</span> {
+  name     = <span class="st">"rg-dados-dev"</span>
+  location = <span class="st">"brazilsouth"</span>
+}
+<span class="cm"># one Databricks workspace</span>
+<span class="kw">resource</span> <span class="st">"azurerm_databricks_workspace"</span> <span class="st">"dev"</span> {
+  name                = <span class="st">"dbw-dados-dev"</span>
+  resource_group_name = <span class="st">"rg-dados-dev"</span>
+  location            = <span class="st">"brazilsouth"</span>
+  sku                 = <span class="st">"premium"</span>
+}</pre><div class="by"><span class="pa"><svg class="ph" aria-hidden="true"><use href="#ba-p2"/></svg></span><p>often written by<b>the cloud team</b></p></div></div>
+    <div class="en fx-up" data-at="0.1" data-step="1"><header><span><svg class="lg" aria-hidden="true"><use href="#ba-tfl"/></svg></span><b>Terraform</b></header>
+      <div><code>terraform plan</code><em>only shows the change</em></div>
+      <div><code>terraform apply</code><em>makes the change</em></div></div>
+    <div class="pl fx-up" data-at="0.2" data-step="2" style="--y:0px; --c:#016BC1"><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-az"/></svg></span><p><b>Azure</b><em>the workspace, the network,<br>the storage</em></p><u>azurerm</u></div>
+    <div class="pl fx-up" data-at="0.35" data-step="2" style="--y:114px; --c:#EB1600"><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-dbx"/></svg></span><p><b>Databricks</b><em>the groups, the catalogs,<br>the permissions</em></p><u>databricks</u></div>
+    <div class="pl fx-up" data-at="0.5" data-step="2" style="--y:228px; --c:#1B3139"><span><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><p><b>Many other services</b><em>each one has its plug-in,<br>for example GitHub</em></p><u>github</u></div>
+  </div>
+  <div class="ba-3 v2">
+    <div class="bc fx-up" data-at="0.05" data-step="3" style="--c:#7B42BC"><span class="bi"><svg class="lg" aria-hidden="true"><use href="#ba-tfl"/></svg></span><div><i>Use Terraform for</i><b>The place where you work</b><p>The workspace, the network and the storage. Often, the cloud team takes care of this file.</p></div><span class="bw"><svg class="lg" aria-hidden="true"><use href="#ba-tfl"/></svg></span></div>
+    <div class="bc fx-up" data-at="0.20" data-step="3" style="--c:#EB1600"><span class="bi"><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg></span><div><i>Use a bundle for</i><b>The work itself</b><p>The pipelines, the jobs and the agents. The business area writes it: our topic today.</p></div><span class="bw"><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg></span></div>
+    <div class="bc fx-up" data-at="0.35" data-step="3" style="--c:#B26A00"><span class="bi"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><div><i>New in 2026</i><b>A bundle without Terraform</b><p>Before, a bundle used Terraform inside. Since October, the CLI calls the API without it.</p></div><span class="bw"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span></div>
+  </div>
+  <div class="fc-cq fx-up" data-at="0.05" data-step="4"><span>Control question</span><q>How does Funcef create a new workspace today: with clicks, or with a file?</q></div>
+  <div class="fg-trk" role="img" aria-label="Stop 2 of 6: 4.1 · the bundle"><span><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.1 · the bundle</b></div>
+</section>
+
+<section class="slide c17 fg fk ba ba-s4" data-title="4.1 · The basics · 4 · how everything fits together">
+  <aside class="notes"><ul>
+    <li class="clk">Four clicks: by hand, Terraform, the bundle, then the sentence.</li>
+    <li>About a minute and a half. This is the slide to remember. If you are short of time, show only this one.</li>
+    <li>Read each line from left to right: what you write, the tool that reads it, the API that does the work, and what exists at the end.</li>
+    <li>Click 1: by hand. There is no file. The browser sends the request, and the job exists. It works, but nobody can read later why it is like this.</li>
+    <li>Click 2: Terraform. The cloud team writes a file. Terraform calls the API of Azure and the API of Databricks. The result is the place: the workspace, the network, the storage.</li>
+    <li>Click 3: the bundle. The business area writes databricks.yml. The Databricks CLI reads it and calls the Databricks API. The result is the work: pipelines, jobs, agents. In block 4.2, Azure DevOps runs the same command.</li>
+    <li>Terraform can also create jobs. The docs recommend a bundle for them.</li>
+    <li>Click 4: the sentence. All three lines use an API. Only two of them have a file, and only a file can have a pull request.</li>
+    <li>The next slide opens the last line: what is inside this folder, and which commands we use.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">Block 4.1 · the basics · 4 of 4 · together</div>
+      <h2 class="h2">All together: <span class="red">three ways, and each one ends in an API</span></h2>
+    </div>
+    <div class="fc-rail" aria-label="Step: Together"><span class="fc-rail-done">API</span><i></i><span class="fc-rail-done">CLI</span><i></i><span class="fc-rail-done">Terraform</span><i></i><span class="fc-rail-on">Together</span></div>
+  </div>
+  <div class="ba-all">
+    <div class="hd fx-in" data-at="0.15" style="--x:0px; --w:300px"><i>1</i>What you write</div><div class="hd fx-in" data-at="0.3" style="--x:372px; --w:300px"><i>2</i>The tool</div><div class="hd fx-in" data-at="0.45" style="--x:744px; --w:220px"><i>3</i>The API</div><div class="hd fx-in" data-at="0.6" style="--x:1036px; --w:340px"><i>4</i>What exists</div>
+    <div class="api fx-up" data-at="0.45"><span><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg></span><b>The API</b><em>receives the request<br>and does the work</em><p style="--y:22px"><u><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-dbx"/></svg></span></u>Databricks</p><p style="--y:178px"><u><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-az"/></svg></span><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-dbx"/></svg></span></u>Azure, Databricks</p><p style="--y:334px"><u><span class="wh"><svg class="lg" aria-hidden="true"><use href="#ba-dbx"/></svg></span></u>Databricks</p></div>
+    <svg class="fs-wire" viewBox="0 0 1376 496" aria-hidden="true">
+      <g data-at="0.15" data-step="1"><linearGradient id="ba-w12" gradientUnits="userSpaceOnUse" x1="300" y1="112" x2="365" y2="112"><stop offset="0" stop-color="#5A6F77"/><stop offset="1" stop-color="#5A6F77"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w12)" d="M300 112C332.5 112 332.5 112 365 112"/><circle class="o" cx="300" cy="112" r="4" style="--w:#5A6F77"/><path class="h" style="--w:#5A6F77" d="M359 106 365 112 359 118"/></g><g data-at="0.3" data-step="1"><linearGradient id="ba-w13" gradientUnits="userSpaceOnUse" x1="672" y1="112" x2="737" y2="112"><stop offset="0" stop-color="#5A6F77"/><stop offset="1" stop-color="#5A6F77"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w13)" d="M672 112C704.5 112 704.5 112 737 112"/><circle class="o" cx="672" cy="112" r="4" style="--w:#5A6F77"/><path class="h" style="--w:#5A6F77" d="M731 106 737 112 731 118"/></g><g data-at="0.45" data-step="1"><linearGradient id="ba-w14" gradientUnits="userSpaceOnUse" x1="964" y1="112" x2="1029" y2="112"><stop offset="0" stop-color="#5A6F77"/><stop offset="1" stop-color="#5A6F77"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w14)" d="M964 112C996.5 112 996.5 112 1029 112"/><circle class="o" cx="964" cy="112" r="4" style="--w:#5A6F77"/><path class="h" style="--w:#5A6F77" d="M1023 106 1029 112 1023 118"/></g>
+      <g data-at="0.15" data-step="2"><linearGradient id="ba-w15" gradientUnits="userSpaceOnUse" x1="300" y1="268" x2="365" y2="268"><stop offset="0" stop-color="#7B42BC"/><stop offset="1" stop-color="#7B42BC"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w15)" d="M300 268C332.5 268 332.5 268 365 268"/><circle class="o" cx="300" cy="268" r="4" style="--w:#7B42BC"/><path class="h" style="--w:#7B42BC" d="M359 262 365 268 359 274"/></g><g data-at="0.3" data-step="2"><linearGradient id="ba-w16" gradientUnits="userSpaceOnUse" x1="672" y1="268" x2="737" y2="268"><stop offset="0" stop-color="#7B42BC"/><stop offset="1" stop-color="#7B42BC"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w16)" d="M672 268C704.5 268 704.5 268 737 268"/><circle class="o" cx="672" cy="268" r="4" style="--w:#7B42BC"/><path class="h" style="--w:#7B42BC" d="M731 262 737 268 731 274"/></g><g data-at="0.45" data-step="2"><linearGradient id="ba-w17" gradientUnits="userSpaceOnUse" x1="964" y1="268" x2="1029" y2="268"><stop offset="0" stop-color="#7B42BC"/><stop offset="1" stop-color="#7B42BC"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w17)" d="M964 268C996.5 268 996.5 268 1029 268"/><circle class="o" cx="964" cy="268" r="4" style="--w:#7B42BC"/><path class="h" style="--w:#7B42BC" d="M1023 262 1029 268 1023 274"/></g>
+      <g data-at="0.15" data-step="3"><linearGradient id="ba-w18" gradientUnits="userSpaceOnUse" x1="300" y1="424" x2="365" y2="424"><stop offset="0" stop-color="#EB1600"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w18)" d="M300 424C332.5 424 332.5 424 365 424"/><circle class="o" cx="300" cy="424" r="4" style="--w:#EB1600"/><path class="h" style="--w:#EB1600" d="M359 418 365 424 359 430"/></g><g data-at="0.3" data-step="3"><linearGradient id="ba-w19" gradientUnits="userSpaceOnUse" x1="672" y1="424" x2="737" y2="424"><stop offset="0" stop-color="#EB1600"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w19)" d="M672 424C704.5 424 704.5 424 737 424"/><circle class="o" cx="672" cy="424" r="4" style="--w:#EB1600"/><path class="h" style="--w:#EB1600" d="M731 418 737 424 731 430"/></g><g data-at="0.45" data-step="3"><linearGradient id="ba-w20" gradientUnits="userSpaceOnUse" x1="964" y1="424" x2="1029" y2="424"><stop offset="0" stop-color="#EB1600"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#ba-w20)" d="M964 424C996.5 424 996.5 424 1029 424"/><circle class="o" cx="964" cy="424" r="4" style="--w:#EB1600"/><path class="h" style="--w:#EB1600" d="M1023 418 1029 424 1023 430"/></g>
+    </svg>
+    <div class="nd no fx-up" data-at="0.05" data-step="1" style="--x:0px; --y:42px; --w:300px; --c:#5A6F77"><span class="pa"><svg class="ph" aria-hidden="true"><use href="#ba-p1"/></svg></span><p><i>1 · by hand</i><b>No file</b><em>a person clicks, and<br>nothing is written down</em></p></div>
+    <div class="nd fx-up" data-at="0.2" data-step="1" style="--x:372px; --y:42px; --w:300px; --c:#5A6F77"><span><svg class="lg" aria-hidden="true"><use href="#ba-win"/></svg></span><p><b>The browser</b><em>the page sends<br>the request for you</em></p></div>
+    <div class="nd fx-up" data-at="0.5" data-step="1" style="--x:1036px; --y:42px; --w:340px; --c:#5A6F77"><span><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg></span><p><b>A job made by hand</b><em>it works, but later nobody<br>knows why it is like this</em></p></div>
+    <div class="nd fx-up" data-at="0.05" data-step="2" style="--x:0px; --y:198px; --w:300px; --c:#7B42BC"><span class="pa"><svg class="ph" aria-hidden="true"><use href="#ba-p2"/></svg></span><p><i>2 · Terraform</i><b><code>main.tf</code></b><em>often written by<br>the cloud team</em></p></div>
+    <div class="nd fx-up" data-at="0.2" data-step="2" style="--x:372px; --y:198px; --w:300px; --c:#7B42BC"><span><svg class="lg" aria-hidden="true"><use href="#ba-tfl"/></svg></span><p><b>Terraform</b><em><q>plan</q> shows the change,<br><q>apply</q> makes it</em></p></div>
+    <div class="nd fx-up" data-at="0.5" data-step="2" style="--x:1036px; --y:198px; --w:340px; --c:#7B42BC"><span><svg class="ic" aria-hidden="true"><use href="#i-factory"/></svg></span><p><b>Where you work</b><em>the workspace, the network<br>and the storage</em></p></div>
+    <div class="nd hot fx-up" data-at="0.05" data-step="3" style="--x:0px; --y:354px; --w:300px; --c:#EB1600"><span class="pa"><svg class="ph" aria-hidden="true"><use href="#ba-p3"/></svg></span><p><i>3 · bundle · today</i><b><code>databricks.yml</code></b><em>written by<br>the business area</em></p></div>
+    <div class="nd hot fx-up" data-at="0.2" data-step="3" style="--x:372px; --y:354px; --w:300px; --c:#EB1600"><span><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span><p><b>Databricks CLI</b><em><q>plan</q> shows the change,<br><q>deploy</q> makes it</em></p></div>
+    <div class="nd hot fx-up" data-at="0.5" data-step="3" style="--x:1036px; --y:354px; --w:340px; --c:#EB1600"><span><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><p><b>The work itself</b><em>the pipelines, the jobs<br>and the agents</em></p></div>
+  </div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="4"><span>In one sentence</span><b>The API does the work. The file says what you want, so a person can review it.</b><i>next · the bundle</i></div>
   <div class="fg-trk" role="img" aria-label="Stop 2 of 6: 4.1 · the bundle"><span><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.1 · the bundle</b></div>
 </section>
 
@@ -5954,61 +6217,12 @@ Plan: 0 to add, <span class="st">1 to change</span>, 0 to delete, 6 unchanged
   <div class="fg-trk" role="img" aria-label="Stop 2 of 6: 4.1 · the bundle"><span><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.1 · the bundle</b></div>
 </section>
 
-<section class="slide c17 fg fk fk-s15" data-title="4.1 · From the trenches · four deploys that surprised a team">
-  <aside class="notes"><ul>
-    <li class="clk">Four clicks: notes 2, 3 and 4, then the bar.</li>
-    <li>About four minutes. Four reports from the second half of 2026. None is a bug in your code. Each is the engine doing what the state said.</li>
-    <li>Note 1. A team moved from the Terraform engine to the direct engine. A job had retry_on_timeout set in the workspace and not in the YAML. Terraform never touched it. The first direct deploy set it back to the default. The log line was “Updated jobs.my_job” and nothing more. bundle plan -o json showed the field with remote and no old. Source: a field report on Medium, 23 November 2026, by a practitioner who tested both engines on one bundle.</li>
-    <li>Note 2. databricks bundle deployment bind links a resource in the YAML to one that already exists. The link is written to the deployment state at once, before any deploy. One team ran a “test” bind against production from a branch whose YAML was still in an open pull request, and the next deploy of a colleague stopped. Source: the migration guide on the Databricks Community blog, 18 August 2026. This note comes from the research of 9 December and was not read again on 16 December.</li>
-    <li>Note 3. During the automatic migration, two deploys of the same target ran at the same time. CLI 1.24.0 stopped with a panic, “DeploymentState must be opened first”. A fix merged on 19 November 2026 (pull request 7778) turns it into an error that tells you to wait for the other deploy. In development mode the deployment lock is off by default.</li>
-    <li>Note 4. A secret scope has no rename. A new name in the YAML means delete and create, and the secrets inside are deleted with the old scope. The deploy does not ask for approval for secret scopes. This is written in pull request 7980 of the CLI, 25 November 2026. The plan shows the action as recreate.</li>
-    <li>The bar: in all four the plan would have shown it. Nobody had read the plan. This is the bridge to the demo.</li>
-    <li>If someone asks for more: the open issues of the direct engine are public, under the label DABs in the databricks/cli repository on GitHub.</li>
-  </ul></aside>
-  <div class="c17-head">
-    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
-    <div>
-      <div class="eyebrow">Block 4.1 · bundles · from the trenches</div>
-      <h2 class="h2">Field notes: <span class="red">four deploys that surprised a team</span></h2>
-    </div>
-  </div>
-  <div class="fk-incs">
-    <div class="fk-inc fx-up" data-at="0.3" style="--c:#EB1600">
-      <div class="fk-inc-h"><span>1</span><b>The deploy reset a value that was in no file</b></div>
-      <p>A job had <code>retry_on_timeout</code> set only in the workspace. The first deploy on the direct engine put it back to the default.</p>
-      <div class="fk-log"><i>the whole log</i>Updated jobs.my_job</div>
-      <div class="fk-do"><span>Explain every <code>update</code> in the JSON plan before the first deploy.</span></div>
-      <em>Field report · 23 Nov 2026</em>
-    </div>
-    <div class="fk-inc fx-up" data-at="0.05" data-step="1" style="--c:#B26A00">
-      <div class="fk-inc-h"><span>2</span><b>A “test” bind took over production</b></div>
-      <p><code>bundle deployment bind</code> writes the state at once. The YAML was still in an open pull request, and a colleague’s deploy stopped.</p>
-      <div class="fk-do"><span>Bind in dev first. In production, bind and merge in the same change.</span></div>
-      <em>Community blog · 18 Aug 2026</em>
-    </div>
-    <div class="fk-inc fx-up" data-at="0.05" data-step="2" style="--c:#016BC1">
-      <div class="fk-inc-h"><span>3</span><b>Two deploys at once, during the migration</b></div>
-      <p>CLI 1.24.0 stopped with a panic. A later release reports an error and asks you to wait.</p>
-      <div class="fk-log"><i>panic</i>DeploymentState must be opened first</div>
-      <div class="fk-do"><span>One deploy per target at a time. Keep the deployment lock on.</span></div>
-      <em>CLI pull request 7778 · 19 Nov 2026</em>
-    </div>
-    <div class="fk-inc fx-up" data-at="0.05" data-step="3" style="--c:#BD2B26">
-      <div class="fk-inc-h"><span>4</span><b>A renamed secret scope lost its secrets</b></div>
-      <p>A new name means delete and create. The secrets inside go with the old scope, and the deploy does not ask first.</p>
-      <div class="fk-do"><span>Look for <code>recreate</code> in the plan. Do not rename a scope that holds secrets.</span></div>
-      <em>CLI pull request 7980 · 25 Nov 2026</em>
-    </div>
-  </div>
-  <div class="fc-next fx-up" data-at="0.05" data-step="4"><span>The same cause, four times</span><b>The deploy did what the state said. Nobody had read the plan.</b><i>next · the demo</i></div>
-  <div class="fg-trk" role="img" aria-label="Stop 2 of 6: 4.1 · the bundle"><span><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.1 · the bundle</b></div>
-</section>
 
 <section class="slide c17 fc-demo fc-demo4 fk fk-demo" data-title="4.1 · Demo · the plan shows the click">
   <aside class="notes"><ul>
     <li class="clk">Two clicks, after the demo: what to expect, then the three cards below.</li>
     <li>About 10 minutes. One bundle, one job, four steps. A terminal on the left of your screen and the job in Databricks on the right.</li>
-    <li>Status, 16 Dec 2026: built and rehearsed in the training workspace with CLI 1.31.0. The bundle is in demo/day4/retencao, and demo/day4/RUNBOOK.md has each command with its measured output. The five pills on the right were measured. One difference from the rehearsal: the tag was added with the Jobs API, not with a click in the UI. In the UI the job is locked, because a bundle deployed it: press Disconnect from source at the top, confirm with Disconnect, and then add the tag in Job details (Databricks help center, 17 Aug 2026). The next deploy locks the job again.</li>
+    <li>Status, 16 Dec 2026: built and rehearsed in the training workspace with CLI 1.31.0. The bundle is in demo/day4/retencao, and demo/day4/RUNBOOK.md has each command with its measured output. The five pills on the right were measured. One difference from the rehearsal: the tag was added with the Jobs API, not with a click in the UI. In the UI the job is locked, because a bundle deployed it: press Enable edits, confirm, and then add the tag in Job details. The Databricks help center (17 Aug 2026) calls this button Disconnect from source. The next deploy locks the job again.</li>
     <li>Measured, and different from what you may expect: the text plan prints only “update jobs.retencao_diario” and the summary line. The field detail is only in plan.json. There, tags['urgente'] has remote: sim and no old. The plan also lists edit_mode, with remote EDITABLE: the edit by hand unlocked the job, and the deploy locks it again. The deploy takes about 6 seconds.</li>
     <li>Step 4, keep the tag: with the tag in resources/job.yml the JSON plan shows the field with new: sim and no remote. CLI 1.31 prints no line with ~ in the text plan.</li>
     <li>Before class: run scripts/preflight.sh. The laptop has CLI 1.31.0, and databricks.yml refuses an older one. Deploy once to dev, so that the plan is clean before you start: “Plan: 0 to add, 0 to change, 0 to delete”.</li>
@@ -6030,7 +6244,7 @@ Plan: 0 to add, <span class="st">1 to change</span>, 0 to delete, 6 unchanged
   <div class="fc-dg">
     <div class="fc-steps">
       <div class="fc-st fx-up" data-at="0.3"><span class="fc-num">1</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-terminal"/></svg>bundle deploy -t dev</u><b>Deploy the folder to dev</b><p>The pipeline and the job of Wednesday, created from the YAML.</p><i>Whose name is on the job now?</i></div></div>
-      <div class="fc-st fx-up" data-at="0.5"><span class="fc-num">2</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-user"/></svg>Databricks · the job</u><b>Change the job by hand</b><p>Press “Disconnect from source”, then add a tag. No file changes.</p><i>Where is this change written down?</i></div></div>
+      <div class="fc-st fx-up" data-at="0.5"><span class="fc-num">2</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-user"/></svg>Databricks · the job</u><b>Change the job by hand</b><p>Press “Enable edits”, then add a tag. No file changes.</p><i>Where is this change written down?</i></div></div>
       <div class="fc-st fx-up" data-at="0.7"><span class="fc-num">3</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-terminal"/></svg>bundle plan -o json</u><b>Ask for the plan</b><p>One update. Find the field with <code>remote</code> and no <code>old</code>.</p><i>What will the deploy do with the tag?</i></div></div>
       <div class="fc-st fx-up" data-at="0.9"><span class="fc-num">4</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-terminal"/></svg>bundle deploy --plan</u><b>Deploy that plan</b><p>Only what the file lists. Open the job again.</p><i>Is the tag still there? How do you keep it?</i></div></div>
     </div>
@@ -6104,7 +6318,7 @@ Plan: 0 to add, <span class="st">1 to change</span>, 0 to delete, 6 unchanged
     <li>Click 1, right column, 10:40. The same five questions with a pipeline. The pipeline runs it. A service principal owns the result. No secret is stored. A reviewer sees the change first. The run keeps a log linked to a commit.</li>
     <li>The goal of the block, from the agenda: a pipeline with no stored secrets that validates on pull request and deploys on merge.</li>
     <li>Click 2, the bar: the demo. We break one word in the policy, read the error, fix it, and then a pull request starts the check.</li>
-    <li>Status, 16 Dec 2026: this block is built from the docs read on that day. It was not run in an Azure DevOps project. The commands of the check were run from a terminal: slide 25.</li>
+    <li>Status, 16 Dec 2026: this block is built from the docs read on that day. It was not run in an Azure DevOps project. The commands of the check were run from a terminal: slide 28.</li>
   </ul></aside>
   <div class="c17-head">
     <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
@@ -6153,7 +6367,7 @@ Plan: 0 to add, <span class="st">1 to change</span>, 0 to delete, 6 unchanged
     <li>Be clear about the status: this layout is built from the two docs pages. The docs do not prescribe it. The names bundle-ci, bundle-cd, sp-bundle-ci and sp-bundle-cd are examples.</li>
     <li>Click 2, the three arrows. 1: the pipeline sends an ID token that Azure DevOps signed for this run. 2: Databricks checks it against the policy and returns an OAuth token for one service principal. 3: the CLI uses that token to validate, plan or deploy the bundle.</li>
     <li>Click 3, the bar. What Azure DevOps stores is a workspace URL and an application ID. Neither is a secret.</li>
-    <li>If someone asks about a service connection: the Databricks tutorial says you can also use an Azure Resource Manager service connection, with the AzureCLI@2 task. Then the login goes through Microsoft Entra ID, and the errors are the AADSTS codes in the field notes.</li>
+    <li>If someone asks about a service connection: the Databricks tutorial says you can also use an Azure Resource Manager service connection, with the AzureCLI@2 task. Then the login goes through Microsoft Entra ID, and the errors are the AADSTS codes in the notes of slide 27.</li>
   </ul></aside>
   <div class="c17-head">
     <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
@@ -6419,59 +6633,62 @@ Plan: 0 to add, <span class="st">1 to change</span>, 0 to delete, 6 unchanged
   <div class="fg-trk" role="img" aria-label="Stop 3 of 6: 4.2 · the pipeline"><span><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.2 · the pipeline</b></div>
 </section>
 
-<section class="slide c17 fg fk fq fq-s24" data-title="4.2 · From the trenches · four errors and what each one means">
+<section class="slide c17 fg fk fq bs" data-title="4.2 · If the pipeline stops · three questions, in this order">
   <aside class="notes"><ul>
-    <li class="clk">Four clicks: errors 2, 3 and 4, then the bar.</li>
-    <li>About four minutes. Read each row from left to right: what you read in the log, what it means, what to do.</li>
-    <li>Error 1. CLI issue 4226, “Bundle Deploy fails when using azure-devops-oidc”, opened 8 Jan 2026 on CLI v0.282.0 and closed the next day by pull request 4236. The text on the slide is the exact message. If you see it today, the pipeline installs an old CLI. This is why the file pins a version, and why the pinned version has to be moved up on purpose.</li>
-    <li>Error 2 has no fixed text, and that is the lesson. A community article (20 May 2026, written for GitHub Actions with Microsoft Entra ID) says: “When WIF fails, the error is usually generic. The most common causes are a mismatched subject claim (...) exactly, including case”. The Databricks policy page says the subject is matched “exactly”. For Azure DevOps the subject is p://org/project/pipeline. The exact error text of the Databricks CLI for a wrong subject was not captured. The demo captures it.</li>
-    <li>The same article: “A failed WIF authentication and a missing permission look very similar in the error output. It is worth checking the auth first, then the resource permissions.” And: “Never print the raw OIDC token to logs during debugging.”</li>
-    <li>Error 3. The two codes are from the Azure Pipelines page “Troubleshoot an Azure Resource Manager workload identity service connection” (updated 22 Apr 2026). AADSTS700223: “Workload identity federation is constrained or disabled on the Microsoft Entra tenant.” AADSTS700238: the issuer of your organization is not allowed. You only see them when you log in through a service connection and the AzureCLI@2 task. With azure-devops-oidc the login does not go through Entra ID.</li>
-    <li>Error 4. The text is from an issue of the Databricks extension for VS Code (number 1711, 14 Jun 2025) and from a Community thread. The wording in the current CLI may differ. The cause is the same: the deploy needs to delete or recreate something, and a pipeline cannot answer.</li>
-    <li>The bar: the order to look. Login first, then permissions, then the plan.</li>
+    <li class="clk">Three clicks: the permissions, the plan, then the bar.</li>
+    <li>About two minutes. Nobody has to remember an error code. Remember the three questions and their order.</li>
+    <li>Question 1, the login. Databricks compares the name of the pipeline exactly, and upper and lower case count. In Azure DevOps the name has the form p://org/project/pipeline. The message is often generic and does not say which value is wrong. Source: a community article of 20 May 2026, and the Databricks policy page.</li>
+    <li>Question 2, the permissions. The login works, and the pipeline still cannot do something. In the demo of block 4.4 you see a real one: “Principal 'sp-bundle-cd' does not have USE SCHEMA on Schema '_silver.retencao'. (403 PERMISSION_DENIED)”. A failed login and a missing permission can look similar, so check the login first.</li>
+    <li>Question 3, the plan. The words are part of a real message: “the deployment requires destructive actions, but current console does not support prompting”. The source is an issue of the VS Code extension, number 1711, 14 Jun 2025. The wording in the current CLI may differ. The flag --auto-approve belongs after a person read the plan.</li>
+    <li>Only if someone asks. An old CLI can also fail at the login: version 0.282.0 had this problem (CLI issue 4226, 8 Jan 2026) and it was fixed the next day. So pin a current version.</li>
+    <li>Only if someone asks. AADSTS700223 and AADSTS700238 come from Microsoft Entra ID. They mean that the company does not allow this type of login yet, and the tenant admin has to allow it. You only see them with a service connection. Source: Azure Pipelines docs, 22 Apr 2026.</li>
   </ul></aside>
   <div class="c17-head">
     <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
     <div>
-      <div class="eyebrow">Block 4.2 · CI/CD on Azure DevOps · from the trenches</div>
-      <h2 class="h2">Field notes: <span class="red">four errors and what each one means</span></h2>
+      <div class="eyebrow">Block 4.2 · CI/CD on Azure DevOps · when it fails</div>
+      <h2 class="h2">If the pipeline stops: <span class="red">three questions, in this order</span></h2>
     </div>
   </div>
-  <div class="fq-err">
-    <div class="fq-eh fx-in" data-at="0.2"><span>What you read in the log</span><span>What it means</span><span>What to do</span></div>
-    <div class="fq-er fx-up" data-at="0.3">
-      <div class="fq-et" style="--c:#EB1600"><i><span class="fq-n">1</span>CLI issue 4226 · 8 Jan 2026</i><p>azure-devops-oidc auth: not calling from Azure DevOps Pipeline: missing env var SYSTEM_PLANID</p></div>
-      <div class="fq-em"><p><b>An old CLI.</b> Version 0.282.0 failed on <code>bundle deploy</code> with this login. It was fixed the next day.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Pin a current CLI version in the pipeline.</p></div>
-    </div>
-    <div class="fq-er fx-up" data-at="0.05" data-step="1">
-      <div class="fq-et" style="--c:#F5A623"><i><span class="fq-n">2</span>Community article · 20 May 2026</i><p class="d">The login fails, and the message does not say which value is wrong.</p></div>
-      <div class="fq-em"><p><b>The subject does not match.</b> It is compared exactly, and upper and lower case count.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Compare the policy with <code>p://org/project/pipeline</code>, letter by letter.</p></div>
-    </div>
-    <div class="fq-er fx-up" data-at="0.05" data-step="2">
-      <div class="fq-et" style="--c:#3D8FE0"><i><span class="fq-n">3</span>Azure Pipelines docs · 22 Apr 2026</i><p>AADSTS700223 · AADSTS700238</p></div>
-      <div class="fq-em"><p><b>Federation is restricted in the Entra tenant.</b> You only see these codes with a service connection.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Ask the tenant admin to allow it for your Azure DevOps organization.</p></div>
-    </div>
-    <div class="fq-er fx-up" data-at="0.05" data-step="3">
-      <div class="fq-et" style="--c:#FF9E94"><i><span class="fq-n">4</span>VS Code extension issue 1711 · 14 Jun 2025</i><p>the deployment requires destructive actions, but current console does not support prompting</p></div>
-      <div class="fq-em"><p><b>The deploy would delete or recreate something.</b> A pipeline cannot answer the question.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Read the plan. Add <code>--auto-approve</code> only after a person approved it.</p></div>
+  <div class="e20-plain fx-up" data-at="0.1">
+    <span class="e20-pi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12.5h5"/></svg></span>
+    <p><b>In plain words:</b> you do not need to know every error message. <strong>Ask three questions, and stop at the first “no”.</strong></p>
+  </div>
+  <div class="bs-r">
+    <div class="bs-c fx-up" data-at="0.3" style="--c:#016BC1"><span class="bs-w"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span>
+      <header><span><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><div><i>1 · the login</i><b>Does Databricks<br>know the pipeline?</b></div></header>
+      <div class="bs-s"><i>What you see</i><p>The login fails, and nothing else runs.</p></div>
+      <div class="bs-t"><i>What it means</i><p>Databricks does not recognize the pipeline. Often, one letter in its name is different.</p></div>
+      <div class="bs-t"><i>What to do</i><p>Compare the name in Azure DevOps and in Databricks, letter by letter.</p></div>
+      <footer><span><svg aria-hidden="true"><use href="#ba-p2"/></svg></span><p>Who can help<b>a Databricks admin</b></p></footer>
+    </div><svg class="bs-a fs-wire" viewBox="0 0 56 24" aria-hidden="true"><g data-at="0.05" data-step="1"><linearGradient id="bs-g1" gradientUnits="userSpaceOnUse" x1="5" y1="12" x2="49" y2="12.01"><stop offset="0" stop-color="#016BC1"/><stop offset="1" stop-color="#B26A00"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#bs-g1)" d="M5 12H49"/><circle class="o" cx="5" cy="12" r="4" style="--w:#016BC1"/><path class="h" style="--w:#B26A00" d="M43 6 49 12 43 18"/></g></svg>
+    <div class="bs-c fx-up" data-at="0.25" data-step="1" style="--c:#B26A00"><span class="bs-w"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
+      <header><span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><div><i>2 · the permissions</i><b>Is the pipeline<br>allowed to do it?</b></div></header>
+      <div class="bs-s"><i>What you see</i><p class="m">PERMISSION_DENIED</p></div>
+      <div class="bs-t"><i>What it means</i><p>The login works. But the pipeline has no permission for this schema or table.</p></div>
+      <div class="bs-t"><i>What to do</i><p>Give the permission to the pipeline, and not to a person.</p></div>
+      <footer><span><svg aria-hidden="true"><use href="#ba-p3"/></svg></span><p>Who can help<b>the owner of the data</b></p></footer>
+    </div><svg class="bs-a fs-wire" viewBox="0 0 56 24" aria-hidden="true"><g data-at="0.05" data-step="2"><linearGradient id="bs-g2" gradientUnits="userSpaceOnUse" x1="5" y1="12" x2="49" y2="12.01"><stop offset="0" stop-color="#B26A00"/><stop offset="1" stop-color="#EB1600"/></linearGradient><path class="w" pathLength="1" style="stroke:url(#bs-g2)" d="M5 12H49"/><circle class="o" cx="5" cy="12" r="4" style="--w:#B26A00"/><path class="h" style="--w:#EB1600" d="M43 6 49 12 43 18"/></g></svg>
+    <div class="bs-c fx-up" data-at="0.25" data-step="2" style="--c:#EB1600"><span class="bs-w"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span>
+      <header><span><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><div><i>3 · the plan</i><b>Is it safe<br>to continue?</b></div></header>
+      <div class="bs-s"><i>What you see</i><p class="m">requires destructive actions</p></div>
+      <div class="bs-t"><i>What it means</i><p>The deploy wants to delete something. It needs a “yes”, and a pipeline cannot answer.</p></div>
+      <div class="bs-t"><i>What to do</i><p>Read the plan. Continue only if the deletion is correct.</p></div>
+      <footer><span><svg aria-hidden="true"><use href="#ba-p1"/></svg></span><p>Who can help<b>the person who approves</b></p></footer>
     </div>
   </div>
-  <div class="fc-next fx-up" data-at="0.05" data-step="4"><span>Look in this order</span><b>First the login, then the permissions, then the plan.</b><i>next · the demo</i></div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>Remember the order</span><b>First the login, then the permissions, then the plan.</b><i>next · the demo</i></div>
   <div class="fg-trk" role="img" aria-label="Stop 3 of 6: 4.2 · the pipeline"><span><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i></span><b>4.2 · the pipeline</b></div>
 </section>
 
 <section class="slide c17 fc-demo fc-demo4 fk fk-demo fq" data-title="4.2 · Demo · who the pipeline is, then the check">
   <aside class="notes"><ul>
     <li class="clk">Two clicks, after the demo: what to expect, then the three cards below.</li>
-    <li>About 12 minutes. Two terminal tabs in demo/day4/retencao. The left tab is you. The right tab ran source ~/.funcef-day4/sp-bundle-cd.env and is the service principal.</li>
+    <li>About 12 minutes. Two terminal tabs in demo/day4/retencao. Tab YOU is your account. Tab PIPELINE ran source ~/.funcef-day4/sp-bundle-cd.env and is the service principal.</li>
     <li>Status, 16 Dec 2026: the four steps were run, and the pills are measured. demo/day4/RUNBOOK.md has each command and its output. What is not shown live: the login with no stored secret, and the pull request page. There is no Azure DevOps project for this course. The slides before this one explain them, and the two YAML files in pipelines/ pass the Azure Pipelines schema but were never run. Say this to the room.</li>
     <li>Before class: run ./scripts/check.sh once, so that the copy in the target ci exists and the first run in class takes under a minute.</li>
-    <li>Step 1. In each tab, databricks current-user me -t prod. The left tab prints your name. The right tab prints displayName sp-bundle-cd. Here the service principal logs in with a secret kept in a file outside the repository. In Azure DevOps the same identity would log in with the token of the run, and no secret would exist.</li>
-    <li>Step 2, left tab. Open pipelines/bundle-ci.yml and scripts/check.sh side by side: the same four commands in the same order. Run ./scripts/check.sh. Measured: 54 seconds. The unit test passes, the prod target validates, the bundle is deployed to ci, and the dry run completes.</li>
+    <li>Step 1. In each tab, databricks current-user me -t prod. Tab YOU prints your name. Tab PIPELINE prints displayName sp-bundle-cd. Here the service principal logs in with a secret kept in a file outside the repository. In Azure DevOps the same identity would log in with the token of the run, and no secret would exist.</li>
+    <li>Step 2, tab YOU. Open pipelines/bundle-ci.yml and scripts/check.sh side by side: the same four commands in the same order. Run ./scripts/check.sh. Measured: 54 seconds. The unit test passes, the prod target validates, the bundle is deployed to ci, and the dry run completes.</li>
     <li>Step 3. In src/pipelines/retencao_medalhao/retencao/regras.py, replace desligamento.where(F.col("opcao").isNotNull()) with desligamento. Run the check again. Measured: exit code 1 after about 7 seconds, with assert 25.0 == 50.0. Only the first step ran. Put the filter back. Block 4.3 explains this test.</li>
     <li>Step 4. Add max_retries: 2 to the task pipeline in resources/job.yml. databricks bundle plan -t ci prints update jobs.retencao_diario and 1 to change. This diff and this plan are what a reviewer reads in the pull request. Then take the line out again with git restore resources/job.yml: block 4.4 adds it and deploys it to production. If it stays in the file, step 4 of that demo shows 0 to change.</li>
     <li>If the demo breaks: open demo/day4/rehearsal/check-with-the-rule-broken.txt.</li>
@@ -6487,7 +6704,7 @@ Plan: 0 to add, <span class="st">1 to change</span>, 0 to delete, 6 unchanged
   </div>
   <div class="fc-dg">
     <div class="fc-steps">
-      <div class="fc-st fx-up" data-at="0.3"><span class="fc-num">1</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-terminal"/></svg>databricks current-user me -t prod</u><b>Ask who the pipeline is</b><p>Left tab: you. Right tab: the service principal.</p><i>Whose name did you expect to see?</i></div></div>
+      <div class="fc-st fx-up" data-at="0.3"><span class="fc-num">1</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-terminal"/></svg>databricks current-user me -t prod</u><b>Ask who the pipeline is</b><p>Tab YOU, then tab PIPELINE: the service principal.</p><i>Whose name did you expect to see?</i></div></div>
       <div class="fc-st fx-up" data-at="0.5"><span class="fc-num">2</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-terminal"/></svg>./scripts/check.sh</u><b>Run the check</b><p>The four commands of <code>bundle-ci.yml</code>, on this laptop.</p><i>Which of the four needs no login?</i></div></div>
       <div class="fc-st fx-up" data-at="0.7"><span class="fc-num">3</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-refresh"/></svg>./scripts/check.sh · rule broken</u><b>Break the rule, run it again</b><p>It stops at the first step. Put the rule back.</p><i>What was deployed?</i></div></div>
       <div class="fc-st fx-up" data-at="0.9"><span class="fc-num">4</span><div><u class="fc-at"><svg class="ic" style="width:14px;height:14px"><use href="#i-pr"/></svg>bundle plan -t ci</u><b>Make the change of the pull request</b><p>One line in <code>resources/job.yml</code>: <code>max_retries: 2</code>.</p><i>What does the reviewer read?</i></div></div>
@@ -6505,7 +6722,7 @@ Plan: 0 to add, <span class="st">1 to change</span>, 0 to delete, 6 unchanged
     </div>
   </div>
   <div class="fc-dfoot fc-dfoot3">
-    <div class="fc-df fx-in" data-at="0.05" data-step="2"><span class="label">Before class</span><p>Run <b>the check once</b>. In the right tab, log in as the service principal.</p></div>
+    <div class="fc-df fx-in" data-at="0.05" data-step="2"><span class="label">Before class</span><p>Run <b>the check once</b>. In the tab PIPELINE, log in as the service principal.</p></div>
     <div class="fc-df fx-in" data-at="0.2" data-step="2"><span class="label">If the demo breaks</span><p>Open <b>demo/day4/rehearsal/</b>: the log of a failed check.</p></div>
     <div class="fc-df fc-you fx-in" data-at="0.35" data-step="2"><span class="label">Your turn</span><p><code>LESSONS.md</code> · <b>lesson 4.3</b></p><i>A pull-request check with a benchmark gate.</i></div>
   </div>
@@ -7069,54 +7286,10 @@ FIXTURE = <span class="st">"/Volumes/_landing/retencao/fixtures/contribuicao/"</
       <div class="fr-order fx-up" data-at="0.5" data-step="2"><span><svg class="ic"><use href="#i-zap"/></svg></span><p><b>Cheap tests first</b><em>When the unit tests fail, the model is never called.</em></p></div>
     </div>
   </div>
-  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>A green check now means</span><b>The rule, the graph, the pipeline and the agent were all tested before the review.</b><i>next · field notes</i></div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>A green check now means</span><b>The rule, the graph, the pipeline and the agent were all tested before the review.</b><i>next · the demo</i></div>
   <div class="fg-trk" role="img" aria-label="Stop 4 of 6: 4.3 · the tests"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></span><b>4.3 · the tests</b></div>
 </section>
 
-<section class="slide c17 fg fk fq fr fr-s36" data-title="4.3 · From the trenches · four tests that lie">
-  <aside class="notes"><ul>
-    <li class="clk">Four clicks: notes 2, 3 and 4, then the bar.</li>
-    <li>About three minutes. Four ways a test gives you the wrong answer. Three are about the Beta pipeline tests, because that is the new feature and it has the sharpest edges.</li>
-    <li>Note 1. A Databricks solutions engineer wrote this in a Community article on 8 Oct 2026: “The run() call does not raise an error when the update fails. It returns a status object.” If you read the table next, you get a table not found error and you do not see the real cause. The docs list the same fields: status.is_success, status.error_class and status.error_message.</li>
-    <li>Click 1. Note 2, from the docs (8 Dec 2026): “The command runs the tests and pipeline code that were last deployed to the workspace, not your local files. Deploy before you run tests.” A green result can be about yesterday’s code.</li>
-    <li>Click 2. Note 3, from the same page: “Test isolation is by table name only.” A read or a write by path, a Kafka read, a GRANT: all of them act on the real system. This is the note that matters most for Wednesday’s pipeline, because its bronze reads a folder.</li>
-    <li>Click 3. Note 4 is about a different kind of test: a pytest that runs the real pipeline in a test schema. The Databricks technical blog of 28 Jul 2026: “leftover checkpoints and table metadata from a previous run can poison the next one, and your test result stops reflecting the code you are actually testing.”</li>
-    <li>Click 4, the bar. From the agenda: no official lint or format standard was found for pipeline code. Pick one, for example ruff, and put it in the bundle template, so every area starts with it.</li>
-    <li>Sources are single for notes 1 and 4: one article each. Notes 2 and 3 are documented.</li>
-  </ul></aside>
-  <div class="c17-head">
-    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
-    <div>
-      <div class="eyebrow">Block 4.3 · Testing · from the trenches</div>
-      <h2 class="h2">Field notes: <span class="red">four ways a test gives the wrong answer</span></h2>
-    </div>
-  </div>
-  <div class="fq-err">
-    <div class="fq-eh fx-in" data-at="0.2"><span>What you see</span><span>What it means</span><span>What to do</span></div>
-    <div class="fq-er fx-up" data-at="0.3">
-      <div class="fq-et" style="--c:#EB1600"><i><span class="fq-n">1</span>Community article · 8 Oct 2026</i><p class="d">A pipeline test fails with “table not found”.</p></div>
-      <div class="fq-em"><p><b>The update failed earlier.</b> <code>run()</code> returns a status. It does not raise an error.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Check <code>status.is_success</code> before you read a table.</p></div>
-    </div>
-    <div class="fq-er fx-up" data-at="0.05" data-step="1">
-      <div class="fq-et" style="--c:#F5A623"><i><span class="fq-n">2</span>Databricks docs · 8 Dec 2026</i><p class="d">The tests are green, and your change is not in them.</p></div>
-      <div class="fq-em"><p><b>The tests ran the deployed code.</b> They do not read the files on your machine.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Deploy to <code>ci</code>, then test. In this order, every time.</p></div>
-    </div>
-    <div class="fq-er fx-up" data-at="0.05" data-step="2">
-      <div class="fq-et" style="--c:#3D8FE0"><i><span class="fq-n">3</span>Databricks docs · 8 Dec 2026</i><p class="d">A test read the real landing folder.</p></div>
-      <div class="fq-em"><p><b>Only table names are redirected.</b> A path, a Kafka topic or a <code>GRANT</code> reaches the real system.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Use <code>mock_cloud_path</code> for files. Keep the rest out of tests.</p></div>
-    </div>
-    <div class="fq-er fx-up" data-at="0.05" data-step="3">
-      <div class="fq-et" style="--c:#FF9E94"><i><span class="fq-n">4</span>Databricks technical blog · 28 Jul 2026</i><p class="d">The same test passes today and failed yesterday.</p></div>
-      <div class="fq-em"><p><b>The last run left something behind.</b> Checkpoints and table metadata stay between runs.</p></div>
-      <div class="fq-ed"><i>Do</i><p>Start each run from an empty test schema.</p></div>
-    </div>
-  </div>
-  <div class="fc-next fx-up" data-at="0.05" data-step="4"><span>One more gap</span><b>No official lint or format standard was found. Pick one, for example ruff, and put it in the template.</b><i>next · the demo</i></div>
-  <div class="fg-trk" role="img" aria-label="Stop 4 of 6: 4.3 · the tests"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></span><b>4.3 · the tests</b></div>
-</section>
 
 <section class="slide c17 fc-demo fc-demo4 fk fk-demo fq fr fr-s37" data-title="4.3 · Demo · break it twice, read the count">
   <aside class="notes"><ul>
@@ -7173,7 +7346,7 @@ FIXTURE = <span class="st">"/Volumes/_landing/retencao/fixtures/contribuicao/"</
     <li>Point 1 is the diagonal from the map: a unit test, a dry run, an expectation and the benchmark each catch a different mistake. A green check with only bundle validate tested none of them.</li>
     <li>Point 2: the rule in a plain function is what makes layer 1 possible. Point 3: the tests run in a target that is not production. Point 4: the agent has a test too, and it is the one written on Monday.</li>
     <li>Click 1, the limits. One: a laptop has no pipeline engine. Two: the dry run reads no row. Three: the pipeline tests are Beta, and only table names are isolated. Four: the judge’s score moved by one question between our runs this week.</li>
-    <li>What was verified for this block, 16 Dec 2026: the unit test on slide 30 was run on this laptop. The YAML of the check passes the Azure Pipelines schema. Nothing was run in the workspace or in Azure DevOps.</li>
+    <li>What was verified for this block, 16 Dec 2026: the unit test on slide 33 was run on this laptop. The YAML of the check passes the Azure Pipelines schema. Nothing was run in the workspace or in Azure DevOps.</li>
     <li>Click 2, the bar. Block 4.4 walks the real delivery flow: a business area develops, and the central team approves the pull request.</li>
   </ul></aside>
   <div class="c17-head">
@@ -7537,12 +7710,12 @@ FIXTURE = <span class="st">"/Volumes/_landing/retencao/fixtures/contribuicao/"</
 <section class="slide c17 fc-demo fc-demo4 fk fk-demo fq fr fs fs-s46" data-title="4.4 · Demo · a person, then no person">
   <aside class="notes"><ul>
     <li class="clk">Two clicks, after the demo: what to expect, then the three cards below.</li>
-    <li>About eight minutes. Four steps, then Run now. The first two show the case. The last two show the fix. Two terminal tabs in demo/day4/retencao: the left tab is you, the right tab ran source ~/.funcef-day4/sp-bundle-cd.env and is the service principal.</li>
-    <li>Step 1, left tab. databricks bundle deploy -t prod. It creates the three schemas and then stops: “Cannot bind the service principal provided in 'run_as' field (sp-bundle-cd) to the pipeline. The user creating or updating the pipeline must have 'servicePrincipal.user' role on the service principal.” Open the catalog: the owner of _silver.retencao is you. A failed deploy is not an undone deploy.</li>
-    <li>Step 2, right tab. The same command. It stops with “Principal 'sp-bundle-cd' does not have USE SCHEMA on Schema '_silver.retencao'. (403 PERMISSION_DENIED)”. It names the missing right. It does not say who the owner is. Compare it with the text on the case slide.</li>
+    <li>About eight minutes. Four steps, then Run now. The first two show the case. The last two show the fix. Two terminal tabs in demo/day4/retencao: tab YOU is your account, tab PIPELINE ran source ~/.funcef-day4/sp-bundle-cd.env and is the service principal.</li>
+    <li>Step 1, tab YOU. databricks bundle deploy -t prod. It creates the three schemas and then stops: “Cannot bind the service principal provided in 'run_as' field (sp-bundle-cd) to the pipeline. The user creating or updating the pipeline must have 'servicePrincipal.user' role on the service principal.” Open the catalog: the owner of _silver.retencao is you. A failed deploy is not an undone deploy.</li>
+    <li>Step 2, tab PIPELINE. The same command. It stops with “Principal 'sp-bundle-cd' does not have USE SCHEMA on Schema '_silver.retencao'. (403 PERMISSION_DENIED)”. It names the missing right. It does not say who the owner is. Compare it with the text on the case slide.</li>
     <li>Measured, about the folder: with no root_path in a production target, a person gets “target with 'mode: production' must set 'workspace.root_path' to make sure only one copy is deployed”. The service principal gets the same sentence as a recommendation. So the prod target sets one fixed folder, in the home of the service principal.</li>
-    <li>Step 3. Left tab: databricks bundle destroy -t prod --auto-approve removes your three schemas. Right tab: databricks bundle deploy -t prod takes 11 to 21 seconds and creates 7 resources. Open the job: Owner and Run as are sp-bundle-cd, and the only other name is the group admins. In Azure DevOps the pipeline bundle-cd would run this command.</li>
-    <li>Step 4, right tab. Add max_retries: 2 to the task pipeline in resources/job.yml. databricks bundle plan -t prod -o json > plan.json shows 1 to change, with new: 2 on the field max_retries. databricks bundle deploy -t prod --plan plan.json prints Updated jobs.retencao_diario. These are the two stages of bundle-cd, with the approval between them.</li>
+    <li>Step 3. Tab YOU: databricks bundle destroy -t prod --auto-approve removes your three schemas. Tab PIPELINE: databricks bundle deploy -t prod takes 11 to 21 seconds and creates 7 resources. Open the job: Owner and Run as are sp-bundle-cd, and the only other name is the group admins. In Azure DevOps the pipeline bundle-cd would run this command.</li>
+    <li>Step 4, tab PIPELINE. Add max_retries: 2 to the task pipeline in resources/job.yml. databricks bundle plan -t prod -o json > plan.json shows 1 to change, with new: 2 on the field max_retries. databricks bundle deploy -t prod --plan plan.json prints Updated jobs.retencao_diario. These are the two stages of bundle-cd, with the approval between them.</li>
     <li>Then open the job and press Run now. You press the button, and the job runs as sp-bundle-cd. It takes about 2 minutes 20 seconds, because prod starts with no tables: show the next slide while it runs, and come back. Then open _gold.retencao.lista_retencao: 665 people, the same rows as in dev. Measured on 16 Dec 2026, 20:22: both tasks succeeded, and nine tables were compared with dev and are identical.</li>
     <li>Status, 16 Dec 2026: the four steps were run in the second workspace, and the pills are measured. demo/day4/RUNBOOK.md has each command and its output. One limit: no Azure DevOps project exists, so the service principal logs in with a secret in a file and the commands run from a terminal.</li>
     <li>Click 2. Your turn points to lesson 4.4 in LESSONS.md, deploy on merge as a service principal. That lesson is an outline today.</li>
@@ -7575,7 +7748,7 @@ FIXTURE = <span class="st">"/Volumes/_landing/retencao/fixtures/contribuicao/"</
     </div>
   </div>
   <div class="fc-dfoot fc-dfoot3">
-    <div class="fc-df fx-in" data-at="0.05" data-step="2"><span class="label">Before class</span><p><b>Prod is empty.</b> The right tab is logged in as the service principal.</p></div>
+    <div class="fc-df fx-in" data-at="0.05" data-step="2"><span class="label">Before class</span><p><b>Prod is empty.</b> The tab PIPELINE is logged in as the service principal.</p></div>
     <div class="fc-df fx-in" data-at="0.2" data-step="2"><span class="label">If the demo breaks</span><p>Open <b>demo/day4/rehearsal/</b>: the log of a full run of these steps.</p></div>
     <div class="fc-df fc-you fx-in" data-at="0.35" data-step="2"><span class="label">Your turn</span><p><code>LESSONS.md</code> · <b>lesson 4.4</b></p><i>Deploy on merge, as a service principal.</i></div>
   </div>
