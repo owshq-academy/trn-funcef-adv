@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    {{.project_name}}_diario:
+      name: {{.project_name}}_diario
+      description: |
+        Still running? Cancel it. Then the next run can start.
+        Failed? Repair it. Only the failed part runs again.
+        Still red? Call {{.owner_email}}.
+      timeout_seconds: {{.stop_seconds}}
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS
+            op: GREATER_THAN
+            value: {{.warn_seconds}}
+      email_notifications:
+        on_failure: [{{.owner_email}}]
+        on_duration_warning_threshold_exceeded: [{{.owner_email}}]
+      tags:
+        project: {{.project_name}}
+      tasks:
+        - task_key: carga
+          notebook_task:
+            notebook_path: ../src/carga.py

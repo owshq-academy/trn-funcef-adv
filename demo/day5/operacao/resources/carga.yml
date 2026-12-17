@@ -1,0 +1,31 @@
+# A small load, every 15 minutes, from 17:00 to 06:45. The last file of the night arrives at 06:45.
+# After that there is no new file: the job still ends with Success, and the table gets no new row.
+# The schedule is only for 17 and 18 December, so it ends by itself after the course.
+resources:
+  volumes:
+    carga_noite:
+      catalog_name: _landing
+      schema_name: retencao
+      name: carga_noite
+      comment: Retention case. Files of the small night load. Synthetic data.
+
+  jobs:
+    prepara_noite:
+      name: prepara_noite
+      description: Writes the files of one night in the folder fila. Run it once, the evening before class.
+      tasks:
+        - task_key: prepara
+          notebook_task:
+            notebook_path: ../src/prepara_noite.py
+
+    carga_contribuicao:
+      name: carga_contribuicao
+      description: Loads the files that arrived into silver, then writes the summary in gold. Synthetic data.
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0/15 0-6,17-23 17,18 12 ?"
+        timezone_id: America/Sao_Paulo
+      tasks:
+        - task_key: carga
+          notebook_task:
+            notebook_path: ../src/carga_contribuicao.py

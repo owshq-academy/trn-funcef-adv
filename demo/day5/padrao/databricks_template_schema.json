@@ -1,0 +1,32 @@
+{
+  "welcome_message": "A new project, with the limits already in the file.",
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "order": 1,
+      "description": "Project name",
+      "pattern": "^[a-z][a-z0-9_]+$",
+      "pattern_match_failure_message": "Use small letters, numbers and _"
+    },
+    "owner_email": {
+      "type": "string",
+      "order": 2,
+      "description": "Who gets the call",
+      "pattern": "^[^@\\s]+@[^@\\s]+$",
+      "pattern_match_failure_message": "Write one e-mail address"
+    },
+    "warn_seconds": {
+      "type": "integer",
+      "order": 3,
+      "default": 600,
+      "description": "Send a warning after (seconds)"
+    },
+    "stop_seconds": {
+      "type": "integer",
+      "order": 4,
+      "default": 1800,
+      "description": "Stop the run after (seconds)"
+    }
+  },
+  "success_message": "Created {{.project_name}}. The limits, the owner and the tag are in {{.project_name}}/resources/job.yml"
+}

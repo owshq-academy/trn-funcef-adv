@@ -1,0 +1,33 @@
+# Block 5.4. The first task is quick. The second one waits for 5 minutes.
+# One number warns (60 s), one number stops (180 s). Use this job for the demo, never the nightly one.
+resources:
+  jobs:
+    hang_job:
+      name: hang_job
+      description: |
+        Still running? Cancel it. Then the next run can start.
+        Failed? Repair it. Only the failed part runs again.
+        Still red? Call the owner.
+      timeout_seconds: 180
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS
+            op: GREATER_THAN
+            value: 60
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+        on_duration_warning_threshold_exceeded:
+          - ${workspace.current_user.userName}
+      parameters:
+        - name: segundos
+          default: "300"
+      tasks:
+        - task_key: preparar
+          notebook_task:
+            notebook_path: ../src/preparar.py
+        - task_key: esperar
+          depends_on:
+            - task_key: preparar
+          notebook_task:
+            notebook_path: ../src/esperar.py
