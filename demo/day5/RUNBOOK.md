@@ -14,6 +14,8 @@ slide on screen, go to the section with the same number here, and follow it from
 
 **One thing to start early:** press **Run now** on `hang_job` when you reach **slide 46**. It needs 3 minutes to hit its limit.
 
+**The close, at 12:00:** slides 52 to 56 review one day each, and slide 57 is the last slide of the week. If time is short, press **End** to go to slide 57.
+
 Everything runs in the **production workspace**, on the tables that Thursday's bundle deployed. All data is synthetic.
 
 ---

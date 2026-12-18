@@ -5616,6 +5616,76 @@ b.fd-ph { font-weight: 400 !important; }
 .vd-s50 .fc-next { margin-top: 16px; padding: 18px 26px; } .vd-s50 .fc-next b { font-size: 22px; }
 
 </style>
+<style>
+/* the close of the week: five day reviews and the last slide */
+.wk { gap: 0; }
+.wk .c17-head { position: relative; }
+.wk-rail { position: absolute; right: 0; top: 1px; display: flex; align-items: center; }
+.wk-rail span { padding: 6px 10px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #8A9AA3; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.wk-rail span.d { color: var(--navy); background: var(--oat-light); }
+.wk-rail span.on { color: #fff; background: var(--c); box-shadow: none; }
+.wk-rail i { width: 9px; height: 1.5px; background: var(--line); }
+.wk-q { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 28px; align-items: center; margin-top: 20px; padding: 18px 28px 18px 32px; color: #fff; background: linear-gradient(120deg, #0B2026, #173C47); box-shadow: inset 6px 0 0 var(--c), 0 12px 26px rgba(11,32,38,.16); }
+.wk-q > span { grid-row: 1 / span 2; font: 500 12px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #FF9E94; white-space: nowrap; }
+.wk-q q { quotes: "\201C" "\201D"; font: 500 25px/1.25 var(--sans); letter-spacing: -.01em; }
+.wk-q p { grid-column: 2; margin: 8px 0 0; font: 400 18.5px/1.35 var(--sans); color: #C9D6DC; }
+.wk-q p b { font-weight: 600; color: #fff; }
+.wk-mid { display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 16px; height: 366px; margin-top: 18px; }
+.wk-blocks { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; }
+.wk-blocks .fh-f { padding: 18px 22px 14px; }
+.wk-blocks .fh-f > b { margin-top: 15px; font-size: 22.5px; }
+.wk-blocks .fh-f > em { margin-top: 7px; font-size: 17.5px; line-height: 1.38; }
+.wk-proof { display: flex; flex-direction: column; min-height: 0; padding: 18px 24px 15px; background: var(--oat-light); box-shadow: inset 0 3px 0 var(--c), inset 0 0 0 1px var(--line); }
+.wk-proof > span { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.wk-proof > b { margin-top: 9px; font: 600 22px/1.2 var(--sans); letter-spacing: -.01em; color: var(--navy); }
+.wk-v { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; min-height: 0; }
+.wk-proof > em { padding-top: 11px; font: 500 11.5px/1.3 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--slate); border-top: 1px solid var(--line); }
+.wk-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 7px; align-items: baseline; }
+.wk-bar > b { font: 600 19px/1 var(--sans); color: var(--navy); }
+.wk-bar > b small { margin-left: 8px; font: 400 16px/1 var(--sans); color: var(--slate); }
+.wk-bar > em { font: 500 14px/1 var(--mono); font-style: normal; color: var(--navy); }
+.wk-bar > s { grid-column: 1 / -1; display: block; height: 30px; text-decoration: none; background: #E4EAED; }
+.wk-bar > s u { display: block; height: 100%; text-decoration: none; background: var(--navy); }
+.wk-bar > s u.g { background: #007A52; }
+.wk-team { display: flex; align-items: center; gap: 8px; }
+.wk-team span, .wk-chain span { padding: 8px 11px; font: 500 12.5px/1 var(--mono); letter-spacing: .02em; white-space: nowrap; color: var(--navy); background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.wk-team span.o { color: #fff; background: var(--navy); box-shadow: none; }
+.wk-team .ic, .wk-chain .ic { flex: none; width: 16px; height: 16px; color: var(--slate); }
+.wk-big { display: flex; align-items: center; gap: 22px; font: 600 80px/1 var(--sans); letter-spacing: -.03em; }
+.wk-big s { color: #A9B7BF; text-decoration: line-through; text-decoration-thickness: 4px; }
+.wk-big b { font-weight: 600; color: #007A52; }
+.wk-big .wk-ar { flex: none; width: 62px; fill: none; stroke: var(--slate); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wk-cap { margin: -8px 0 0; font: 400 16px/1.35 var(--sans); color: var(--slate); text-wrap: balance; }
+.wk-chain { display: flex; align-items: center; gap: 6px; }
+.wk-chain span.o { color: #fff; background: #007A52; box-shadow: none; }
+.wk-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.wk-steps div { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 5px; align-items: center; padding: 11px 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.wk-steps i { grid-row: 1 / span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 600 13px/1 var(--mono); font-style: normal; color: #fff; background: var(--c); }
+.wk-steps b { font: 600 17px/1.1 var(--sans); color: var(--navy); white-space: nowrap; }
+.wk-steps small { font: 500 11px/1.1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--slate); white-space: nowrap; }
+.wk-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.wk-nums div { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px 13px; background: #fff; box-shadow: inset 3px 0 0 var(--c), inset 0 0 0 1px var(--line); }
+.wk-nums b { font: 600 27px/1 var(--sans); letter-spacing: -.02em; color: var(--navy); white-space: nowrap; }
+.wk-nums b.m { font: 500 20px/1.35 var(--mono); letter-spacing: 0; }
+.wk-nums small { font: 400 14.5px/1.3 var(--sans); color: var(--slate); }
+.wk .fc-next { margin-top: 18px; }
+.wk-end .display { margin-top: 22px; font-size: 72px; }
+.wk-days { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 38px; }
+.wk-day { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 17px 20px 18px; background: linear-gradient(150deg, #102A31, #173C47); box-shadow: inset 0 3px 0 var(--c), inset 0 0 0 1px rgba(255,255,255,.08), 0 16px 36px rgba(0,0,0,.25); }
+.wk-day time { font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.wk-day b { font: 500 21px/1.2 var(--sans); color: #fff; text-wrap: balance; }
+.wk-day span { font: 400 16px/1.4 var(--sans); color: #AFC0C8; text-wrap: balance; }
+.wk-day .ic { position: absolute; right: 14px; top: 13px; width: 18px; height: 18px; stroke-width: 2.4; color: #1FBF8A; }
+.wk-first { position: relative; display: grid; grid-template-columns: 190px repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; margin-top: 16px; }
+.wk-first > span { align-self: center; font: 500 12.5px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #FF9E94; }
+.wk-first div { display: flex; align-items: center; gap: 13px; padding: 13px 18px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.wk-first i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 600 13px/1 var(--mono); font-style: normal; color: #0B2026; background: #fff; }
+.wk-first b { font: 500 17.5px/1.25 var(--sans); color: #fff; }
+.wk-thanks { position: relative; display: flex; align-items: baseline; gap: 22px; margin-top: 18px; padding: 20px 28px 22px; color: #fff; background: linear-gradient(120deg, #EB1600, #BD2B26); box-shadow: 0 16px 36px rgba(0,0,0,.3); }
+.wk-thanks b { font: 600 34px/1 var(--sans); letter-spacing: -.01em; }
+.wk-thanks span { font: 400 21px/1.2 var(--sans); color: #FFE0DB; }
+.wk-thanks i { margin-left: auto; font: 500 13px/1 var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -7973,7 +8043,7 @@ retencao:
     <li>Limit 3: the screen keeps the runs for 60 days. The system table system.lakeflow.job_run_timeline keeps 395 days, for one region.</li>
     <li>Limit 4: repair runs the task again from its first line. A task that only adds rows can write them twice. Our list is created again each time, so it is safe.</li>
     <li>Case step: the retention case has a written plan for the limits, the name and the template. The change itself is the first pull request after the course.</li>
-    <li>The bridge: it is 12:00. The last part of the day is the question of this morning and the end of the week.</li>
+    <li>The bridge: it is 12:00. Six slides follow: one for each day of the week, and the last slide. The slide of Friday has the question of this morning, with its answer. If time is short, press End and go to the last slide.</li>
   </ul></aside>
   <div class="c17-head">
     <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
@@ -7998,8 +8068,231 @@ retencao:
       <div class="fc-lim fx-up" data-at="0.5" data-step="1"><b>A repair can write rows twice</b><p>It starts the task again from the first line.</p><em>Repair a job run · read 16 Dec 2026</em></div>
     </div>
   </div>
-  <div class="fc-next fx-up" data-at="0.05" data-step="2"><span>Next · 12:00</span><b>The question of this morning, and the end of the week</b><i>Who takes the first step?</i></div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="2"><span>Next · 12:00</span><b>The week, one slide for each day, and the last slide</b><i>Who takes the first step?</i></div>
   <div class="fg-trk" role="img" aria-label="Stop 5 of 6: 5.4 · operated"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i></span><b>5.4 · operated</b></div>
+</section>
+
+<section class="slide c17 wk wk-d1" data-title="Close · Monday · Day 1 in one slide" style="--c:#016BC1">
+  <aside class="notes"><ul>
+    <li class="clk">Three clicks: the four blocks, what the case gained, then the bar.</li>
+    <li>About 40 seconds. Six slides close the week: one for each day, then the last slide. If time is short, press End and go to the last slide.</li>
+    <li>On screen first: the question of Monday, word for word, and the answer under it. Read both out loud.</li>
+    <li>Click 1: the four blocks of Monday, one line each. Do not explain them again. Ask the room which one they use first.</li>
+    <li>Click 2: the scoreboard. v0 sent everything to the model. v1 sent a chosen context: less than a quarter of the tokens, and more correct answers. These are the final lines of our scoreboard, the same lines as on the cost slide of today.</li>
+    <li>Click 3: the sentence to keep.</li>
+    <li>To take home from Monday: the fifteen questions at the end of the Day 1 deck.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">The week · Day 1 of 5 · Monday 14 Dec · Context engineering</div>
+      <h2 class="h2">Monday: <span class="red">what the agent should see</span></h2>
+    </div>
+    <div class="wk-rail" aria-label="Day 1 of 5"><span class="on">Mon</span><i></i><span>Tue</span><i></i><span>Wed</span><i></i><span>Thu</span><i></i><span>Fri</span></div>
+  </div>
+  <div class="wk-q fx-up" data-at="0.15"><span>The question<br>of Monday</span><q>What should an agent see, and how do we prove a change helped?</q><p><b>The answer:</b> the least it needs, from one governed place, scored on the same questions.</p></div>
+  <div class="wk-mid">
+    <div class="wk-blocks">
+      <div class="fh-f fx-up" data-at="0.05" data-step="1" style="--c:#016BC1"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span><span><i>1.1</i>The least</span></div><b>The window is a budget</b><em>One question, two answers. The context made the difference.</em></div>
+      <div class="fh-f fx-up" data-at="0.20" data-step="1" style="--c:#016BC1"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><i>1.2</i>One place, written</span></div><b>Write the meaning once</b><em>Admitted sources, parsed once, defined in one place.</em></div>
+      <div class="fh-f fx-up" data-at="0.35" data-step="1" style="--c:#016BC1"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span><i>1.3</i>One place, read</span></div><b>Read as the user</b><em>Hybrid search, filters, and the permissions of the person who asks.</em></div>
+      <div class="fh-f fx-up" data-at="0.50" data-step="1" style="--c:#016BC1"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></span><span><i>1.4</i>Scored</span></div><b>Keep the score</b><em>13 questions, three judges, and the tokens next to the correct answers.</em></div>
+    </div>
+    <div class="wk-proof fx-up" data-at="0.05" data-step="2"><span>What the case gained</span><b>A score, on the same 13 questions</b>
+      <div class="wk-v">
+        <div class="wk-bar"><b>v0<small>reads everything</small></b><em>29,574 tokens · 84.6% correct</em><s><u class="fx-grow" data-at="0.3" data-step="2" style="width:100%"></u></s></div>
+        <div class="wk-bar"><b>v1<small>chosen context</small></b><em>6,979 tokens · 100% correct</em><s><u class="g fx-grow" data-at="0.6" data-step="2" style="width:23.6%"></u></s></div>
+      </div>
+      <em>Input tokens for one answer · our scoreboard</em>
+    </div>
+  </div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>Keep from Monday</span><b>Less context, chosen well, gave better answers.</b><i>next · Tuesday</i></div>
+  <div class="fg-trk" role="img" aria-label="Stop 6 of 6: 12:00 · the week"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></span><b>12:00 · the week</b></div>
+</section>
+
+<section class="slide c17 wk wk-d2" data-title="Close · Tuesday · Day 2 in one slide" style="--c:#1B3139">
+  <aside class="notes"><ul>
+    <li class="clk">Three clicks: the four blocks, what the case gained, then the bar.</li>
+    <li>About 40 seconds. The question of Tuesday, word for word, and the answer under it.</li>
+    <li>Click 1: the four blocks. Memory, tools, a service, and a team.</li>
+    <li>Click 2: the team of Tuesday, an orchestrator with a numbers agent and a regulations agent. On our 13 questions the team sent more tokens and was less correct than one agent. This is a measurement of our case, and not a rule for every case.</li>
+    <li>Click 3: the sentence to keep. It is the slide “one agent first” of Tuesday morning.</li>
+    <li>To take home from Tuesday: the sixteen questions at the end of the Day 2 deck.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">The week · Day 2 of 5 · Tuesday 15 Dec · Tools and multi-agents</div>
+      <h2 class="h2">Tuesday: <span class="red">what it can reach, and with whom</span></h2>
+    </div>
+    <div class="wk-rail" aria-label="Day 2 of 5"><span class="d">Mon</span><i></i><span class="on">Tue</span><i></i><span>Wed</span><i></i><span>Thu</span><i></i><span>Fri</span></div>
+  </div>
+  <div class="wk-q fx-up" data-at="0.15"><span>The question<br>of Tuesday</span><q>What can agents reach, and how do several work together?</q><p><b>The answer:</b> what it was granted, through one door, one question at a time.</p></div>
+  <div class="wk-mid">
+    <div class="wk-blocks">
+      <div class="fh-f fx-up" data-at="0.05" data-step="1" style="--c:#1B3139"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-brain"/></svg></span><span><i>2.1</i>What it keeps</span></div><b>Memory, bound in code</b><em>Kept for each analyst. The rule is pinned in every prompt.</em></div>
+      <div class="fh-f fx-up" data-at="0.20" data-step="1" style="--c:#1B3139"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><span><i>2.2</i>What it reaches</span></div><b>Tools behind one door</b><em>Granted, limited and logged. The policy lives in the tool.</em></div>
+      <div class="fh-f fx-up" data-at="0.35" data-step="1" style="--c:#1B3139"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg></span><span><i>2.3</i>Where it runs</span></div><b>A durable service</b><em>An id, a session and a token. A restart is not an error.</em></div>
+      <div class="fh-f fx-up" data-at="0.50" data-step="1" style="--c:#1B3139"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span><i>2.4</i>Together</span></div><b>A colleague is a tool</b><em>A question in, an answer out. The description routes.</em></div>
+    </div>
+    <div class="wk-proof fx-up" data-at="0.05" data-step="2"><span>What the case gained</span><b>A team of three, and one more row</b>
+      <div class="wk-v">
+        <div class="wk-team fx-in" data-at="0.25" data-step="2"><span class="o">orchestrator</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span>numbers agent</span><span>regulations agent</span></div>
+        <div class="wk-bar"><b>v1<small>one agent</small></b><em>6,979 tokens · 100% correct</em><s><u class="g fx-grow" data-at="0.45" data-step="2" style="width:74.3%"></u></s></div>
+        <div class="wk-bar"><b>v2<small>the team</small></b><em>9,396 tokens · 84.6% correct</em><s><u class="fx-grow" data-at="0.7" data-step="2" style="width:100%"></u></s></div>
+      </div>
+      <em>Input tokens for one answer · our scoreboard</em>
+    </div>
+  </div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>Keep from Tuesday</span><b>Start with one agent. Add a colleague when the score asks for it.</b><i>next · Wednesday</i></div>
+  <div class="fg-trk" role="img" aria-label="Stop 6 of 6: 12:00 · the week"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></span><b>12:00 · the week</b></div>
+</section>
+
+<section class="slide c17 wk wk-d3" data-title="Close · Wednesday · Day 3 in one slide" style="--c:#007A52">
+  <aside class="notes"><ul>
+    <li class="clk">Three clicks: the four blocks, what the case gained, then the bar.</li>
+    <li>About 40 seconds. The question of Wednesday, word for word.</li>
+    <li>Click 1: the four blocks. Tables, documents, the readers, and the night.</li>
+    <li>Click 2: the question about article 6. With version 1 of the regulation the answer was 25%. A new PDF landed, and the answer became 30%. No prompt was edited and no code was deployed.</li>
+    <li>The plan and the regulation are fictional.</li>
+    <li>Click 3: the sentence to keep.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">The week · Day 3 of 5 · Wednesday 16 Dec · Pipelines that feed agents</div>
+      <h2 class="h2">Wednesday: <span class="red">from a file to a right answer</span></h2>
+    </div>
+    <div class="wk-rail" aria-label="Day 3 of 5"><span class="d">Mon</span><i></i><span class="d">Tue</span><i></i><span class="on">Wed</span><i></i><span>Thu</span><i></i><span>Fri</span></div>
+  </div>
+  <div class="wk-q fx-up" data-at="0.15"><span>The question<br>of Wednesday</span><q>How does a file that lands this morning become a right answer by noon?</q><p><b>The answer:</b> one pipeline for tables and documents, and one job that ends with a test.</p></div>
+  <div class="wk-mid">
+    <div class="wk-blocks">
+      <div class="fh-f fx-up" data-at="0.05" data-step="1" style="--c:#007A52"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-table"/></svg></span><span><i>3.1</i>The tables</span></div><b>The pattern fits the data</b><em>How it arrives decides the pattern. A refresh reads what changed.</em></div>
+      <div class="fh-f fx-up" data-at="0.20" data-step="1" style="--c:#007A52"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-files"/></svg></span><span><i>3.2</i>The documents</span></div><b>The PDF is a source too</b><em>Parsed once for each version. Replaced by file.</em></div>
+      <div class="fh-f fx-up" data-at="0.35" data-step="1" style="--c:#007A52"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span><span><i>3.3</i>The readers</span></div><b>One job, up to the test</b><em>The index is synced. The business area owns its step.</em></div>
+      <div class="fh-f fx-up" data-at="0.50" data-step="1" style="--c:#007A52"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><span><i>3.4</i>Every night</span></div><b>Correct first, then fast</b><em>Two tables or none. Read the profile before you change the size.</em></div>
+    </div>
+    <div class="wk-proof fx-up" data-at="0.05" data-step="2"><span>What the case gained</span><b>The same question, a new answer</b>
+      <div class="wk-v">
+        <div class="wk-big fx-in" data-at="0.25" data-step="2"><s>25%</s><svg class="wk-ar" viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h31M27 1.5 32 6l-5 4.5"/></svg><b>30%</b></div>
+        <p class="wk-cap fx-in" data-at="0.4" data-step="2">Article 6, six years of tenure: the share of the sponsor sub‑account.</p>
+        <div class="wk-chain fx-in" data-at="0.55" data-step="2"><span>a file lands</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span>pipeline</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span>index</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span class="o">the agent</span></div>
+      </div>
+      <em>No prompt was changed · fictional plan</em>
+    </div>
+  </div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>Keep from Wednesday</span><b>Nobody told the agent. The new rule arrived as data.</b><i>next · Thursday</i></div>
+  <div class="fg-trk" role="img" aria-label="Stop 6 of 6: 12:00 · the week"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></span><b>12:00 · the week</b></div>
+</section>
+
+<section class="slide c17 wk wk-d4" data-title="Close · Thursday · Day 4 in one slide" style="--c:#B36B00">
+  <aside class="notes"><ul>
+    <li class="clk">Three clicks: the four blocks, what the case gained, then the bar.</li>
+    <li>About 40 seconds. The question of Thursday, word for word.</li>
+    <li>Click 1: the four blocks. The package, what carries it, the gate, and the people.</li>
+    <li>Click 2: the six steps of the map of Thursday, with who does each one. The area does two, the pipeline does two, the central team approves, and a service principal owns production.</li>
+    <li>Status: the bundle was deployed to the production workspace by the service principal. The two Azure DevOps files still need a project at Funcef to run.</li>
+    <li>Click 3: the sentence to keep.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">The week · Day 4 of 5 · Thursday 17 Dec · Bundles and delivery</div>
+      <h2 class="h2">Thursday: <span class="red">how a change reaches production</span></h2>
+    </div>
+    <div class="wk-rail" aria-label="Day 4 of 5"><span class="d">Mon</span><i></i><span class="d">Tue</span><i></i><span class="d">Wed</span><i></i><span class="on">Thu</span><i></i><span>Fri</span></div>
+  </div>
+  <div class="wk-q fx-up" data-at="0.15"><span>The question<br>of Thursday</span><q>How does a business area deliver through the Funcef pipeline?</q><p><b>The answer:</b> one pull request. No deploy from a laptop, and no person’s name on the job.</p></div>
+  <div class="wk-mid">
+    <div class="wk-blocks">
+      <div class="fh-f fx-up" data-at="0.05" data-step="1" style="--c:#B36B00"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-package"/></svg></span><span><i>4.1</i>The package</span></div><b>One folder in git</b><em>Every resource is a file. A plan comes before each deploy.</em></div>
+      <div class="fh-f fx-up" data-at="0.20" data-step="1" style="--c:#B36B00"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span><span><i>4.2</i>What carries it</span></div><b>Two pipelines, no secret</b><em>A check on the pull request. A deploy on the merge.</em></div>
+      <div class="fh-f fx-up" data-at="0.35" data-step="1" style="--c:#B36B00"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-listcheck"/></svg></span><span><i>4.3</i>The gate</span></div><b>Four tests before a person</b><em>Code, pipeline, data, and the 13 questions of the agent.</em></div>
+      <div class="fh-f fx-up" data-at="0.50" data-step="1" style="--c:#B36B00"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><span><i>4.4</i>The people</span></div><b>An owner that is not a person</b><em>The central team approves. A service principal deploys.</em></div>
+    </div>
+    <div class="wk-proof fx-up" data-at="0.05" data-step="2"><span>What the case gained</span><b>One path for every change</b>
+      <div class="wk-v">
+        <div class="wk-steps fx-in" data-at="0.25" data-step="2">
+          <div><i>1</i><b>Develop</b><small>the area</small></div><div><i>2</i><b>Pull request</b><small>the area</small></div><div><i>3</i><b>Check</b><small>the pipeline</small></div>
+          <div><i>4</i><b>Approve</b><small>the central team</small></div><div><i>5</i><b>Deploy</b><small>the pipeline</small></div><div><i>6</i><b>Production</b><small>a service principal</small></div>
+        </div>
+      </div>
+      <em>Six steps · who does each one</em>
+    </div>
+  </div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>Keep from Thursday</span><b>The same change is now a line in a pull request.</b><i>next · Friday</i></div>
+  <div class="fg-trk" role="img" aria-label="Stop 6 of 6: 12:00 · the week"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></span><b>12:00 · the week</b></div>
+</section>
+
+<section class="slide c17 wk wk-d5" data-title="Close · Friday · the question of the day, answered" style="--c:#EB1600">
+  <aside class="notes"><ul>
+    <li class="clk">Three clicks: the four blocks, what the case gained, then the bar.</li>
+    <li>About one minute. This is the question of 09:00, word for word, with the answer under it.</li>
+    <li>Click 1: the four blocks of today. Protect, watch, pay, operate.</li>
+    <li>Click 2: four numbers from the demos. They were measured in the rehearsal of 17 December. If the numbers of this morning were different, say the numbers that the room saw.</li>
+    <li>The masked CPF is from a synthetic row. All data in the case is synthetic.</li>
+    <li>Click 3: the sentence to keep. Then the last slide.</li>
+  </ul></aside>
+  <div class="c17-head">
+    <svg class="c17-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#D5DDE1" stroke-width="1.5"/><circle cx="20" cy="20" r="12.5" fill="rgba(61,143,224,.12)" stroke="#3D8FE0" stroke-width="2.5"/><circle cx="20" cy="20" r="6" fill="#0B2026"/></svg>
+    <div>
+      <div class="eyebrow">The week · Day 5 of 5 · Friday 18 Dec · Governance, cost and FinOps</div>
+      <h2 class="h2">Today: <span class="red">protect it, watch it, pay for it</span></h2>
+    </div>
+    <div class="wk-rail" aria-label="Day 5 of 5"><span class="d">Mon</span><i></i><span class="d">Tue</span><i></i><span class="d">Wed</span><i></i><span class="d">Thu</span><i></i><span class="on">Fri</span></div>
+  </div>
+  <div class="wk-q fx-up" data-at="0.15"><span>The question<br>of this morning</span><q>How do we protect, watch and pay for what we shipped?</q><p><b>The answer:</b> a rule on the data, a check on its age, a price with an owner, and two limits on each job.</p></div>
+  <div class="wk-mid">
+    <div class="wk-blocks">
+      <div class="fh-f fx-up" data-at="0.05" data-step="1" style="--c:#EB1600"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><span><i>5.1</i>Protect</span></div><b>One mask, by tag</b><em>The rule is on the data. It works for people and for agents.</em></div>
+      <div class="fh-f fx-up" data-at="0.20" data-step="1" style="--c:#EB1600"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><span><i>5.2</i>Watch</span></div><b>Ask for the age of the data</b><em>A job can end with Success and bring no data.</em></div>
+      <div class="fh-f fx-up" data-at="0.35" data-step="1" style="--c:#EB1600"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><span><i>5.3</i>Pay</span></div><b>A price and an owner</b><em>The biggest line of the bill is the thing that waits.</em></div>
+      <div class="fh-f fx-up" data-at="0.50" data-step="1" style="--c:#EB1600"><div class="fh-fh"><span class="fh-fi"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span><i>5.4</i>Operate</span></div><b>Two limits on each job</b><em>One warns, and one stops the run.</em></div>
+    </div>
+    <div class="wk-proof fx-up" data-at="0.05" data-step="2"><span>What the case gained</span><b>Four numbers from our own case</b>
+      <div class="wk-v">
+        <div class="wk-nums fx-in" data-at="0.25" data-step="2">
+          <div><b class="m">***.***.***-71</b><small>what the colleague reads</small></div><div><b>12 rows</b><small>dropped, and nobody got a message</small></div>
+          <div><b>95%</b><small>of the bill was a warehouse that waits</small></div><div><b>3 min 14 s</b><small>and the job that hangs was stopped</small></div>
+        </div>
+      </div>
+      <em>Measured on 17 Dec · the production workspace</em>
+    </div>
+  </div>
+  <div class="fc-next fx-up" data-at="0.05" data-step="3"><span>Keep from this morning</span><b>Production needs a rule, a signal, a price and a limit.</b><i>next · the last slide</i></div>
+  <div class="fg-trk" role="img" aria-label="Stop 6 of 6: 12:00 · the week"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></span><b>12:00 · the week</b></div>
+</section>
+
+<section class="slide on-dark fc-qd wk-end" data-title="Close · The week, closed">
+  <aside class="notes"><ul>
+    <li class="clk">Three clicks: the five days, the first 30 days, then the thank you.</li>
+    <li>About two minutes. This is the last slide of the week. Leave it on screen for the questions.</li>
+    <li>The title is the message: the case was ours for five days. From today it belongs to the team.</li>
+    <li>Click 1: one line for each day. Read them as one story: it sees the least it needs, it reaches only what was granted, a file becomes a right answer, one pull request takes it to production, and today it is protected, watched and paid for.</li>
+    <li>Click 2: the first three steps of the roadmap, for day 30, which is 17 January 2027. They are the three lines of the roadmap slide. Use the names that the room gave there.</li>
+    <li>Click 3: thank the room. Then ask the last question, and wait for a name: who takes the first step?</li>
+    <li>Everything from the week is in the repository: the five decks, the demos and the runbooks. The 31 questions of Monday and Tuesday are the checklists to take home.</li>
+    <li>All data in the case is synthetic, and the regulation is fictional.</li>
+  </ul></aside>
+  <div class="dots" style="position:absolute; inset:0; opacity:.5"></div>
+  <div class="eyebrow fx-in" data-at="0.1" style="position:relative">Friday 18 Dec · 12:00 · the week, closed</div>
+  <h1 class="display fx-fade" data-at="0.3" style="position:relative">Five days, one case.<br><span>Now it is yours.</span></h1>
+  <div class="wk-days">
+    <div class="wk-day fx-up" data-at="0.05" data-step="1" style="--c:#8ACAFF"><time>Mon 14 · Context</time><b>It sees the least it needs</b><span>And a scoreboard proves each change.</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <div class="wk-day fx-up" data-at="0.2" data-step="1" style="--c:#C9D6DC"><time>Tue 15 · Agents</time><b>It reaches only what was granted</b><span>Through one door, with a name on each call.</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <div class="wk-day fx-up" data-at="0.35" data-step="1" style="--c:#1FBF8A"><time>Wed 16 · Pipelines</time><b>A file becomes a right answer</b><span>One pipeline for tables and documents.</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <div class="wk-day fx-up" data-at="0.5" data-step="1" style="--c:#F5A623"><time>Thu 17 · Bundles</time><b>One pull request ships it</b><span>Reviewed, tested, and owned by no person.</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <div class="wk-day fx-up" data-at="0.65" data-step="1" style="--c:#FF5F46"><time>Fri 18 · Governance</time><b>Protected, watched, paid for</b><span>A rule, a signal, a price and a limit.</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+  </div>
+  <div class="wk-first">
+    <span class="fx-in" data-at="0.05" data-step="2">The first 30 days<br>by 17 January</span>
+    <div class="fx-up" data-at="0.15" data-step="2"><i>1</i><b>Two limits and a name on each job</b></div>
+    <div class="fx-up" data-at="0.3" data-step="2"><i>2</i><b>One fixed version of the CLI</b></div>
+    <div class="fx-up" data-at="0.45" data-step="2"><i>3</i><b>A tag on each resource</b></div>
+  </div>
+  <div class="wk-thanks fx-up" data-at="0.05" data-step="3"><b>Thank you. Obrigado.</b><span>Who takes the first step?</span><i>Questions</i></div>
+  <div class="fg-trk" role="img" aria-label="Stop 6 of 6: 12:00 · the week"><span><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></span><b>12:00 · the week</b></div>
 </section>
 
 </main>
